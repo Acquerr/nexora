@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+import { tr } from '../i18n/tr';
+import { en } from '../i18n/en';
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>404 – Nexora</title>
+  </head>
+  <body>
+    <main class="page-wrap py-24">
+      <p class="text-xl font-extrabold">Nexora<span class="text-gauge">.</span></p>
+      <h1 class="mt-8 text-title font-bold">404</h1>
+      <div class="mt-6 grid gap-10 sm:grid-cols-2">
+        <section lang="tr">
+          <h2 class="text-xl font-bold">{tr.notFound.title}</h2>
+          <p class="mt-2 text-muted">{tr.notFound.body}</p>
+          <a class="btn btn-solid mt-4" href="/tr/">{tr.notFound.cta}</a>
+        </section>
+        <section lang="en">
+          <h2 class="text-xl font-bold">{en.notFound.title}</h2>
+          <p class="mt-2 text-muted">{en.notFound.body}</p>
+          <a class="btn btn-line mt-4" href="/en/">{en.notFound.cta}</a>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

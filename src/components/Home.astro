@@ -1,0 +1,39 @@
+---
+import { localePath, useTranslations, type Lang } from '../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="graph-paper border-b-2 border-ink">
+  <div class="page-wrap pb-0 pt-16 sm:pt-24">
+    <h1 class="max-w-4xl text-display font-extrabold leading-[1.02] tracking-tight text-balance">{t.hero.title}</h1>
+    <p class="mt-6 max-w-2xl text-lg text-muted sm:text-xl">{t.hero.lead}</p>
+    <p class="mt-4 max-w-2xl border-l-4 border-gauge bg-surface/80 py-2 pl-4 pr-3 text-sm font-medium">{t.hero.note}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-solid" href={`${localePath(lang)}#about`}>{t.nav.about}</a>
+      <a class="btn btn-line" href={`${localePath(lang)}#principles`}>{t.nav.principles}</a>
+    </div>
+    <div class="ruler mt-14" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="about" class="page-wrap pt-20">
+  <div class="grid gap-8 md:grid-cols-[1fr_2fr]">
+    <h2 class="text-title font-bold leading-tight tracking-tight">{t.about.title}</h2>
+    <div class="prose-measure space-y-4 text-lg">
+      {t.about.body.map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+</section>
+
+<section id="principles" class="page-wrap pt-20">
+  <h2 class="text-title font-bold leading-tight tracking-tight">{t.principles.title}</h2>
+  <dl class="mt-8 grid border-t-2 border-ink sm:grid-cols-2">
+    {t.principles.items.map((item) => (
+      <div class="border-b border-rule py-6 sm:pr-8 sm:odd:border-r sm:even:pl-8">
+        <dt class="text-lg font-bold">{item.t}</dt>
+        <dd class="mt-1 text-muted">{item.d}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

@@ -1,1 +1,38 @@
-# nexora
+# Nexora
+
+Türkçe/İngilizce, SEO öncelikli, kaynaklı hesaplayıcı ve bilgi platformu.
+Yığın: Astro · TypeScript · Tailwind CSS v4 · Cloudflare (statik çıktı).
+
+## Durum
+
+**Faz 1 tamamlandı:** temel yapı, tasarım sistemi, dil yönlendirme, ana sayfa, header/footer, temel SEO, dokümantasyon.
+Henüz hesaplayıcı, reklam veya analiz kodu yoktur (bkz. `docs/ARCHITECTURE.md`).
+
+## Komutlar
+
+| Komut | Ne yapar |
+|---|---|
+| `npm install` | Bağımlılıkları kurar |
+| `npm run dev` | Yerel geliştirme sunucusu |
+| `npm run check` | Tip ve Astro denetimi |
+| `npm run build` | `dist/` klasörüne statik site üretir |
+| `npm run preview` | Üretilen siteyi yerelde gösterir |
+
+## Alan adı
+
+Gerçek alan adı belli olunca `SITE_URL` ortam değişkenini ayarlayın ve `public/robots.txt` içindeki Sitemap satırını güncelleyin.
+Şu an yer tutucu `https://nexora.example.com` kullanılıyor.
+
+## Cloudflare'e dağıtım
+
+Cloudflare panelinde depo bağlanırken:
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Ortam değişkeni: `SITE_URL` (gizli değil)
+
+Gizli anahtarlar kaynak koda ve depoya yazılmaz; Cloudflare "Variables and Secrets" bölümüne girilir.
+
+## Belgeler
+
+- `docs/ARCHITECTURE.md` – mimari kararlar ve yeni dil/sayfa ekleme
+- `docs/DESIGN-SYSTEM.md` – renkler, yazı tipi, bileşenler

@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
+
+/* Nexora tasarım belirteçleri (design tokens) */
+@theme {
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+
+  --color-paper: #f2f5f3;
+  --color-surface: #ffffff;
+  --color-ink: #12201e;
+  --color-muted: #475855;
+  --color-rule: #cfd9d4;
+  --color-gauge: #1f45e8;
+  --color-gauge-deep: #1634b8;
+
+  --text-display: clamp(2.5rem, 7vw, 5.25rem);
+  --text-title: clamp(1.625rem, 3.2vw, 2.25rem);
+
+  --spacing-gutter: clamp(1.25rem, 5vw, 3rem);
+  --container-page: 72rem;
+  --container-prose: 40rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body { min-height: 100dvh; display: flex; flex-direction: column; line-height: 1.6; }
+  main { flex: 1; }
+  :focus-visible { outline: 3px solid var(--color-gauge); outline-offset: 3px; border-radius: 2px; }
+  ::selection { background: var(--color-gauge); color: #fff; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .page-wrap { max-width: var(--container-page); margin-inline: auto; padding-inline: var(--spacing-gutter); }
+  .prose-measure { max-width: var(--container-prose); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 2.75rem; padding: 0.5rem 1.25rem;
+    font-weight: 600; border: 2px solid var(--color-ink); border-radius: 2px;
+    transition: background-color .15s, color .15s;
+  }
+  .btn-solid { background: var(--color-ink); color: #fff; }
+  .btn-solid:hover { background: var(--color-gauge-deep); border-color: var(--color-gauge-deep); }
+  .btn-line { background: transparent; color: var(--color-ink); }
+  .btn-line:hover { background: var(--color-ink); color: #fff; }
+
+  /* Kağıt ızgarası: yalnızca hero alanında */
+  .graph-paper {
+    background-image:
+      linear-gradient(var(--color-rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-rule) 1px, transparent 1px);
+    background-size: 2.5rem 2.5rem;
+    background-position: -1px -1px;
+  }
+  /* Cetvel şeridi: süs amaçlı, ekran okuyuculardan gizli */
+  .ruler {
+    height: 1.25rem;
+    background:
+      repeating-linear-gradient(90deg, var(--color-ink) 0 2px, transparent 2px 2.5rem) bottom / 100% 100% no-repeat,
+      repeating-linear-gradient(90deg, var(--color-ink) 0 1px, transparent 1px 0.625rem) bottom / 100% 45% no-repeat;
+    border-bottom: 2px solid var(--color-ink);
+  }
+}

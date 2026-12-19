@@ -1,0 +1,25 @@
+---
+import { otherLang, localePath, useTranslations, type Lang } from '../i18n/utils';
+interface Props { lang: Lang; path?: string }
+const { lang, path = '' } = Astro.props;
+const t = useTranslations(lang);
+const other = otherLang(lang);
+---
+<header class="sticky top-0 z-20 border-b-2 border-ink bg-paper/95 backdrop-blur">
+  <div class="page-wrap flex h-16 items-center justify-between">
+    <a href={localePath(lang)} class="text-xl font-extrabold tracking-tight" aria-label={`Nexora – ${t.nav.home}`}>
+      Nexora<span class="text-gauge">.</span>
+    </a>
+    <nav aria-label={t.nav.mainNav} class="flex items-center gap-5 text-sm font-medium">
+      <a class="hidden hover:underline sm:inline" href={`${localePath(lang)}#about`}>{t.nav.about}</a>
+      <a class="hidden hover:underline sm:inline" href={`${localePath(lang)}#principles`}>{t.nav.principles}</a>
+      <a
+        class="inline-flex min-h-11 items-center border-2 border-ink px-3 font-semibold hover:bg-ink hover:text-white"
+        href={localePath(other, path)}
+        hreflang={other}
+        lang={other}
+        aria-label={t.nav.switchLangLabel}
+      >{t.nav.switchLang}</a>
+    </nav>
+  </div>
+</header>

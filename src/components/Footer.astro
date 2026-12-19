@@ -1,0 +1,31 @@
+---
+import { languages, localePath, useTranslations, type Lang } from '../i18n/utils';
+interface Props { lang: Lang; path?: string }
+const { lang, path = '' } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+<footer class="mt-24 border-t-2 border-ink bg-ink text-white">
+  <div class="page-wrap grid gap-8 py-10 sm:grid-cols-[1fr_auto]">
+    <div>
+      <p class="text-xl font-extrabold tracking-tight">Nexora<span class="text-[#8fa6ff]">.</span></p>
+      <p class="mt-2 max-w-sm text-sm text-white/75">{t.footer.tagline}</p>
+      <p class="mt-4 max-w-md text-sm text-white/75">{t.footer.legalNote}</p>
+    </div>
+    <nav aria-label={t.footer.languages}>
+      <p class="text-sm font-semibold">{t.footer.languages}</p>
+      <ul class="mt-2 flex gap-4 text-sm">
+        {languages.map((l) => (
+          <li>
+            <a class="underline underline-offset-4 hover:text-[#8fa6ff]" href={localePath(l, path)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
+              {l === 'tr' ? 'Türkçe' : 'English'}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-white/20">
+    <p class="page-wrap py-4 text-xs text-white/70">© {year} Nexora. {t.footer.rights}</p>
+  </div>
+</footer>

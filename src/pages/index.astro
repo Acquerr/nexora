@@ -1,0 +1,30 @@
+---
+// Kök adres: tarayıcı diline göre /tr/ veya /en/ adresine yönlendirir.
+// Script çalışmazsa meta refresh ile Türkçe sayfaya gidilir.
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nexora</title>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="0; url=/tr/" />
+    <link rel="canonical" href={new URL('/tr/', Astro.site).href} />
+    <script is:inline>
+      (function () {
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'tr'];
+        var target = '/tr/';
+        for (var i = 0; i < langs.length; i++) {
+          var p = String(langs[i]).toLowerCase().slice(0, 2);
+          if (p === 'tr') { target = '/tr/'; break; }
+          if (p === 'en') { target = '/en/'; break; }
+        }
+        location.replace(target + location.hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <p><a href="/tr/">Türkçe</a> · <a href="/en/">English</a></p>
+  </body>
+</html>

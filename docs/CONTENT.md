@@ -28,4 +28,4 @@ Testleri: `src/content/model.test.ts` (`npm test`).
 4. `npm run check`, `npm test`, `npm run build`.
 
 ## Henüz yapılmadı
-Rehberlerin ilgili araç sayfalarından bağlanması, "son güncellenenler" bölümü, site içi arama.
+"Son güncellenenler" bölümü, site içi arama.

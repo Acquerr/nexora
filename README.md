@@ -9,7 +9,7 @@ Yığın: Astro · TypeScript · Tailwind CSS v4 · Cloudflare (statik çıktı)
 **Faz 2 tamamlandı:** hesaplayıcı altyapısı ve ilk üç araç (veri birimi dönüştürücü, indirme süresi, elektrik maliyeti).
 **Faz 3 tamamlandı:** beş yeni araç (hız hesaplayıcı, depolama kapasitesi, ekran PPI, Ohm yasası ve güç, süre hesaplayıcı).
 **Faz 4 tamamlandı:** gizlilik ve çerez politikası sayfaları (TR/EN), footer bağlantıları.
-**Faz 5:** içerik üst veri modeli ve doğrulayıcı; sistem ayarını izleyen karanlık tema; rehber altyapısı ve ilk iki kaynaklı rehber (TR/EN).
+**Faz 5:** içerik üst veri modeli ve doğrulayıcı; sistem ayarını izleyen karanlık tema; rehber altyapısı ve beş kaynaklı rehber (TR/EN: depolama, hız, PPI, kWh, Ohm yasası); araç sayfalarında ilgili rehber bağlantıları.
 Henüz reklam veya analiz kodu yoktur (bkz. `docs/ARCHITECTURE.md`, `docs/TOOLS.md`).
 
 ## Komutlar

@@ -4,6 +4,9 @@ import type { ToolId } from '../tools/registry';
 import { duplicateSlugs, validateContent, type ContentMeta } from './model';
 import { storageGuide } from './guides/storage-gib';
 import { speedGuide } from './guides/mbps-vs-mbytes';
+import { ppiGuide } from './guides/screen-ppi';
+import { kwhGuide } from './guides/kwh-cost';
+import { ohmsGuide } from './guides/ohms-law';
 
 export interface GuideSection { h: string; p: readonly string[]; list?: readonly string[] }
 
@@ -35,6 +38,7 @@ export const GUIDE_UI = {
     toolCta: 'İlgili araç',
     openTool: 'Aracı aç',
     sources: 'Kaynaklar',
+    relatedGuides: 'İlgili rehberler',
   },
   en: {
     nav: 'Guides',
@@ -50,10 +54,11 @@ export const GUIDE_UI = {
     toolCta: 'Related tool',
     openTool: 'Open the tool',
     sources: 'Sources',
+    relatedGuides: 'Related guides',
   },
 } as const;
 
-export const GUIDES: readonly Guide[] = [storageGuide, speedGuide];
+export const GUIDES: readonly Guide[] = [storageGuide, speedGuide, ppiGuide, kwhGuide, ohmsGuide];
 
 // Derleme sırasında hatalı içeriği yayımlamayı engeller.
 for (const g of GUIDES) {
@@ -70,3 +75,6 @@ export const guideAlt = (g: Guide) => ({ tr: guidePath('tr', g), en: guidePath('
 export const guideHref = (lang: Lang, g: Guide) => localePath(lang, guidePath(lang, g));
 export const guideListHref = (lang: Lang) => localePath(lang, GUIDE_LIST_SEGMENT[lang]);
 export const guideListAlt = () => ({ tr: GUIDE_LIST_SEGMENT.tr, en: GUIDE_LIST_SEGMENT.en });
+
+/** Bir araca bağlı rehberler. */
+export const guidesForTool = (id: ToolId): Guide[] => GUIDES.filter((g) => g.tr.tool === id);

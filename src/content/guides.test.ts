@@ -5,6 +5,10 @@ import { TOOLS } from '../tools/registry';
 import { advertisedCapacity } from '../lib/calc/storageCapacity';
 import { convertSpeed } from '../lib/calc/internetSpeed';
 import { downloadSeconds } from '../lib/calc/downloadTime';
+import { screenPpi } from '../lib/calc/screenPpi';
+import { electricityCost } from '../lib/calc/electricityCost';
+import { solvePower } from '../lib/calc/power';
+import { guidesForTool } from './guides';
 
 const text = (g: (typeof GUIDES)[number], lang: 'tr' | 'en') =>
   [g[lang].lead, ...g[lang].sections.flatMap((s) => [...s.p, ...(s.list ?? [])])].join('\n');
@@ -27,9 +31,9 @@ describe('rehberler', () => {
       expect(g.tr.tool).toBe(g.en.tool);
     }
   });
-  it('her bölümde başlık ve metin var', () => {
+  it('her bölümde başlık ve metin ya da liste var', () => {
     for (const g of GUIDES) for (const l of ['tr', 'en'] as const)
-      for (const s of g[l].sections) { expect(s.h.length > 0).toBe(true); expect(s.p.length > 0).toBe(true); }
+      for (const s of g[l].sections) { expect(s.h.length > 0).toBe(true); expect(s.p.length + (s.list?.length ?? 0) > 0).toBe(true); }
   });
   it('adres ve alternatifler dil önekli', () => {
     for (const g of GUIDES) {
@@ -89,5 +93,81 @@ describe('rehberlerdeki sayılar hesaplayıcıyla tutarlı', () => {
     expect(text(byId('mbps-vs-mbytes'), 'tr')).toContain('85,9 saniye');
     expect(text(byId('mbps-vs-mbytes'), 'en')).toContain('80 seconds');
     expect(text(byId('mbps-vs-mbytes'), 'en')).toContain('85.9 seconds');
+  });
+});
+
+describe('PPI rehberi', () => {
+  const g = byId('screen-ppi');
+  it('örnek ppi değerleri', () => {
+    const cases: [number, number, number, string, string][] = [
+      [1920, 1080, 24, '91.79', '91,79'], [2560, 1440, 27, '108.79', '108,79'],
+      [3840, 2160, 27, '163.18', '163,18'], [3840, 2160, 55, '80.11', '80,11'],
+    ];
+    for (const [w, h, d, en, tr] of cases) {
+      const r = screenPpi({ widthPx: w, heightPx: h, diagonalInch: d });
+      expect(r.ok && r.value.ppi.toFixed(2)).toBe(en);
+      expect(text(g, 'tr')).toContain(`${tr} ppi`);
+      expect(text(g, 'en')).toContain(`${en} ppi`);
+    }
+  });
+  it('piksel aralığı', () => {
+    const a = screenPpi({ widthPx: 3840, heightPx: 2160, diagonalInch: 27 });
+    const b = screenPpi({ widthPx: 1920, heightPx: 1080, diagonalInch: 24 });
+    expect(a.ok && a.value.pixelPitchMm.toFixed(3)).toBe('0.156');
+    expect(b.ok && b.value.pixelPitchMm.toFixed(3)).toBe('0.277');
+    expect(text(g, 'tr')).toContain('0,156 mm');
+    expect(text(g, 'tr')).toContain('0,277 mm');
+    expect(text(g, 'en')).toContain('0.156 mm');
+    expect(text(g, 'en')).toContain('0.277 mm');
+  });
+});
+
+describe('kWh rehberi', () => {
+  const g = byId('kwh-cost');
+  it('100 W, günde 5 saat, 4 birim/kWh', () => {
+    const r = electricityCost({ powerW: 100, hoursPerDay: 5, pricePerKwh: 4 });
+    expect(r.ok && r.value.kwhPerDay).toBe(0.5);
+    expect(r.ok && r.value.kwhPerMonth).toBe(15);
+    expect(r.ok && r.value.kwhPerYear).toBe(182.5);
+    expect(r.ok && r.value.costPerMonth).toBe(60);
+    expect(text(g, 'tr')).toContain('0,5 kWh');
+    expect(text(g, 'tr')).toContain('182,5 kWh');
+    expect(text(g, 'en')).toContain('182.5 kWh');
+    expect(text(g, 'en')).toContain('= 60 currency units');
+  });
+  it('IEEE örneği: 2 kW × 3 saat = 6 kWh', () => {
+    const r = electricityCost({ powerW: 2000, hoursPerDay: 3, pricePerKwh: 1 });
+    expect(r.ok && r.value.kwhPerDay).toBe(6);
+  });
+});
+
+describe('Ohm yasası rehberi', () => {
+  const g = byId('ohms-law');
+  const v = (r: ReturnType<typeof solvePower>) => (r.ok ? r.value : { V: NaN, I: NaN, R: NaN, P: NaN });
+  it('12 V, 100 Ω', () => {
+    const r = v(solvePower({ V: 12, R: 100 }));
+    expect(r.I.toFixed(2)).toBe('0.12');
+    expect(r.P.toFixed(2)).toBe('1.44');
+  });
+  it('120 V, 60 W', () => {
+    const r = v(solvePower({ V: 120, P: 60 }));
+    expect(r.I).toBe(0.5);
+    expect(r.R).toBe(240);
+  });
+  it('12 V, 2 A', () => {
+    const r = v(solvePower({ V: 12, I: 2 }));
+    expect(r.R).toBe(6);
+    expect(r.P).toBe(24);
+  });
+  it('metinde örnekler var', () => {
+    expect(text(g, 'tr')).toContain('1,44 W');
+    expect(text(g, 'en')).toContain('1.44 W');
+    expect(text(g, 'en')).toContain('240 Ω');
+  });
+});
+
+describe('araç–rehber bağlantısı', () => {
+  it('her rehberin aracından rehbere ulaşılır', () => {
+    for (const g of GUIDES) expect(guidesForTool(g.tr.tool).some((x) => x.id === g.id)).toBe(true);
   });
 });

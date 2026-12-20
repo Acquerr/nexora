@@ -5,6 +5,7 @@ import Sources from './Sources.astro';
 import Faq from './Faq.astro';
 import { localePath, useToolTexts, useTranslations, type Lang } from '../i18n/utils';
 import { listHref, toolAlt, toolHref, toolPath, type ToolId } from '../tools/registry';
+import { GUIDE_UI, guideHref, guidesForTool } from '../content/guides';
 
 interface Props {
   lang: Lang;
@@ -23,6 +24,8 @@ const { lang, id, name, metaTitle, metaDescription, h1, lead, formula, example, 
 const t = useTranslations(lang);
 const tt = useToolTexts(lang).common;
 const site = Astro.site!;
+const relatedGuides = guidesForTool(id);
+const gui = GUIDE_UI[lang];
 const abs = (p: string) => new URL(p, site).href;
 const pageUrl = abs(toolHref(lang, id));
 
@@ -84,6 +87,17 @@ const jsonLd = [
         {example.lines.map((l) => <li>{l}</li>)}
       </ul>
     </section>
+
+    {relatedGuides.length > 0 && (
+      <section class="mt-14" aria-labelledby="guides-h">
+        <h2 id="guides-h" class="text-title font-bold leading-tight tracking-tight">{gui.relatedGuides}</h2>
+        <ul class="mt-4 space-y-2">
+          {relatedGuides.map((g) => (
+            <li><a class="font-semibold text-gauge underline underline-offset-4 hover:text-gauge-deep" href={guideHref(lang, g)}>{g[lang].title}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <Faq title={tt.faqTitle} items={faq} />
     <Sources title={tt.sourcesTitle} items={sources} />

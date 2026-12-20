@@ -25,7 +25,7 @@ Cloudflare Workers "static assets" ile yayımlanır (`wrangler.jsonc`).
 `/tr/gizlilik/`, `/tr/cerez-politikasi/`, `/en/privacy/`, `/en/cookie-policy/`. Metinler `src/i18n/legal.tr.ts` ve `legal.en.ts`, adresler `legal.paths.ts`, ortak bileşen `LegalPage.astro`. Metinler sitenin gerçek durumunu anlatır: çerez, yerel depolama, analiz ve reklam yoktur; hesaplayıcı girdileri tarayıcıda kalır. **Bu doğru olmaktan çıkarsa (reklam, analiz, depolama eklenirse) sayfalar aynı değişiklikte güncellenmelidir.** İletişim bilgisi henüz yayımlanmadı.
 
 ## Bilinçli olarak yapılmayanlar
-Reklam/AdSense, analiz, çerez onayı altyapısı, karanlık tema.
+Reklam/AdSense, analiz, çerez onayı altyapısı, kullanıcının seçebileceği tema düğmesi (tercih saklamak gizlilik sayfalarını etkiler).
 
 ## Bilinen notlar
 - `npm audit` svgo kaynaklı 4 orta düzey uyarı gösteriyor (Astro bağımlılığı). Üretilen site statiktir ve svgo çalışma zamanında kullanılmaz. `npm audit fix --force` çalıştırılmamalı; Astro güncellemesiyle çözülmesi beklenir.

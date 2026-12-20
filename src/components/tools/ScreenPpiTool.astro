@@ -4,8 +4,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const tc = useToolTexts(lang);
 const t = tc.screenPpi;
-const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-white px-3 text-lg';
-const err = 'mt-1 text-sm font-semibold text-[#b00020]';
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-surface px-3 text-lg';
+const err = 'mt-1 text-sm font-semibold text-danger';
 const msgs = { errors: tc.common.errors, pxInteger: t.pxInteger, inch: t.inch };
 const rows = [['ppi', t.rowPpi], ['pitch', t.rowPitch], ['mp', t.rowMegapixels], ['w', t.rowWidth], ['h', t.rowHeight]] as const;
 ---

@@ -4,7 +4,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const tc = useToolTexts(lang);
 const t = tc.ohmsLaw;
-const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-white px-3 text-lg';
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-surface px-3 text-lg';
 const qs = ['V', 'I', 'R', 'P'] as const;
 const defaults: Record<(typeof qs)[number], string> = { V: '12', I: '', R: '100', P: '' };
 const msgs = { errors: tc.common.errors, needTwo: t.needTwo, tooMany: t.tooMany, zeroDivision: t.zeroDivision };
@@ -15,7 +15,7 @@ const msgs = { errors: tc.common.errors, needTwo: t.needTwo, tooMany: t.tooMany,
       <div>
         <label for={`ol-${q}`} class="block text-sm font-semibold">{t.labels[q]}</label>
         <input id={`ol-${q}`} type="text" inputmode="decimal" autocomplete="off" value={defaults[q]} aria-describedby={`ol-${q}-err`} class={field} />
-        <p id={`ol-${q}-err`} role="alert" hidden class="mt-1 text-sm font-semibold text-[#b00020]"></p>
+        <p id={`ol-${q}-err`} role="alert" hidden class="mt-1 text-sm font-semibold text-danger"></p>
       </div>
     ))}
   </div>

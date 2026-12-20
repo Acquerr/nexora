@@ -10,8 +10,8 @@ const groups = [
   { key: 'decimal', title: t.groupDecimal },
   { key: 'binary', title: t.groupBinary },
 ] as const;
-const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-white px-3 text-lg';
-const err = 'mt-1 text-sm font-semibold text-[#b00020]';
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-surface px-3 text-lg';
+const err = 'mt-1 text-sm font-semibold text-danger';
 const msgs = { errors: tc.common.errors, fileZero: t.fileZero };
 const rows = [['bytes', t.rowBytes], ['gib', t.rowGib], ['tib', t.rowTib], ['pct', t.rowSmaller]] as const;
 ---

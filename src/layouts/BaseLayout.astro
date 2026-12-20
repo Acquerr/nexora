@@ -14,13 +14,14 @@ const t = useTranslations(lang);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f2f5f3" />
+    <meta name="theme-color" content="#f2f5f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1a18" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Seo {title} {description} {lang} {path} {alt} {noindex} />
     <slot name="head" />
   </head>
   <body>
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-30 focus:bg-ink focus:px-3 focus:py-2 focus:text-white">{t.nav.skip}</a>
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-30 focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">{t.nav.skip}</a>
     <Header {lang} {path} {alt} />
     <main id="main"><slot /></main>
     <Footer {lang} {path} {alt} />

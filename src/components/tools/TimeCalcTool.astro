@@ -4,7 +4,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const tc = useToolTexts(lang);
 const t = tc.timeCalc;
-const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-white px-3 text-lg';
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-surface px-3 text-lg';
 const parts = ['days', 'hours', 'minutes', 'seconds'] as const;
 const groups = [
   { id: 'a', title: t.first, defaults: { days: '0', hours: '1', minutes: '45', seconds: '0' } },
@@ -26,7 +26,7 @@ const msgs = { errors: tc.common.errors, negativeResult: t.negativeResult, clock
             </div>
           ))}
         </div>
-        <p id={`tc-${g.id}-err`} role="alert" hidden class="text-sm font-semibold text-[#b00020]"></p>
+        <p id={`tc-${g.id}-err`} role="alert" hidden class="text-sm font-semibold text-danger"></p>
       </fieldset>
     ))}
     <div class="sm:w-1/2">
@@ -57,7 +57,7 @@ const msgs = { errors: tc.common.errors, negativeResult: t.negativeResult, clock
       </div>
     </div>
     <p class="text-sm text-muted">{t.overnightNote}</p>
-    <p id="tc-clock-err" role="alert" hidden class="text-sm font-semibold text-[#b00020]"></p>
+    <p id="tc-clock-err" role="alert" hidden class="text-sm font-semibold text-danger"></p>
     <div class="border-t border-rule pt-4" aria-live="polite">
       <p class="text-sm font-semibold">{t.resultLabel}</p>
       <p id="tc-clock-result" class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">–</p>

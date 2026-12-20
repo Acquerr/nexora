@@ -11,7 +11,7 @@ const groups = [
   { key: 'decimal', title: t.groupDecimal },
   { key: 'binary', title: t.groupBinary },
 ] as const;
-const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-white px-3 text-lg';
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-surface px-3 text-lg';
 const msgs = { errors: tc.common.errors, efficiencyRange: t.efficiencyRange, duration: t.duration };
 ---
 <div data-tool="downloadTime" data-lang={lang} data-messages={JSON.stringify(msgs)} class="grid gap-6">
@@ -19,7 +19,7 @@ const msgs = { errors: tc.common.errors, efficiencyRange: t.efficiencyRange, dur
     <div>
       <label for="dt-size" class="block text-sm font-semibold">{t.sizeLabel}</label>
       <input id="dt-size" type="text" inputmode="decimal" autocomplete="off" value="50" aria-describedby="dt-size-err" class={field} />
-      <p id="dt-size-err" role="alert" hidden class="mt-1 text-sm font-semibold text-[#b00020]"></p>
+      <p id="dt-size-err" role="alert" hidden class="mt-1 text-sm font-semibold text-danger"></p>
     </div>
     <div>
       <label for="dt-size-unit" class="block text-sm font-semibold">{t.sizeUnitLabel}</label>
@@ -34,7 +34,7 @@ const msgs = { errors: tc.common.errors, efficiencyRange: t.efficiencyRange, dur
     <div>
       <label for="dt-speed" class="block text-sm font-semibold">{t.speedLabel}</label>
       <input id="dt-speed" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="dt-speed-err" class={field} />
-      <p id="dt-speed-err" role="alert" hidden class="mt-1 text-sm font-semibold text-[#b00020]"></p>
+      <p id="dt-speed-err" role="alert" hidden class="mt-1 text-sm font-semibold text-danger"></p>
     </div>
     <div>
       <label for="dt-speed-unit" class="block text-sm font-semibold">{t.speedUnitLabel}</label>
@@ -46,7 +46,7 @@ const msgs = { errors: tc.common.errors, efficiencyRange: t.efficiencyRange, dur
       <label for="dt-eff" class="block text-sm font-semibold">{t.efficiencyLabel}</label>
       <input id="dt-eff" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="dt-eff-help dt-eff-err" class={field} />
       <p id="dt-eff-help" class="mt-1 text-sm text-muted">{t.efficiencyHelp}</p>
-      <p id="dt-eff-err" role="alert" hidden class="mt-1 text-sm font-semibold text-[#b00020]"></p>
+      <p id="dt-eff-err" role="alert" hidden class="mt-1 text-sm font-semibold text-danger"></p>
     </div>
   </div>
 

@@ -12,6 +12,11 @@
   --color-rule: #cfd9d4;
   --color-gauge: #1f45e8;
   --color-gauge-deep: #1634b8;
+  --color-danger: #b00020;
+  --color-highlight: #e8edff;
+  /* Ters bölge (footer): her iki temada koyu kalır */
+  --color-inverse: #12201e;
+  --color-inverse-fg: #ffffff;
 
   --text-display: clamp(2.5rem, 7vw, 5.25rem);
   --text-title: clamp(1.625rem, 3.2vw, 2.25rem);
@@ -21,10 +26,28 @@
   --container-prose: 40rem;
 }
 
+/* Karanlık tema: yalnızca sistem ayarını izler. Tercih saklanmaz (çerez/localStorage yok). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #0f1a18;
+    --color-surface: #16231f;
+    --color-ink: #e6ede9;
+    --color-muted: #a3b4af;
+    --color-rule: #2c3d38;
+    --color-gauge: #8aa0ff;
+    --color-gauge-deep: #a9baff;
+    --color-danger: #ff8f9c;
+    --color-highlight: #1e2a52;
+    --color-inverse: #0a1210;
+    --color-inverse-fg: #e6ede9;
+  }
+}
+
 @layer base {
   html {
     background: var(--color-paper);
     color: var(--color-ink);
+    color-scheme: light dark;
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5rem;
@@ -32,7 +55,7 @@
   body { min-height: 100dvh; display: flex; flex-direction: column; line-height: 1.6; }
   main { flex: 1; }
   :focus-visible { outline: 3px solid var(--color-gauge); outline-offset: 3px; border-radius: 2px; }
-  ::selection { background: var(--color-gauge); color: #fff; }
+  ::selection { background: var(--color-gauge); color: var(--color-paper); }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
@@ -48,10 +71,10 @@
     font-weight: 600; border: 2px solid var(--color-ink); border-radius: 2px;
     transition: background-color .15s, color .15s;
   }
-  .btn-solid { background: var(--color-ink); color: #fff; }
+  .btn-solid { background: var(--color-ink); color: var(--color-paper); }
   .btn-solid:hover { background: var(--color-gauge-deep); border-color: var(--color-gauge-deep); }
   .btn-line { background: transparent; color: var(--color-ink); }
-  .btn-line:hover { background: var(--color-ink); color: #fff; }
+  .btn-line:hover { background: var(--color-ink); color: var(--color-paper); }
 
   /* Kağıt ızgarası: yalnızca hero alanında */
   .graph-paper {

@@ -1,0 +1,22 @@
+name: Faz 2 ac
+on:
+  push:
+    branches: [faz-2]
+permissions:
+  contents: write
+jobs:
+  ac:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip varsa ac
+        run: |
+          if [ ! -f nexora-faz2.zip ]; then echo "Zip yok, yapilacak is yok."; exit 0; fi
+          unzip -q nexora-faz2.zip
+          cp -r nexora/. .
+          rm -rf nexora nexora-faz2.zip
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Faz 2: hesaplayıcı altyapısı ve ilk üç araç"
+          git push

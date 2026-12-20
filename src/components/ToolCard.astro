@@ -1,0 +1,9 @@
+---
+interface Props { href: string; name: string; summary: string; cta: string }
+const { href, name, summary, cta } = Astro.props;
+---
+<a href={href} class="group block border-2 border-ink bg-surface p-5 transition-colors hover:bg-ink hover:text-white">
+  <h2 class="text-xl font-bold tracking-tight">{name}</h2>
+  <p class="mt-2 text-muted group-hover:text-white/80">{summary}</p>
+  <span class="mt-4 inline-block text-sm font-semibold underline underline-offset-4">{cta} →</span>
+</a>

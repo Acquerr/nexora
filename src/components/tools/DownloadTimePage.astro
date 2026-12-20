@@ -1,0 +1,21 @@
+---
+import ToolLayout from '../ToolLayout.astro';
+import DownloadTimeTool from './DownloadTimeTool.astro';
+import { downloadSeconds } from '../../lib/calc/downloadTime';
+import { formatDuration } from '../../lib/formatDuration';
+import { formatNumber } from '../../lib/formatNumber';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useToolTexts(lang).downloadTime;
+const dur = (size: number, eff: number) => {
+  const r = downloadSeconds({ size, sizeUnit: 'GB', speed: 100, speedUnit: 'Mbps', efficiencyPercent: eff });
+  return r.ok ? formatDuration(r.value, t.duration, (n) => formatNumber(n, lang)) : '–';
+};
+const fill: Record<string, string> = { t1: dur(1, 100), t2: dur(50, 100), t3: dur(50, 70) };
+const exampleLines = t.exampleLines.map((l) => l.replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''));
+---
+<ToolLayout lang={lang} id="downloadTime" name={t.name} metaTitle={t.metaTitle} metaDescription={t.metaDescription} h1={t.h1} lead={t.lead}
+  formula={{ lines: t.formulaLines, note: t.formulaNote }} example={{ lines: exampleLines }} sources={t.sources} faq={t.faq}>
+  <DownloadTimeTool lang={lang} />
+</ToolLayout>

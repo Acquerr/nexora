@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ToolCard from '../../../components/ToolCard.astro';
+import { useToolTexts } from '../../../i18n/utils';
+import { LIST_SEGMENT, TOOLS, listAlt, toolHref } from '../../../tools/registry';
+const lang = 'tr';
+const tt = useToolTexts(lang);
+const cards = TOOLS.map((tool) => ({ href: toolHref(lang, tool.id), name: tt[tool.id].name, summary: tt[tool.id].cardSummary }));
+---
+<BaseLayout lang={lang} title={tt.list.title} description={tt.list.description} path={LIST_SEGMENT[lang]} alt={listAlt()}>
+  <div class="page-wrap pt-12">
+    <h1 class="max-w-4xl font-extrabold leading-[1.05] tracking-tight text-balance" style="font-size: clamp(2rem, 5vw, 3.5rem)">{tt.list.h1}</h1>
+    <p class="prose-measure mt-4 text-lg text-muted">{tt.list.lead}</p>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+      {cards.map((c) => <ToolCard href={c.href} name={c.name} summary={c.summary} cta={tt.common.openTool} />)}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormulaBox from './FormulaBox.astro';
+import Sources from './Sources.astro';
+import Faq from './Faq.astro';
+import { localePath, useToolTexts, useTranslations, type Lang } from '../i18n/utils';
+import { listHref, toolAlt, toolHref, toolPath, type ToolId } from '../tools/registry';
+
+interface Props {
+  lang: Lang;
+  id: ToolId;
+  name: string;
+  metaTitle: string;
+  metaDescription: string;
+  h1: string;
+  lead: string;
+  formula: { lines: readonly string[]; note?: string };
+  example: { lines: readonly string[] };
+  sources: readonly { label: string; url: string; note?: string }[];
+  faq: readonly { q: string; a: string }[];
+}
+const { lang, id, name, metaTitle, metaDescription, h1, lead, formula, example, sources, faq } = Astro.props;
+const t = useTranslations(lang);
+const tt = useToolTexts(lang).common;
+const site = Astro.site!;
+const abs = (p: string) => new URL(p, site).href;
+const pageUrl = abs(toolHref(lang, id));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name,
+    description: metaDescription,
+    url: pageUrl,
+    inLanguage: lang,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav.home, item: abs(localePath(lang)) },
+      { '@type': 'ListItem', position: 2, name: tt.toolsLabel, item: abs(listHref(lang)) },
+      { '@type': 'ListItem', position: 3, name, item: pageUrl },
+    ],
+  },
+];
+---
+<BaseLayout lang={lang} title={metaTitle} description={metaDescription} path={toolPath(lang, id)} alt={toolAlt(id)}>
+  <Fragment slot="head">
+    {jsonLd.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block).replace(/</g, '\\u003c')} />)}
+  </Fragment>
+  <div class="page-wrap pt-8">
+    <nav aria-label={tt.breadcrumb} class="text-sm text-muted">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a class="underline underline-offset-4 hover:text-ink" href={localePath(lang)}>{t.nav.home}</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a class="underline underline-offset-4 hover:text-ink" href={listHref(lang)}>{tt.toolsLabel}</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-ink">{name}</li>
+      </ol>
+    </nav>
+    <h1 class="mt-6 max-w-4xl text-display font-extrabold leading-[1.05] tracking-tight text-balance" style="font-size: clamp(2rem, 5vw, 3.5rem)">{h1}</h1>
+    <p class="prose-measure mt-4 text-lg text-muted">{lead}</p>
+
+    <section class="mt-10 border-2 border-ink bg-surface p-4 sm:p-8" aria-label={name}>
+      <noscript><p class="border-l-4 border-gauge bg-paper p-3 text-sm font-medium">{tt.noscript}</p></noscript>
+      <slot />
+    </section>
+
+    <FormulaBox title={tt.formulaTitle} lines={formula.lines} note={formula.note} />
+
+    <section class="mt-14" aria-labelledby="example-h">
+      <h2 id="example-h" class="text-title font-bold leading-tight tracking-tight">{tt.exampleTitle}</h2>
+      <ul class="mt-4 space-y-2 font-mono text-[0.95rem]">
+        {example.lines.map((l) => <li>{l}</li>)}
+      </ul>
+    </section>
+
+    <Faq title={tt.faqTitle} items={faq} />
+    <Sources title={tt.sourcesTitle} items={sources} />
+  </div>
+</BaseLayout>

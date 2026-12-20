@@ -1,7 +1,7 @@
 ---
-import { languages, localePath, useTranslations, type Lang } from '../i18n/utils';
-interface Props { lang: Lang; path?: string }
-const { lang, path = '' } = Astro.props;
+import { languages, localePath, pathFor, useTranslations, type AltPaths, type Lang } from '../i18n/utils';
+interface Props { lang: Lang; path?: string; alt?: AltPaths }
+const { lang, path = '', alt } = Astro.props;
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
 ---
@@ -17,7 +17,7 @@ const year = new Date().getFullYear();
       <ul class="mt-2 flex gap-4 text-sm">
         {languages.map((l) => (
           <li>
-            <a class="underline underline-offset-4 hover:text-[#8fa6ff]" href={localePath(l, path)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
+            <a class="underline underline-offset-4 hover:text-[#8fa6ff]" href={localePath(l, pathFor(l, path, alt))} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
               {l === 'tr' ? 'Türkçe' : 'English'}
             </a>
           </li>

@@ -1,7 +1,8 @@
 ---
-import { otherLang, localePath, useTranslations, type Lang } from '../i18n/utils';
-interface Props { lang: Lang; path?: string }
-const { lang, path = '' } = Astro.props;
+import { otherLang, localePath, pathFor, useTranslations, type AltPaths, type Lang } from '../i18n/utils';
+import { listHref } from '../tools/registry';
+interface Props { lang: Lang; path?: string; alt?: AltPaths }
+const { lang, path = '', alt } = Astro.props;
 const t = useTranslations(lang);
 const other = otherLang(lang);
 ---
@@ -11,11 +12,12 @@ const other = otherLang(lang);
       Nexora<span class="text-gauge">.</span>
     </a>
     <nav aria-label={t.nav.mainNav} class="flex items-center gap-5 text-sm font-medium">
+      <a class="hover:underline" href={listHref(lang)}>{t.nav.tools}</a>
       <a class="hidden hover:underline sm:inline" href={`${localePath(lang)}#about`}>{t.nav.about}</a>
       <a class="hidden hover:underline sm:inline" href={`${localePath(lang)}#principles`}>{t.nav.principles}</a>
       <a
         class="inline-flex min-h-11 items-center border-2 border-ink px-3 font-semibold hover:bg-ink hover:text-white"
-        href={localePath(other, path)}
+        href={localePath(other, pathFor(other, path, alt))}
         hreflang={other}
         lang={other}
         aria-label={t.nav.switchLangLabel}

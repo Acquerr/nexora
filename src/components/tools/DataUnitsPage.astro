@@ -1,0 +1,21 @@
+---
+import ToolLayout from '../ToolLayout.astro';
+import DataUnitsTool from './DataUnitsTool.astro';
+import { convertData } from '../../lib/calc/dataUnits';
+import { formatNumber } from '../../lib/formatNumber';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useToolTexts(lang).dataUnits;
+const val = (r: ReturnType<typeof convertData>) => (r.ok ? formatNumber(r.value, lang) : '–');
+const fill: Record<string, string> = {
+  gib: val(convertData(256, 'GB', 'GiB')),
+  mib: val(convertData(1, 'GiB', 'MiB')),
+  gbToMib: val(convertData(1, 'GB', 'MiB')),
+};
+const exampleLines = t.exampleLines.map((l) => l.replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''));
+---
+<ToolLayout lang={lang} id="dataUnits" name={t.name} metaTitle={t.metaTitle} metaDescription={t.metaDescription} h1={t.h1} lead={t.lead}
+  formula={{ lines: t.formulaLines, note: t.formulaNote }} example={{ lines: exampleLines }} sources={t.sources} faq={t.faq}>
+  <DataUnitsTool lang={lang} />
+</ToolLayout>

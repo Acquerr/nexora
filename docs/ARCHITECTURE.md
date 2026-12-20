@@ -18,10 +18,11 @@ Cloudflare Workers "static assets" ile yayımlanır (`wrangler.jsonc`).
 ## Yeni sayfa eklemek
 1. İki dil için `src/pages/tr/<yol>/index.astro` ve `src/pages/en/<yol>/index.astro` oluşturun.
 2. `BaseLayout`'a `path="<yol>"` verin; dil değiştirme ve hreflang bu sayede doğru çalışır.
+   Dillere göre farklı adres (slug) kullanılacaksa ayrıca `alt={{ tr: '...', en: '...' }}` verin (araç sayfaları böyle çalışır).
 3. Metinleri `tr.ts` ve `en.ts` içine ekleyin.
 
 ## Bilinçli olarak yapılmayanlar (Faz 1)
-Hesaplayıcılar, reklam/AdSense, analiz, çerez onayı, gizlilik sayfaları, karanlık tema.
+Reklam/AdSense, analiz, çerez onayı, gizlilik sayfaları, karanlık tema.
 Gizlilik ve çerez sayfaları reklam veya analiz eklenmeden önce yayımlanmalıdır.
 
 ## Bilinen notlar

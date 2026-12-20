@@ -1,0 +1,16 @@
+---
+interface Source { label: string; url: string; note?: string }
+interface Props { title: string; items: readonly Source[] }
+const { title, items } = Astro.props;
+---
+<section class="mt-14" aria-labelledby="sources-h">
+  <h2 id="sources-h" class="text-title font-bold leading-tight tracking-tight">{title}</h2>
+  <ol class="mt-4 list-decimal space-y-3 pl-6">
+    {items.map((s) => (
+      <li>
+        <a class="font-semibold text-gauge underline underline-offset-4 hover:text-gauge-deep" href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a>
+        {s.note && <p class="text-sm text-muted">{s.note}</p>}
+      </li>
+    ))}
+  </ol>
+</section>

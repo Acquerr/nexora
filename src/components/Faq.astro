@@ -1,0 +1,19 @@
+---
+interface Item { q: string; a: string }
+interface Props { title: string; items: readonly Item[] }
+const { title, items } = Astro.props;
+---
+<section class="mt-14" aria-labelledby="faq-h">
+  <h2 id="faq-h" class="text-title font-bold leading-tight tracking-tight">{title}</h2>
+  <div class="mt-4 border-t-2 border-ink">
+    {items.map((it) => (
+      <details class="group border-b border-rule py-1">
+        <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 py-2 font-semibold marker:content-none">
+          <span>{it.q}</span>
+          <span aria-hidden="true" class="text-xl transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="prose-measure pb-3 text-muted">{it.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

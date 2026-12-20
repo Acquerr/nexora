@@ -1,0 +1,15 @@
+---
+import DataUnitsPage from '../../../components/tools/DataUnitsPage.astro';
+import DownloadTimePage from '../../../components/tools/DownloadTimePage.astro';
+import ElectricityCostPage from '../../../components/tools/ElectricityCostPage.astro';
+import { TOOLS } from '../../../tools/registry';
+
+export function getStaticPaths() {
+  return TOOLS.map((tool) => ({ params: { slug: tool.slug.tr }, props: { id: tool.id } }));
+}
+const { id } = Astro.props;
+const lang = 'tr';
+---
+{id === 'dataUnits' && <DataUnitsPage lang={lang} />}
+{id === 'downloadTime' && <DownloadTimePage lang={lang} />}
+{id === 'electricityCost' && <ElectricityCostPage lang={lang} />}

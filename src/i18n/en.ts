@@ -12,11 +12,12 @@ export const en: Dict = {
       'Calculators with visible formulas and cited sources for electricity cost, download time, storage and more, plus plain-language guides.',
     notFoundTitle: 'Page not found – Nexora',
   },
-  nav: { home: 'Home', about: 'What is Nexora', principles: 'Our principles', switchLang: 'Türkçe', switchLangLabel: 'Türkçe’ye geç', skip: 'Skip to content', mainNav: 'Main navigation' },
+  nav: { home: 'Home', tools: 'Tools', about: 'What is Nexora', principles: 'Our principles', switchLang: 'Türkçe', switchLangLabel: 'Türkçe’ye geç', skip: 'Skip to content', mainNav: 'Main navigation' },
   hero: {
     title: 'Measure it, work it out, check it yourself.',
     lead: 'Nexora is a bilingual platform that answers everyday questions, from electricity bills to download times, with tools that show their formula and their source.',
-    note: 'The platform is being set up. Calculators will be published here as they are ready.',
+    note: 'The first calculators are live. New ones will be added to the tools page as they are ready.',
+    cta: 'Browse the tools',
   },
   about: {
     title: 'What is Nexora',

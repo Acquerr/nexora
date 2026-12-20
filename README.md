@@ -6,7 +6,8 @@ Yığın: Astro · TypeScript · Tailwind CSS v4 · Cloudflare (statik çıktı)
 ## Durum
 
 **Faz 1 tamamlandı:** temel yapı, tasarım sistemi, dil yönlendirme, ana sayfa, header/footer, temel SEO, dokümantasyon.
-Henüz hesaplayıcı, reklam veya analiz kodu yoktur (bkz. `docs/ARCHITECTURE.md`).
+**Faz 2 tamamlandı:** hesaplayıcı altyapısı ve ilk üç araç (veri birimi dönüştürücü, indirme süresi, elektrik maliyeti).
+Henüz reklam veya analiz kodu yoktur (bkz. `docs/ARCHITECTURE.md`, `docs/TOOLS.md`).
 
 ## Komutlar
 
@@ -15,6 +16,7 @@ Henüz hesaplayıcı, reklam veya analiz kodu yoktur (bkz. `docs/ARCHITECTURE.md
 | `npm install` | Bağımlılıkları kurar |
 | `npm run dev` | Yerel geliştirme sunucusu |
 | `npm run check` | Tip ve Astro denetimi |
+| `npm test` | Hesaplama ve yardımcı fonksiyon testleri |
 | `npm run build` | `dist/` klasörüne statik site üretir |
 | `npm run preview` | Üretilen siteyi yerelde gösterir |
 
@@ -36,3 +38,4 @@ Gizli anahtarlar kaynak koda ve depoya yazılmaz; Cloudflare "Variables and Secr
 
 - `docs/ARCHITECTURE.md` – mimari kararlar ve yeni dil/sayfa ekleme
 - `docs/DESIGN-SYSTEM.md` – renkler, yazı tipi, bileşenler
+- `docs/TOOLS.md` – araç altyapısı ve yeni araç ekleme

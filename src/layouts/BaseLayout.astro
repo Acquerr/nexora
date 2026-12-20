@@ -3,10 +3,10 @@ import '../styles/global.css';
 import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { useTranslations, type Lang } from '../i18n/utils';
+import { useTranslations, type AltPaths, type Lang } from '../i18n/utils';
 
-interface Props { lang: Lang; title: string; description: string; path?: string; noindex?: boolean }
-const { lang, title, description, path = '', noindex = false } = Astro.props;
+interface Props { lang: Lang; title: string; description: string; path?: string; alt?: AltPaths; noindex?: boolean }
+const { lang, title, description, path = '', alt, noindex = false } = Astro.props;
 const t = useTranslations(lang);
 ---
 <!doctype html>
@@ -16,12 +16,13 @@ const t = useTranslations(lang);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f2f5f3" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <Seo {title} {description} {lang} {path} {noindex} />
+    <Seo {title} {description} {lang} {path} {alt} {noindex} />
+    <slot name="head" />
   </head>
   <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-30 focus:bg-ink focus:px-3 focus:py-2 focus:text-white">{t.nav.skip}</a>
-    <Header {lang} {path} />
+    <Header {lang} {path} {alt} />
     <main id="main"><slot /></main>
-    <Footer {lang} {path} />
+    <Footer {lang} {path} {alt} />
   </body>
 </html>

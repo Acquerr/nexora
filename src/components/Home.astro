@@ -1,5 +1,6 @@
 ---
 import { localePath, useTranslations, type Lang } from '../i18n/utils';
+import { listHref } from '../tools/registry';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
@@ -10,8 +11,8 @@ const t = useTranslations(lang);
     <p class="mt-6 max-w-2xl text-lg text-muted sm:text-xl">{t.hero.lead}</p>
     <p class="mt-4 max-w-2xl border-l-4 border-gauge bg-surface/80 py-2 pl-4 pr-3 text-sm font-medium">{t.hero.note}</p>
     <div class="mt-8 flex flex-wrap gap-3">
-      <a class="btn btn-solid" href={`${localePath(lang)}#about`}>{t.nav.about}</a>
-      <a class="btn btn-line" href={`${localePath(lang)}#principles`}>{t.nav.principles}</a>
+      <a class="btn btn-solid" href={listHref(lang)}>{t.hero.cta}</a>
+      <a class="btn btn-line" href={`${localePath(lang)}#about`}>{t.nav.about}</a>
     </div>
     <div class="ruler mt-14" aria-hidden="true"></div>
   </div>

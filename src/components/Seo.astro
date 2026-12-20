@@ -1,5 +1,5 @@
 ---
-import { languages, localePath, type Lang } from '../i18n/utils';
+import { languages, localePath, pathFor, type AltPaths, type Lang } from '../i18n/utils';
 
 interface Props {
   title: string;
@@ -7,19 +7,21 @@ interface Props {
   lang: Lang;
   /** Dil önekinden sonraki yol, örn. "" (ana sayfa). */
   path?: string;
+  /** Dil başına yerelleştirilmiş yollar (yoksa `path` tüm dillerde kullanılır). */
+  alt?: AltPaths;
   noindex?: boolean;
 }
-const { title, description, lang, path = '', noindex = false } = Astro.props;
+const { title, description, lang, path = '', alt, noindex = false } = Astro.props;
 const site = Astro.site!;
-const canonical = new URL(localePath(lang, path), site).href;
-const alternates = languages.map((l) => ({ l, href: new URL(localePath(l, path), site).href }));
+const canonical = new URL(localePath(lang, pathFor(lang, path, alt)), site).href;
+const alternates = languages.map((l) => ({ l, href: new URL(localePath(l, pathFor(l, path, alt)), site).href }));
 const ogLocale = lang === 'tr' ? 'tr_TR' : 'en_US';
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.l} href={a.href} />)}
-{!noindex && <link rel="alternate" hreflang="x-default" href={new URL(localePath('tr', path), site).href} />}
+{!noindex && <link rel="alternate" hreflang="x-default" href={new URL(localePath('tr', pathFor('tr', path, alt)), site).href} />}
 {noindex && <meta name="robots" content="noindex" />}
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Nexora" />

@@ -7,11 +7,12 @@ export const tr = {
       'Elektrik maliyeti, indirme süresi, depolama ve daha fazlası için formülü açık, kaynağı belirtilen hesaplayıcılar ve sade rehberler.',
     notFoundTitle: 'Sayfa bulunamadı – Nexora',
   },
-  nav: { home: 'Ana sayfa', about: 'Nexora nedir', principles: 'İlkelerimiz', switchLang: 'English', switchLangLabel: 'Switch to English', skip: 'İçeriğe geç', mainNav: 'Ana gezinme' },
+  nav: { home: 'Ana sayfa', tools: 'Araçlar', about: 'Nexora nedir', principles: 'İlkelerimiz', switchLang: 'English', switchLangLabel: 'Switch to English', skip: 'İçeriğe geç', mainNav: 'Ana gezinme' },
   hero: {
     title: 'Ölç, hesapla, kendin doğrula.',
     lead: 'Nexora; elektrik faturasından indirme süresine kadar günlük soruları, formülünü ve kaynağını gösteren araçlarla yanıtlayan iki dilli bir platformdur.',
-    note: 'Platform şu an kuruluş aşamasında. Hesaplayıcılar hazır oldukça burada yayımlanacak.',
+    note: 'İlk hesaplayıcılar yayında. Yenileri hazır oldukça araçlar sayfasına eklenecek.',
+    cta: 'Araçlara göz at',
   },
   about: {
     title: 'Nexora nedir',

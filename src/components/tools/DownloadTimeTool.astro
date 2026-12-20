@@ -1,0 +1,110 @@
+---
+import { DATA_UNITS } from '../../lib/calc/dataUnits';
+import { SPEED_UNITS } from '../../lib/calc/downloadTime';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tc = useToolTexts(lang);
+const t = tc.downloadTime;
+const groups = [
+  { key: 'bit', title: t.groupBits },
+  { key: 'decimal', title: t.groupDecimal },
+  { key: 'binary', title: t.groupBinary },
+] as const;
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-white px-3 text-lg';
+const msgs = { errors: tc.common.errors, efficiencyRange: t.efficiencyRange, duration: t.duration };
+---
+<div data-tool="downloadTime" data-lang={lang} data-messages={JSON.stringify(msgs)} class="grid gap-6">
+  <div class="grid gap-4 sm:grid-cols-[2fr_1fr]">
+    <div>
+      <label for="dt-size" class="block text-sm font-semibold">{t.sizeLabel}</label>
+      <input id="dt-size" type="text" inputmode="decimal" autocomplete="off" value="50" aria-describedby="dt-size-err" class={field} />
+      <p id="dt-size-err" role="alert" hidden class="mt-1 text-sm font-semibold text-[#b00020]"></p>
+    </div>
+    <div>
+      <label for="dt-size-unit" class="block text-sm font-semibold">{t.sizeUnitLabel}</label>
+      <select id="dt-size-unit" class={field}>
+        {groups.map((g) => (
+          <optgroup label={g.title}>
+            {DATA_UNITS.filter((u) => u.family === g.key).map((u) => <option value={u.id} selected={u.id === 'GB'}>{u.id}</option>)}
+          </optgroup>
+        ))}
+      </select>
+    </div>
+    <div>
+      <label for="dt-speed" class="block text-sm font-semibold">{t.speedLabel}</label>
+      <input id="dt-speed" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="dt-speed-err" class={field} />
+      <p id="dt-speed-err" role="alert" hidden class="mt-1 text-sm font-semibold text-[#b00020]"></p>
+    </div>
+    <div>
+      <label for="dt-speed-unit" class="block text-sm font-semibold">{t.speedUnitLabel}</label>
+      <select id="dt-speed-unit" class={field}>
+        {SPEED_UNITS.map((u) => <option value={u.id} selected={u.id === 'Mbps'}>{u.id} – {t.speedUnits[u.id]}</option>)}
+      </select>
+    </div>
+    <div class="sm:col-span-2">
+      <label for="dt-eff" class="block text-sm font-semibold">{t.efficiencyLabel}</label>
+      <input id="dt-eff" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="dt-eff-help dt-eff-err" class={field} />
+      <p id="dt-eff-help" class="mt-1 text-sm text-muted">{t.efficiencyHelp}</p>
+      <p id="dt-eff-err" role="alert" hidden class="mt-1 text-sm font-semibold text-[#b00020]"></p>
+    </div>
+  </div>
+
+  <div class="border-t-2 border-ink pt-5" aria-live="polite">
+    <p class="text-sm font-semibold">{t.resultLabel}</p>
+    <p id="dt-result" class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">–</p>
+    <p class="mt-2 text-sm text-muted">{t.secondsLabel}: <span id="dt-seconds" class="font-mono tabular-nums">–</span></p>
+  </div>
+</div>
+
+<script>
+  import { downloadSeconds, type SpeedUnitId } from '../../lib/calc/downloadTime';
+  import type { DataUnitId } from '../../lib/calc/dataUnits';
+  import { formatDuration, type DurationLabels } from '../../lib/formatDuration';
+  import { formatNumber } from '../../lib/formatNumber';
+  import { bindInputs, readNumber, setFieldError, type ErrorMessages } from '../../tools/ui';
+
+  const root = document.querySelector<HTMLElement>('[data-tool="downloadTime"]');
+  if (root) {
+    const lang = root.dataset.lang === 'en' ? 'en' : 'tr';
+    const msgs = JSON.parse(root.dataset.messages ?? '{}') as { errors: ErrorMessages; efficiencyRange: string; duration: DurationLabels };
+    const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
+    const size = $<HTMLInputElement>('dt-size'), speed = $<HTMLInputElement>('dt-speed'), eff = $<HTMLInputElement>('dt-eff');
+    const sizeUnit = $<HTMLSelectElement>('dt-size-unit'), speedUnit = $<HTMLSelectElement>('dt-speed-unit');
+    const sizeErr = $('dt-size-err'), speedErr = $('dt-speed-err'), effErr = $('dt-eff-err');
+    const out = $('dt-result'), outSec = $('dt-seconds');
+
+    const clear = () => { out.textContent = '–'; outSec.textContent = '–'; };
+
+    bindInputs(root, () => {
+      let valid = true;
+      const sz = readNumber(size);
+      const sp = readNumber(speed);
+      const ef = readNumber(eff);
+
+      if (!sz.ok) { setFieldError(size, sizeErr, msgs.errors[sz.reason]); valid = false; }
+      else if (sz.value < 0) { setFieldError(size, sizeErr, msgs.errors.negative); valid = false; }
+      else setFieldError(size, sizeErr, null);
+
+      if (!sp.ok) { setFieldError(speed, speedErr, msgs.errors[sp.reason]); valid = false; }
+      else if (sp.value < 0) { setFieldError(speed, speedErr, msgs.errors.negative); valid = false; }
+      else if (sp.value === 0) { setFieldError(speed, speedErr, msgs.errors.zero); valid = false; }
+      else setFieldError(speed, speedErr, null);
+
+      if (!ef.ok) { setFieldError(eff, effErr, msgs.errors[ef.reason]); valid = false; }
+      else if (ef.value <= 0 || ef.value > 100) { setFieldError(eff, effErr, msgs.efficiencyRange); valid = false; }
+      else setFieldError(eff, effErr, null);
+
+      if (!valid || !sz.ok || !sp.ok || !ef.ok) { clear(); return; }
+
+      const r = downloadSeconds({
+        size: sz.value, sizeUnit: sizeUnit.value as DataUnitId,
+        speed: sp.value, speedUnit: speedUnit.value as SpeedUnitId,
+        efficiencyPercent: ef.value,
+      });
+      if (!r.ok) { clear(); setFieldError(size, sizeErr, msgs.errors[r.error]); return; }
+      out.textContent = formatDuration(r.value, msgs.duration, (n) => formatNumber(n, lang));
+      outSec.textContent = formatNumber(r.value, lang);
+    });
+  }
+</script>

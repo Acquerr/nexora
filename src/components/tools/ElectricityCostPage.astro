@@ -1,0 +1,23 @@
+---
+import ToolLayout from '../ToolLayout.astro';
+import ElectricityCostTool from './ElectricityCostTool.astro';
+import { electricityCost } from '../../lib/calc/electricityCost';
+import { formatMoney, formatNumber } from '../../lib/formatNumber';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useToolTexts(lang).electricityCost;
+const r = electricityCost({ powerW: 100, hoursPerDay: 10, pricePerKwh: 2 });
+const v = r.ok ? r.value : null;
+const fill: Record<string, string> = {
+  kwh: v ? formatNumber(v.kwhPerDay, lang) : '–',
+  cost: v ? formatMoney(v.costPerDay, lang) : '–',
+  mkwh: v ? formatNumber(v.kwhPerMonth, lang) : '–',
+  mcost: v ? formatMoney(v.costPerMonth, lang) : '–',
+};
+const exampleLines = t.exampleLines.map((l) => l.replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''));
+---
+<ToolLayout lang={lang} id="electricityCost" name={t.name} metaTitle={t.metaTitle} metaDescription={t.metaDescription} h1={t.h1} lead={t.lead}
+  formula={{ lines: t.formulaLines, note: t.formulaNote }} example={{ lines: exampleLines }} sources={t.sources} faq={t.faq}>
+  <ElectricityCostTool lang={lang} />
+</ToolLayout>

@@ -1,0 +1,13 @@
+---
+interface Props { title: string; lines: readonly string[]; note?: string }
+const { title, lines, note } = Astro.props;
+---
+<section class="mt-14" aria-labelledby="formula-h">
+  <h2 id="formula-h" class="text-title font-bold leading-tight tracking-tight">{title}</h2>
+  <div class="mt-4 border-2 border-ink bg-surface p-5">
+    <ul class="space-y-2 font-mono text-[0.95rem] leading-relaxed">
+      {lines.map((l) => <li>{l}</li>)}
+    </ul>
+    {note && <p class="mt-4 border-t border-rule pt-3 text-sm text-muted">{note}</p>}
+  </div>
+</section>

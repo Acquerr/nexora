@@ -21,9 +21,11 @@ Cloudflare Workers "static assets" ile yayımlanır (`wrangler.jsonc`).
    Dillere göre farklı adres (slug) kullanılacaksa ayrıca `alt={{ tr: '...', en: '...' }}` verin (araç sayfaları böyle çalışır).
 3. Metinleri `tr.ts` ve `en.ts` içine ekleyin.
 
-## Bilinçli olarak yapılmayanlar (Faz 1)
-Reklam/AdSense, analiz, çerez onayı, gizlilik sayfaları, karanlık tema.
-Gizlilik ve çerez sayfaları reklam veya analiz eklenmeden önce yayımlanmalıdır.
+## Yasal sayfalar (Faz 4)
+`/tr/gizlilik/`, `/tr/cerez-politikasi/`, `/en/privacy/`, `/en/cookie-policy/`. Metinler `src/i18n/legal.tr.ts` ve `legal.en.ts`, adresler `legal.paths.ts`, ortak bileşen `LegalPage.astro`. Metinler sitenin gerçek durumunu anlatır: çerez, yerel depolama, analiz ve reklam yoktur; hesaplayıcı girdileri tarayıcıda kalır. **Bu doğru olmaktan çıkarsa (reklam, analiz, depolama eklenirse) sayfalar aynı değişiklikte güncellenmelidir.** İletişim bilgisi henüz yayımlanmadı.
+
+## Bilinçli olarak yapılmayanlar
+Reklam/AdSense, analiz, çerez onayı altyapısı, karanlık tema.
 
 ## Bilinen notlar
 - `npm audit` svgo kaynaklı 4 orta düzey uyarı gösteriyor (Astro bağımlılığı). Üretilen site statiktir ve svgo çalışma zamanında kullanılmaz. `npm audit fix --force` çalıştırılmamalı; Astro güncellemesiyle çözülmesi beklenir.

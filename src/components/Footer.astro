@@ -1,4 +1,5 @@
 ---
+import { legalHref } from '../i18n/legal.paths';
 import { languages, localePath, pathFor, useTranslations, type AltPaths, type Lang } from '../i18n/utils';
 interface Props { lang: Lang; path?: string; alt?: AltPaths }
 const { lang, path = '', alt } = Astro.props;
@@ -12,6 +13,14 @@ const year = new Date().getFullYear();
       <p class="mt-2 max-w-sm text-sm text-white/75">{t.footer.tagline}</p>
       <p class="mt-4 max-w-md text-sm text-white/75">{t.footer.legalNote}</p>
     </div>
+    <div class="grid gap-6 sm:grid-cols-2">
+    <nav aria-label={t.footer.legal}>
+      <p class="text-sm font-semibold">{t.footer.legal}</p>
+      <ul class="mt-2 grid gap-2 text-sm">
+        <li><a class="underline underline-offset-4 hover:text-[#8fa6ff]" href={legalHref(lang, 'privacy')}>{t.footer.privacy}</a></li>
+        <li><a class="underline underline-offset-4 hover:text-[#8fa6ff]" href={legalHref(lang, 'cookies')}>{t.footer.cookies}</a></li>
+      </ul>
+    </nav>
     <nav aria-label={t.footer.languages}>
       <p class="text-sm font-semibold">{t.footer.languages}</p>
       <ul class="mt-2 flex gap-4 text-sm">
@@ -24,6 +33,7 @@ const year = new Date().getFullYear();
         ))}
       </ul>
     </nav>
+    </div>
   </div>
   <div class="border-t border-white/20">
     <p class="page-wrap py-4 text-xs text-white/70">© {year} Nexora. {t.footer.rights}</p>

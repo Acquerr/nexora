@@ -8,6 +8,7 @@ Yığın: Astro · TypeScript · Tailwind CSS v4 · Cloudflare (statik çıktı)
 **Faz 1 tamamlandı:** temel yapı, tasarım sistemi, dil yönlendirme, ana sayfa, header/footer, temel SEO, dokümantasyon.
 **Faz 2 tamamlandı:** hesaplayıcı altyapısı ve ilk üç araç (veri birimi dönüştürücü, indirme süresi, elektrik maliyeti).
 **Faz 3 tamamlandı:** beş yeni araç (hız hesaplayıcı, depolama kapasitesi, ekran PPI, Ohm yasası ve güç, süre hesaplayıcı).
+**Faz 4 tamamlandı:** gizlilik ve çerez politikası sayfaları (TR/EN), footer bağlantıları.
 Henüz reklam veya analiz kodu yoktur (bkz. `docs/ARCHITECTURE.md`, `docs/TOOLS.md`).
 
 ## Komutlar

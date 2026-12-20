@@ -39,7 +39,10 @@ export const en: Dict = {
     tagline: 'Sourced calculators and plain guides.',
     languages: 'Languages',
     rights: 'All rights reserved.',
-    legalNote: 'Privacy and cookie pages will be published before any ad or analytics tools are added.',
+    legalNote: 'This site currently uses no cookies, analytics or ads.',
+    legal: 'Legal',
+    privacy: 'Privacy policy',
+    cookies: 'Cookie policy',
   },
   notFound: { title: 'That page does not exist', body: 'The address may be mistyped, or the page may have been removed.', cta: 'Back to home' },
 };

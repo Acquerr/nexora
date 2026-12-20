@@ -34,7 +34,10 @@ export const tr = {
     tagline: 'Kaynaklı hesaplayıcılar ve sade rehberler.',
     languages: 'Diller',
     rights: 'Tüm hakları saklıdır.',
-    legalNote: 'Gizlilik ve çerez sayfaları, reklam ve analiz araçları eklenmeden önce yayımlanacak.',
+    legalNote: 'Bu site şu an çerez, analiz veya reklam kullanmıyor.',
+    legal: 'Yasal',
+    privacy: 'Gizlilik politikası',
+    cookies: 'Çerez politikası',
   },
   notFound: { title: 'Aradığın sayfa yok', body: 'Adres yanlış yazılmış ya da sayfa kaldırılmış olabilir.', cta: 'Ana sayfaya dön' },
 } as const;

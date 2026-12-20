@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { legalAlt, LEGAL_PATHS, type LegalId } from '../i18n/legal.paths';
+import { legalTr } from '../i18n/legal.tr';
+import { legalEn } from '../i18n/legal.en';
+import type { Lang } from '../i18n/utils';
+
+interface Props { lang: Lang; id: LegalId }
+const { lang, id } = Astro.props;
+const dict = lang === 'tr' ? legalTr : legalEn;
+const page = dict[id];
+---
+<BaseLayout lang={lang} title={page.metaTitle} description={page.metaDescription} path={LEGAL_PATHS[id][lang]} alt={legalAlt(id)}>
+  <article class="page-wrap py-12">
+    <h1 class="text-title font-extrabold leading-tight tracking-tight">{page.h1}</h1>
+    <p class="mt-2 text-sm text-muted">{dict.updatedLabel}: <time datetime="2026-12-20">{dict.updated}</time></p>
+    <p class="prose-measure mt-6 text-lg">{page.lead}</p>
+    {page.sections.map((s) => (
+      <section class="mt-10">
+        <h2 class="text-xl font-bold leading-tight tracking-tight">{s.h}</h2>
+        {s.p.map((para) => <p class="prose-measure mt-3 break-words">{para}</p>)}
+      </section>
+    ))}
+  </article>
+</BaseLayout>

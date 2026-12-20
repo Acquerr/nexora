@@ -1,0 +1,17 @@
+---
+import ToolLayout from '../ToolLayout.astro';
+import OhmsLawTool from './OhmsLawTool.astro';
+import { solvePower } from '../../lib/calc/power';
+import { formatNumber } from '../../lib/formatNumber';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useToolTexts(lang).ohmsLaw;
+const r = solvePower({ V: 12, R: 100 });
+const fill: Record<string, string> = { i: r.ok ? formatNumber(r.value.I, lang) : '–', p: r.ok ? formatNumber(r.value.P, lang) : '–' };
+const exampleLines = t.exampleLines.map((l) => l.replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''));
+---
+<ToolLayout lang={lang} id="ohmsLaw" name={t.name} metaTitle={t.metaTitle} metaDescription={t.metaDescription} h1={t.h1} lead={t.lead}
+  formula={{ lines: t.formulaLines, note: t.formulaNote }} example={{ lines: exampleLines }} sources={t.sources} faq={t.faq}>
+  <OhmsLawTool lang={lang} />
+</ToolLayout>

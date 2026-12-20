@@ -1,6 +1,6 @@
 import { localePath, type AltPaths, type Lang } from '../i18n/utils';
 
-export type ToolId = 'dataUnits' | 'downloadTime' | 'electricityCost';
+export type ToolId = 'dataUnits' | 'downloadTime' | 'electricityCost' | 'speedCalc' | 'storageCapacity' | 'screenPpi' | 'ohmsLaw' | 'timeCalc';
 
 export interface ToolMeta {
   id: ToolId;
@@ -15,6 +15,11 @@ export const TOOLS: readonly ToolMeta[] = [
   { id: 'dataUnits', slug: { tr: 'veri-birimi-donusturucu', en: 'data-unit-converter' } },
   { id: 'downloadTime', slug: { tr: 'indirme-suresi-hesaplayici', en: 'download-time-calculator' } },
   { id: 'electricityCost', slug: { tr: 'elektrik-maliyeti-hesaplayici', en: 'electricity-cost-calculator' } },
+  { id: 'speedCalc', slug: { tr: 'hiz-hesaplayici', en: 'speed-calculator' } },
+  { id: 'storageCapacity', slug: { tr: 'depolama-kapasitesi-hesaplayici', en: 'storage-capacity-calculator' } },
+  { id: 'screenPpi', slug: { tr: 'ekran-ppi-hesaplayici', en: 'screen-ppi-calculator' } },
+  { id: 'ohmsLaw', slug: { tr: 'ohm-yasasi-guc-hesaplayici', en: 'ohms-law-power-calculator' } },
+  { id: 'timeCalc', slug: { tr: 'sure-hesaplayici', en: 'time-calculator' } },
 ];
 
 export function toolMeta(id: ToolId): ToolMeta {

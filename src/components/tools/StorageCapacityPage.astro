@@ -1,0 +1,25 @@
+---
+import ToolLayout from '../ToolLayout.astro';
+import StorageCapacityTool from './StorageCapacityTool.astro';
+import { advertisedCapacity, filesThatFit } from '../../lib/calc/storageCapacity';
+import { formatInteger, formatNumber } from '../../lib/formatNumber';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useToolTexts(lang).storageCapacity;
+const tb = advertisedCapacity(1, 'TB');
+const gb256 = advertisedCapacity(256, 'GB');
+const n = filesThatFit(2, 'GB', 3, 'MB');
+const fill: Record<string, string> = {
+  tib: tb.ok ? formatNumber(tb.value.tib, lang) : '–',
+  gib: tb.ok ? formatNumber(tb.value.gib, lang) : '–',
+  p: gb256.ok ? formatNumber(gb256.value.shownSmallerPercent, lang, 3) : '–',
+  g256: gb256.ok ? formatNumber(gb256.value.gib, lang, 4) : '–',
+  n: n.ok ? formatInteger(n.value, lang) : '–',
+};
+const exampleLines = t.exampleLines.map((l) => l.replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''));
+---
+<ToolLayout lang={lang} id="storageCapacity" name={t.name} metaTitle={t.metaTitle} metaDescription={t.metaDescription} h1={t.h1} lead={t.lead}
+  formula={{ lines: t.formulaLines, note: t.formulaNote }} example={{ lines: exampleLines }} sources={t.sources} faq={t.faq}>
+  <StorageCapacityTool lang={lang} />
+</ToolLayout>

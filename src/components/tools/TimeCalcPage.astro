@@ -1,0 +1,20 @@
+---
+import ToolLayout from '../ToolLayout.astro';
+import TimeCalcTool from './TimeCalcTool.astro';
+import { addOrSubtract, clockDifference } from '../../lib/calc/timeCalc';
+import { formatDuration } from '../../lib/formatDuration';
+import { formatNumber } from '../../lib/formatNumber';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useToolTexts(lang).timeCalc;
+const fmt = (r: { ok: boolean; value?: number }) => (r.ok && r.value !== undefined ? formatDuration(r.value, t.duration, (n) => formatNumber(n, lang)) : '–');
+const a = addOrSubtract({ days: 0, hours: 1, minutes: 45, seconds: 0 }, { days: 0, hours: 2, minutes: 30, seconds: 0 }, 'add');
+const b = clockDifference('22:00', '06:00');
+const fill: Record<string, string> = { a: fmt(a as any), b: fmt(b as any) };
+const exampleLines = t.exampleLines.map((l) => l.replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''));
+---
+<ToolLayout lang={lang} id="timeCalc" name={t.name} metaTitle={t.metaTitle} metaDescription={t.metaDescription} h1={t.h1} lead={t.lead}
+  formula={{ lines: t.formulaLines, note: t.formulaNote }} example={{ lines: exampleLines }} sources={t.sources} faq={t.faq}>
+  <TimeCalcTool lang={lang} />
+</ToolLayout>

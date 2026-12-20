@@ -25,3 +25,10 @@ const SUP: Record<string, string> = { '0': '⁰', '1': '¹', '2': '²', '3': '³
 function toSuperscript(s: string): string {
   return [...s].map((c) => SUP[c] ?? c).join('');
 }
+
+/** Tam sayı sayacı (örn. sığan dosya sayısı): 2^53'e kadar tam gösterilir, üstü bilimsel gösterim. */
+export function formatInteger(n: number, lang: Lang): string {
+  if (!Number.isFinite(n)) return '–';
+  if (Math.abs(n) > Number.MAX_SAFE_INTEGER) return formatNumber(n, lang);
+  return new Intl.NumberFormat(LOCALES[lang], { maximumFractionDigits: 0 }).format(n);
+}

@@ -1,0 +1,23 @@
+---
+import ToolLayout from '../ToolLayout.astro';
+import ScreenPpiTool from './ScreenPpiTool.astro';
+import { screenPpi } from '../../lib/calc/screenPpi';
+import { formatNumber } from '../../lib/formatNumber';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useToolTexts(lang).screenPpi;
+const a = screenPpi({ widthPx: 1920, heightPx: 1080, diagonalInch: 24 });
+const b = screenPpi({ widthPx: 3840, heightPx: 2160, diagonalInch: 27 });
+const fill: Record<string, string> = {
+  d1: formatNumber(Math.hypot(1920, 1080), lang, 5),
+  p1: a.ok ? formatNumber(a.value.ppi, lang, 4) : '–',
+  d2: formatNumber(Math.hypot(3840, 2160), lang, 5),
+  p2: b.ok ? formatNumber(b.value.ppi, lang, 4) : '–',
+};
+const exampleLines = t.exampleLines.map((l) => l.replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''));
+---
+<ToolLayout lang={lang} id="screenPpi" name={t.name} metaTitle={t.metaTitle} metaDescription={t.metaDescription} h1={t.h1} lead={t.lead}
+  formula={{ lines: t.formulaLines, note: t.formulaNote }} example={{ lines: exampleLines }} sources={t.sources} faq={t.faq}>
+  <ScreenPpiTool lang={lang} />
+</ToolLayout>

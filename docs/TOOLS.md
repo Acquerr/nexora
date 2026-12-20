@@ -1,11 +1,16 @@
 # Araçlar
 
-## Mevcut araçlar (Faz 2)
+## Mevcut araçlar (Faz 2 ve Faz 3)
 | Araç | TR adres | EN adres |
 |---|---|---|
 | Veri birimi dönüştürücü | `/tr/araclar/veri-birimi-donusturucu/` | `/en/tools/data-unit-converter/` |
 | İndirme süresi hesaplayıcı | `/tr/araclar/indirme-suresi-hesaplayici/` | `/en/tools/download-time-calculator/` |
 | Elektrik maliyeti hesaplayıcı | `/tr/araclar/elektrik-maliyeti-hesaplayici/` | `/en/tools/electricity-cost-calculator/` |
+| Hız hesaplayıcı | `/tr/araclar/hiz-hesaplayici/` | `/en/tools/speed-calculator/` |
+| Depolama kapasitesi hesaplayıcı | `/tr/araclar/depolama-kapasitesi-hesaplayici/` | `/en/tools/storage-capacity-calculator/` |
+| Ekran PPI hesaplayıcı | `/tr/araclar/ekran-ppi-hesaplayici/` | `/en/tools/screen-ppi-calculator/` |
+| Ohm yasası ve güç hesaplayıcı | `/tr/araclar/ohm-yasasi-guc-hesaplayici/` | `/en/tools/ohms-law-power-calculator/` |
+| Süre hesaplayıcı | `/tr/araclar/sure-hesaplayici/` | `/en/tools/time-calculator/` |
 
 ## Katmanlar
 1. **Hesaplama** – `src/lib/calc/*.ts`: saf fonksiyonlar, arayüzden bağımsız. Hata durumunda `{ ok: false, error }` döner (`invalid`, `negative`, `zero`, `range`). Testleri `src/lib/calc/__tests__/`.
@@ -29,5 +34,9 @@
 - Gerçek işlevi olmayan araç yayımlanmaz.
 
 ## Bilinen notlar
+- Hız hesaplayıcı bir **hız ölçümü değildir**: kullanıcı boyut ve süreyi girer. Gerçek bağlantı hızı ölçümü henüz yoktur.
+- Ohm yasası aracı doğru akım ve dirençsel yükler içindir; alternatif akımda güç çarpanı gerekir. Değerler temel birimlerle girilir.
+- Süre hesaplayıcı her günü 24 saat sayar; yaz saati uygulaması gibi takvim değişikliklerini hesaba katmaz.
+- Depolama aracı yalnızca birim farkını gösterir; dosya sistemi payını hesaba katmaz.
 - IEC 80000-13:2008 standardı yeni bir sürümle değiştirilmiştir; kaynak listesinde bu belirtilir. Ön ek tanımları için NIST sayfaları esas alınır.
 - Sayı girişinde tek bir ayırıcı her zaman ondalık sayılır ("1.500" → 1,5). Binlik ayırıcı için birden fazla ayırıcı kullanılır ("1.500.000").

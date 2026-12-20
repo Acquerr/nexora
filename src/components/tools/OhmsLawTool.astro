@@ -1,0 +1,81 @@
+---
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tc = useToolTexts(lang);
+const t = tc.ohmsLaw;
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-white px-3 text-lg';
+const qs = ['V', 'I', 'R', 'P'] as const;
+const defaults: Record<(typeof qs)[number], string> = { V: '12', I: '', R: '100', P: '' };
+const msgs = { errors: tc.common.errors, needTwo: t.needTwo, tooMany: t.tooMany, zeroDivision: t.zeroDivision };
+---
+<div data-tool="ohmsLaw" data-lang={lang} data-messages={JSON.stringify(msgs)} class="grid gap-6">
+  <div class="grid gap-4 sm:grid-cols-2">
+    {qs.map((q) => (
+      <div>
+        <label for={`ol-${q}`} class="block text-sm font-semibold">{t.labels[q]}</label>
+        <input id={`ol-${q}`} type="text" inputmode="decimal" autocomplete="off" value={defaults[q]} aria-describedby={`ol-${q}-err`} class={field} />
+        <p id={`ol-${q}-err`} role="alert" hidden class="mt-1 text-sm font-semibold text-[#b00020]"></p>
+      </div>
+    ))}
+  </div>
+  <p class="-mt-3 text-sm text-muted">{t.hint} {tc.common.decimalHint}</p>
+  <p id="ol-status" role="status" hidden class="border-l-4 border-gauge bg-paper p-3 text-sm font-semibold"></p>
+
+  <div class="overflow-x-auto" aria-live="polite">
+    <table class="w-full table-fixed border-collapse text-left">
+      <caption class="pb-2 text-left text-sm font-semibold">{t.tableCaption}</caption>
+      <thead><tr class="border-b-2 border-ink"><th scope="col" class="w-1/2 py-2 pr-2">{t.colQuantity}</th><th scope="col" class="py-2 text-right">{t.colValue}</th></tr></thead>
+      <tbody>
+        {qs.map((q) => (
+          <tr class="border-b border-rule">
+            <th scope="row" class="py-2 pr-2 align-top font-normal">{t.names[q]} ({t.symbols[q]})</th>
+            <td class="break-all py-2 text-right align-top font-mono text-sm tabular-nums sm:text-base" data-ol={q}>–</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  import { solvePower, type PowerInput, type Quantity } from '../../lib/calc/power';
+  import { formatNumber } from '../../lib/formatNumber';
+  import { bindInputs, readNumber, setFieldError, type ErrorMessages } from '../../tools/ui';
+
+  const root = document.querySelector<HTMLElement>('[data-tool="ohmsLaw"]');
+  if (root) {
+    const lang = root.dataset.lang === 'en' ? 'en' : 'tr';
+    const m = JSON.parse(root.dataset.messages ?? '{}') as { errors: ErrorMessages; needTwo: string; tooMany: string; zeroDivision: string };
+    const qs: Quantity[] = ['V', 'I', 'R', 'P'];
+    const input = (q: Quantity) => root.querySelector<HTMLInputElement>(`#ol-${q}`)!;
+    const errEl = (q: Quantity) => root.querySelector<HTMLElement>(`#ol-${q}-err`)!;
+    const cell = (q: Quantity) => root.querySelector<HTMLElement>(`[data-ol="${q}"]`)!;
+    const status = root.querySelector<HTMLElement>('#ol-status')!;
+
+    const clear = () => qs.forEach((q) => (cell(q).textContent = '–'));
+    const say = (msg: string | null) => { status.hidden = !msg; status.textContent = msg ?? ''; };
+
+    bindInputs(root, () => {
+      const given: PowerInput = {};
+      let bad = false;
+      for (const q of qs) {
+        const raw = input(q).value.trim();
+        if (raw === '') { setFieldError(input(q), errEl(q), null); continue; }
+        const p = readNumber(input(q));
+        if (!p.ok) { setFieldError(input(q), errEl(q), m.errors[p.reason]); bad = true; continue; }
+        if (p.value < 0) { setFieldError(input(q), errEl(q), m.errors.negative); bad = true; continue; }
+        setFieldError(input(q), errEl(q), null);
+        given[q] = p.value;
+      }
+      if (bad) { clear(); say(null); return; }
+      const count = Object.keys(given).length;
+      if (count < 2) { clear(); say(m.needTwo); return; }
+      if (count > 2) { clear(); say(m.tooMany); return; }
+      const r = solvePower(given);
+      if (!r.ok) { clear(); say(r.error === 'zero' ? m.zeroDivision : m.errors[r.error]); return; }
+      say(null);
+      for (const q of qs) cell(q).textContent = formatNumber(r.value[q], lang);
+    });
+  }
+</script>

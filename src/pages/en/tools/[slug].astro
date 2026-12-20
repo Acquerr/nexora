@@ -2,6 +2,11 @@
 import DataUnitsPage from '../../../components/tools/DataUnitsPage.astro';
 import DownloadTimePage from '../../../components/tools/DownloadTimePage.astro';
 import ElectricityCostPage from '../../../components/tools/ElectricityCostPage.astro';
+import SpeedCalcPage from '../../../components/tools/SpeedCalcPage.astro';
+import StorageCapacityPage from '../../../components/tools/StorageCapacityPage.astro';
+import ScreenPpiPage from '../../../components/tools/ScreenPpiPage.astro';
+import OhmsLawPage from '../../../components/tools/OhmsLawPage.astro';
+import TimeCalcPage from '../../../components/tools/TimeCalcPage.astro';
 import { TOOLS } from '../../../tools/registry';
 
 export function getStaticPaths() {
@@ -13,3 +18,8 @@ const lang = 'en';
 {id === 'dataUnits' && <DataUnitsPage lang={lang} />}
 {id === 'downloadTime' && <DownloadTimePage lang={lang} />}
 {id === 'electricityCost' && <ElectricityCostPage lang={lang} />}
+{id === 'speedCalc' && <SpeedCalcPage lang={lang} />}
+{id === 'storageCapacity' && <StorageCapacityPage lang={lang} />}
+{id === 'screenPpi' && <ScreenPpiPage lang={lang} />}
+{id === 'ohmsLaw' && <OhmsLawPage lang={lang} />}
+{id === 'timeCalc' && <TimeCalcPage lang={lang} />}

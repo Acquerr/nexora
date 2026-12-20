@@ -1,0 +1,20 @@
+---
+import ToolLayout from '../ToolLayout.astro';
+import SpeedCalcTool from './SpeedCalcTool.astro';
+import { bitsPerSecondTo, convertSpeed, measuredBitsPerSecond } from '../../lib/calc/internetSpeed';
+import { formatNumber } from '../../lib/formatNumber';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useToolTexts(lang).speedCalc;
+const bps = measuredBitsPerSecond({ size: 500, sizeUnit: 'MB', seconds: 40 });
+const to = (u: 'Mbps' | 'MBps') => (bps.ok ? bitsPerSecondTo(bps.value, u) : bps);
+const f = (r: { ok: boolean; value?: number }) => (r.ok && r.value !== undefined ? formatNumber(r.value, lang) : '–');
+const c = convertSpeed(100, 'Mbps', 'MBps');
+const fill: Record<string, string> = { mbps: f(to('Mbps') as any), mbyte: f(to('MBps') as any), c: f(c as any) };
+const exampleLines = t.exampleLines.map((l) => l.replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''));
+---
+<ToolLayout lang={lang} id="speedCalc" name={t.name} metaTitle={t.metaTitle} metaDescription={t.metaDescription} h1={t.h1} lead={t.lead}
+  formula={{ lines: t.formulaLines, note: t.formulaNote }} example={{ lines: exampleLines }} sources={t.sources} faq={t.faq}>
+  <SpeedCalcTool lang={lang} />
+</ToolLayout>

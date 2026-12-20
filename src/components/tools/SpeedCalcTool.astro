@@ -1,0 +1,155 @@
+---
+import { DATA_UNITS } from '../../lib/calc/dataUnits';
+import { SPEED_UNITS } from '../../lib/calc/downloadTime';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tc = useToolTexts(lang);
+const t = tc.speedCalc;
+const groups = [
+  { key: 'bit', title: t.groupBits },
+  { key: 'decimal', title: t.groupDecimal },
+  { key: 'binary', title: t.groupBinary },
+] as const;
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-white px-3 text-lg';
+const err = 'mt-1 text-sm font-semibold text-[#b00020]';
+const msgs = { errors: tc.common.errors };
+---
+<div data-tool="speedCalc" data-lang={lang} data-messages={JSON.stringify(msgs)} class="grid gap-10">
+  <section aria-labelledby="sp-measure-h" class="grid gap-4">
+    <h2 id="sp-measure-h" class="text-xl font-bold tracking-tight">{t.measureTitle}</h2>
+    <div class="grid gap-4 sm:grid-cols-[2fr_1fr]">
+      <div>
+        <label for="sp-size" class="block text-sm font-semibold">{t.sizeLabel}</label>
+        <input id="sp-size" type="text" inputmode="decimal" autocomplete="off" value="500" aria-describedby="sp-size-err" class={field} />
+        <p id="sp-size-err" role="alert" hidden class={err}></p>
+      </div>
+      <div>
+        <label for="sp-size-unit" class="block text-sm font-semibold">{t.sizeUnitLabel}</label>
+        <select id="sp-size-unit" class={field}>
+          {groups.map((g) => (
+            <optgroup label={g.title}>
+              {DATA_UNITS.filter((u) => u.family === g.key).map((u) => <option value={u.id} selected={u.id === 'MB'}>{u.id}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label for="sp-time" class="block text-sm font-semibold">{t.timeLabel}</label>
+        <input id="sp-time" type="text" inputmode="decimal" autocomplete="off" value="40" aria-describedby="sp-time-err" class={field} />
+        <p id="sp-time-err" role="alert" hidden class={err}></p>
+      </div>
+      <div>
+        <label for="sp-time-unit" class="block text-sm font-semibold">{t.timeUnitLabel}</label>
+        <select id="sp-time-unit" class={field}>
+          <option value="s" selected>{t.timeUnits.s}</option>
+          <option value="min">{t.timeUnits.min}</option>
+          <option value="h">{t.timeUnits.h}</option>
+        </select>
+      </div>
+    </div>
+    <p class="text-sm text-muted">{tc.common.decimalHint}</p>
+    <div class="overflow-x-auto" aria-live="polite">
+      <table class="w-full table-fixed border-collapse text-left">
+        <caption class="pb-2 text-left text-sm font-semibold">{t.measuredCaption}</caption>
+        <thead><tr class="border-b-2 border-ink"><th scope="col" class="w-2/5 py-2 pr-2">{t.colUnit}</th><th scope="col" class="py-2 text-right">{t.colValue}</th></tr></thead>
+        <tbody>
+          {SPEED_UNITS.map((u) => (
+            <tr class="border-b border-rule">
+              <th scope="row" class="py-2 pr-2 align-top font-normal"><span class="font-bold">{u.id}</span><span class="block text-xs text-muted">{t.speedUnits[u.id]}</span></th>
+              <td class="break-all py-2 text-right align-top font-mono text-sm tabular-nums sm:text-base" data-m={u.id}>–</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="sp-convert-h" class="grid gap-4 border-t-2 border-ink pt-8">
+    <h2 id="sp-convert-h" class="text-xl font-bold tracking-tight">{t.convertTitle}</h2>
+    <div class="grid gap-4 sm:grid-cols-[2fr_1fr]">
+      <div>
+        <label for="sp-speed" class="block text-sm font-semibold">{t.speedLabel}</label>
+        <input id="sp-speed" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="sp-speed-err" class={field} />
+        <p id="sp-speed-err" role="alert" hidden class={err}></p>
+      </div>
+      <div>
+        <label for="sp-speed-unit" class="block text-sm font-semibold">{t.speedUnitLabel}</label>
+        <select id="sp-speed-unit" class={field}>
+          {SPEED_UNITS.map((u) => <option value={u.id} selected={u.id === 'Mbps'}>{u.id}</option>)}
+        </select>
+      </div>
+    </div>
+    <div class="overflow-x-auto" aria-live="polite">
+      <table class="w-full table-fixed border-collapse text-left">
+        <caption class="pb-2 text-left text-sm font-semibold">{t.convertCaption}</caption>
+        <thead><tr class="border-b-2 border-ink"><th scope="col" class="w-2/5 py-2 pr-2">{t.colUnit}</th><th scope="col" class="py-2 text-right">{t.colValue}</th></tr></thead>
+        <tbody>
+          {SPEED_UNITS.map((u) => (
+            <tr class="border-b border-rule">
+              <th scope="row" class="py-2 pr-2 align-top font-normal"><span class="font-bold">{u.id}</span><span class="block text-xs text-muted">{t.speedUnits[u.id]}</span></th>
+              <td class="break-all py-2 text-right align-top font-mono text-sm tabular-nums sm:text-base" data-c={u.id}>–</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { measuredBitsPerSecond, bitsPerSecondTo, speedInAllUnits } from '../../lib/calc/internetSpeed';
+  import { SPEED_UNITS, type SpeedUnitId } from '../../lib/calc/downloadTime';
+  import type { DataUnitId } from '../../lib/calc/dataUnits';
+  import { formatNumber } from '../../lib/formatNumber';
+  import { bindInputs, readNumber, setFieldError, type ErrorMessages } from '../../tools/ui';
+
+  const root = document.querySelector<HTMLElement>('[data-tool="speedCalc"]');
+  if (root) {
+    const lang = root.dataset.lang === 'en' ? 'en' : 'tr';
+    const { errors } = JSON.parse(root.dataset.messages ?? '{}') as { errors: ErrorMessages };
+    const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
+    const size = $<HTMLInputElement>('sp-size'), time = $<HTMLInputElement>('sp-time'), speed = $<HTMLInputElement>('sp-speed');
+    const sizeUnit = $<HTMLSelectElement>('sp-size-unit'), timeUnit = $<HTMLSelectElement>('sp-time-unit'), speedUnit = $<HTMLSelectElement>('sp-speed-unit');
+    const sizeErr = $('sp-size-err'), timeErr = $('sp-time-err'), speedErr = $('sp-speed-err');
+    const SECONDS: Record<string, number> = { s: 1, min: 60, h: 3600 };
+
+    const fill = (attr: 'm' | 'c', values: Partial<Record<SpeedUnitId, number>> | null) => {
+      for (const u of SPEED_UNITS) {
+        root.querySelector(`[data-${attr}="${u.id}"]`)!.textContent = values && values[u.id] !== undefined ? formatNumber(values[u.id]!, lang) : '–';
+      }
+    };
+
+    bindInputs(root, () => {
+      // --- Boyut ve süreden hız
+      const sz = readNumber(size), tm = readNumber(time);
+      let ok1 = true;
+      if (!sz.ok) { setFieldError(size, sizeErr, errors[sz.reason]); ok1 = false; }
+      else if (sz.value < 0) { setFieldError(size, sizeErr, errors.negative); ok1 = false; }
+      else setFieldError(size, sizeErr, null);
+      if (!tm.ok) { setFieldError(time, timeErr, errors[tm.reason]); ok1 = false; }
+      else if (tm.value < 0) { setFieldError(time, timeErr, errors.negative); ok1 = false; }
+      else if (tm.value === 0) { setFieldError(time, timeErr, errors.zero); ok1 = false; }
+      else setFieldError(time, timeErr, null);
+      if (ok1 && sz.ok && tm.ok) {
+        const bps = measuredBitsPerSecond({ size: sz.value, sizeUnit: sizeUnit.value as DataUnitId, seconds: tm.value * SECONDS[timeUnit.value] });
+        if (!bps.ok) { fill('m', null); setFieldError(size, sizeErr, errors[bps.error]); }
+        else {
+          const out: Partial<Record<SpeedUnitId, number>> = {};
+          for (const u of SPEED_UNITS) { const r = bitsPerSecondTo(bps.value, u.id); if (r.ok) out[u.id] = r.value; }
+          fill('m', out);
+        }
+      } else fill('m', null);
+
+      // --- Hız birimi çevirme
+      const sp = readNumber(speed);
+      if (!sp.ok) { setFieldError(speed, speedErr, errors[sp.reason]); fill('c', null); }
+      else if (sp.value < 0) { setFieldError(speed, speedErr, errors.negative); fill('c', null); }
+      else {
+        const all = speedInAllUnits(sp.value, speedUnit.value as SpeedUnitId);
+        if (!all.ok) { setFieldError(speed, speedErr, errors[all.error]); fill('c', null); }
+        else { setFieldError(speed, speedErr, null); fill('c', all.value); }
+      }
+    });
+  }
+</script>

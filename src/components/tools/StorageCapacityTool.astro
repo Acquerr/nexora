@@ -1,0 +1,144 @@
+---
+import { DATA_UNITS } from '../../lib/calc/dataUnits';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tc = useToolTexts(lang);
+const t = tc.storageCapacity;
+const groups = [
+  { key: 'bit', title: t.groupBits },
+  { key: 'decimal', title: t.groupDecimal },
+  { key: 'binary', title: t.groupBinary },
+] as const;
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-white px-3 text-lg';
+const err = 'mt-1 text-sm font-semibold text-[#b00020]';
+const msgs = { errors: tc.common.errors, fileZero: t.fileZero };
+const rows = [['bytes', t.rowBytes], ['gib', t.rowGib], ['tib', t.rowTib], ['pct', t.rowSmaller]] as const;
+---
+<div data-tool="storageCapacity" data-lang={lang} data-messages={JSON.stringify(msgs)} class="grid gap-10">
+  <section aria-labelledby="sc-cap-h" class="grid gap-4">
+    <h2 id="sc-cap-h" class="text-xl font-bold tracking-tight">{t.capacityTitle}</h2>
+    <div class="grid gap-4 sm:grid-cols-[2fr_1fr]">
+      <div>
+        <label for="sc-cap" class="block text-sm font-semibold">{t.capacityLabel}</label>
+        <input id="sc-cap" type="text" inputmode="decimal" autocomplete="off" value="1" aria-describedby="sc-cap-err" class={field} />
+        <p id="sc-cap-err" role="alert" hidden class={err}></p>
+      </div>
+      <div>
+        <label for="sc-cap-unit" class="block text-sm font-semibold">{t.capacityUnitLabel}</label>
+        <select id="sc-cap-unit" class={field}>
+          <option value="GB">GB</option>
+          <option value="TB" selected>TB</option>
+          <option value="PB">PB</option>
+        </select>
+      </div>
+    </div>
+    <p class="text-sm text-muted">{tc.common.decimalHint}</p>
+    <div class="overflow-x-auto" aria-live="polite">
+      <table class="w-full table-fixed border-collapse text-left">
+        <caption class="pb-2 text-left text-sm font-semibold">{t.capacityCaption}</caption>
+        <thead><tr class="border-b-2 border-ink"><th scope="col" class="w-1/2 py-2 pr-2">{t.colItem}</th><th scope="col" class="py-2 text-right">{t.colValue}</th></tr></thead>
+        <tbody>
+          {rows.map(([k, label]) => (
+            <tr class="border-b border-rule">
+              <th scope="row" class="py-2 pr-2 align-top font-normal">{label}</th>
+              <td class="break-all py-2 text-right align-top font-mono text-sm tabular-nums sm:text-base" data-sc={k}>–</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="sc-fit-h" class="grid gap-4 border-t-2 border-ink pt-8">
+    <h2 id="sc-fit-h" class="text-xl font-bold tracking-tight">{t.fitTitle}</h2>
+    <div class="grid gap-4 sm:grid-cols-[2fr_1fr]">
+      <div>
+        <label for="sc-store" class="block text-sm font-semibold">{t.storageLabel}</label>
+        <input id="sc-store" type="text" inputmode="decimal" autocomplete="off" value="2" aria-describedby="sc-store-err" class={field} />
+        <p id="sc-store-err" role="alert" hidden class={err}></p>
+      </div>
+      <div>
+        <label for="sc-store-unit" class="block text-sm font-semibold">{t.storageUnitLabel}</label>
+        <select id="sc-store-unit" class={field}>
+          {groups.map((g) => (
+            <optgroup label={g.title}>
+              {DATA_UNITS.filter((u) => u.family === g.key).map((u) => <option value={u.id} selected={u.id === 'GB'}>{u.id}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label for="sc-file" class="block text-sm font-semibold">{t.fileLabel}</label>
+        <input id="sc-file" type="text" inputmode="decimal" autocomplete="off" value="3" aria-describedby="sc-file-err" class={field} />
+        <p id="sc-file-err" role="alert" hidden class={err}></p>
+      </div>
+      <div>
+        <label for="sc-file-unit" class="block text-sm font-semibold">{t.fileUnitLabel}</label>
+        <select id="sc-file-unit" class={field}>
+          {groups.map((g) => (
+            <optgroup label={g.title}>
+              {DATA_UNITS.filter((u) => u.family === g.key).map((u) => <option value={u.id} selected={u.id === 'MB'}>{u.id}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </div>
+    </div>
+    <div class="border-t border-rule pt-4" aria-live="polite">
+      <p class="text-sm font-semibold">{t.fitResultLabel}</p>
+      <p id="sc-fit" class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">–</p>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { advertisedCapacity, filesThatFit, type AdvertisedUnit } from '../../lib/calc/storageCapacity';
+  import type { DataUnitId } from '../../lib/calc/dataUnits';
+  import { formatInteger, formatNumber } from '../../lib/formatNumber';
+  import { bindInputs, readNumber, setFieldError, type ErrorMessages } from '../../tools/ui';
+
+  const root = document.querySelector<HTMLElement>('[data-tool="storageCapacity"]');
+  if (root) {
+    const lang = root.dataset.lang === 'en' ? 'en' : 'tr';
+    const { errors, fileZero } = JSON.parse(root.dataset.messages ?? '{}') as { errors: ErrorMessages; fileZero: string };
+    const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
+    const cap = $<HTMLInputElement>('sc-cap'), store = $<HTMLInputElement>('sc-store'), file = $<HTMLInputElement>('sc-file');
+    const capUnit = $<HTMLSelectElement>('sc-cap-unit'), storeUnit = $<HTMLSelectElement>('sc-store-unit'), fileUnit = $<HTMLSelectElement>('sc-file-unit');
+    const capErr = $('sc-cap-err'), storeErr = $('sc-store-err'), fileErr = $('sc-file-err');
+    const fit = $('sc-fit');
+    const cell = (k: string) => root.querySelector(`[data-sc="${k}"]`)!;
+    const clearCap = () => ['bytes', 'gib', 'tib', 'pct'].forEach((k) => (cell(k).textContent = '–'));
+
+    bindInputs(root, () => {
+      // --- Etiket kapasitesi
+      const c = readNumber(cap);
+      if (!c.ok) { setFieldError(cap, capErr, errors[c.reason]); clearCap(); }
+      else {
+        const r = advertisedCapacity(c.value, capUnit.value as AdvertisedUnit);
+        if (!r.ok) { setFieldError(cap, capErr, errors[r.error]); clearCap(); }
+        else {
+          setFieldError(cap, capErr, null);
+          cell('bytes').textContent = formatNumber(r.value.bytes, lang);
+          cell('gib').textContent = formatNumber(r.value.gib, lang);
+          cell('tib').textContent = formatNumber(r.value.tib, lang);
+          cell('pct').textContent = formatNumber(r.value.shownSmallerPercent, lang, 4);
+        }
+      }
+
+      // --- Kaç dosya sığar
+      const s = readNumber(store), f = readNumber(file);
+      let valid = true;
+      if (!s.ok) { setFieldError(store, storeErr, errors[s.reason]); valid = false; }
+      else if (s.value < 0) { setFieldError(store, storeErr, errors.negative); valid = false; }
+      else setFieldError(store, storeErr, null);
+      if (!f.ok) { setFieldError(file, fileErr, errors[f.reason]); valid = false; }
+      else if (f.value < 0) { setFieldError(file, fileErr, errors.negative); valid = false; }
+      else if (f.value === 0) { setFieldError(file, fileErr, fileZero); valid = false; }
+      else setFieldError(file, fileErr, null);
+      if (!valid || !s.ok || !f.ok) { fit.textContent = '–'; return; }
+      const n = filesThatFit(s.value, storeUnit.value as DataUnitId, f.value, fileUnit.value as DataUnitId);
+      if (!n.ok) { fit.textContent = '–'; setFieldError(store, storeErr, errors[n.error]); return; }
+      fit.textContent = formatInteger(n.value, lang);
+    });
+  }
+</script>

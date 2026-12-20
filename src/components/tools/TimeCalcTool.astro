@@ -1,0 +1,130 @@
+---
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tc = useToolTexts(lang);
+const t = tc.timeCalc;
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-white px-3 text-lg';
+const parts = ['days', 'hours', 'minutes', 'seconds'] as const;
+const groups = [
+  { id: 'a', title: t.first, defaults: { days: '0', hours: '1', minutes: '45', seconds: '0' } },
+  { id: 'b', title: t.second, defaults: { days: '0', hours: '2', minutes: '30', seconds: '0' } },
+] as const;
+const msgs = { errors: tc.common.errors, negativeResult: t.negativeResult, clockEmpty: t.clockEmpty, duration: t.duration };
+---
+<div data-tool="timeCalc" data-lang={lang} data-messages={JSON.stringify(msgs)} class="grid gap-10">
+  <section aria-labelledby="tc-add-h" class="grid gap-4">
+    <h2 id="tc-add-h" class="text-xl font-bold tracking-tight">{t.addTitle}</h2>
+    {groups.map((g) => (
+      <fieldset class="grid gap-2">
+        <legend class="text-sm font-semibold">{g.title}</legend>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {parts.map((p) => (
+            <div>
+              <label for={`tc-${g.id}-${p}`} class="block text-xs font-semibold text-muted">{t.fields[p]}</label>
+              <input id={`tc-${g.id}-${p}`} type="text" inputmode="decimal" autocomplete="off" value={g.defaults[p]} class={field} />
+            </div>
+          ))}
+        </div>
+        <p id={`tc-${g.id}-err`} role="alert" hidden class="text-sm font-semibold text-[#b00020]"></p>
+      </fieldset>
+    ))}
+    <div class="sm:w-1/2">
+      <label for="tc-op" class="block text-sm font-semibold">{t.opLabel}</label>
+      <select id="tc-op" class={field}>
+        <option value="add" selected>{t.ops.add}</option>
+        <option value="subtract">{t.ops.subtract}</option>
+      </select>
+    </div>
+    <p class="text-sm text-muted">{tc.common.decimalHint}</p>
+    <div class="border-t border-rule pt-4" aria-live="polite">
+      <p class="text-sm font-semibold">{t.resultLabel}</p>
+      <p id="tc-add-result" class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">–</p>
+      <p class="mt-2 text-sm text-muted">{t.totalSecondsLabel}: <span id="tc-add-seconds" class="font-mono tabular-nums">–</span></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="tc-clock-h" class="grid gap-4 border-t-2 border-ink pt-8">
+    <h2 id="tc-clock-h" class="text-xl font-bold tracking-tight">{t.clockTitle}</h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="tc-start" class="block text-sm font-semibold">{t.startLabel}</label>
+        <input id="tc-start" type="time" value="22:00" class={field} />
+      </div>
+      <div>
+        <label for="tc-end" class="block text-sm font-semibold">{t.endLabel}</label>
+        <input id="tc-end" type="time" value="06:00" class={field} />
+      </div>
+    </div>
+    <p class="text-sm text-muted">{t.overnightNote}</p>
+    <p id="tc-clock-err" role="alert" hidden class="text-sm font-semibold text-[#b00020]"></p>
+    <div class="border-t border-rule pt-4" aria-live="polite">
+      <p class="text-sm font-semibold">{t.resultLabel}</p>
+      <p id="tc-clock-result" class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">–</p>
+      <p class="mt-2 text-sm text-muted">{t.totalSecondsLabel}: <span id="tc-clock-seconds" class="font-mono tabular-nums">–</span></p>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { addOrSubtract, clockDifference, type DurationParts } from '../../lib/calc/timeCalc';
+  import { formatDuration, type DurationLabels } from '../../lib/formatDuration';
+  import { formatNumber } from '../../lib/formatNumber';
+  import { bindInputs, readNumber, type ErrorMessages } from '../../tools/ui';
+
+  const root = document.querySelector<HTMLElement>('[data-tool="timeCalc"]');
+  if (root) {
+    const lang = root.dataset.lang === 'en' ? 'en' : 'tr';
+    const m = JSON.parse(root.dataset.messages ?? '{}') as { errors: ErrorMessages; negativeResult: string; clockEmpty: string; duration: DurationLabels };
+    const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
+    const fmt = (s: number) => formatDuration(s, m.duration, (n) => formatNumber(n, lang));
+    const keys = ['days', 'hours', 'minutes', 'seconds'] as const;
+
+    const readGroup = (g: 'a' | 'b'): DurationParts | null => {
+      const out = {} as DurationParts;
+      let msg: string | null = null;
+      for (const k of keys) {
+        const el = $<HTMLInputElement>(`tc-${g}-${k}`);
+        const p = readNumber(el);
+        let v = 0, bad = false;
+        if (!p.ok && p.reason === 'invalid') { bad = true; msg ??= m.errors.invalid; }
+        else if (p.ok) {
+          if (p.value < 0) { bad = true; msg ??= m.errors.negative; } else v = p.value;
+        }
+        if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+        out[k] = v;
+      }
+      const errEl = $(`tc-${g}-err`);
+      errEl.hidden = !msg; errEl.textContent = msg ?? '';
+      return msg ? null : out;
+    };
+
+    const showAdd = (text: string, secs: string) => { $('tc-add-result').textContent = text; $('tc-add-seconds').textContent = secs; };
+    const showClock = (text: string, secs: string) => { $('tc-clock-result').textContent = text; $('tc-clock-seconds').textContent = secs; };
+
+    bindInputs(root, () => {
+      // --- Toplama / çıkarma
+      const a = readGroup('a'), b = readGroup('b');
+      const op = $<HTMLSelectElement>('tc-op').value === 'subtract' ? 'subtract' : 'add';
+      const errA = $('tc-a-err');
+      if (!a || !b) showAdd('–', '–');
+      else {
+        const r = addOrSubtract(a, b, op);
+        if (!r.ok) {
+          showAdd('–', '–');
+          errA.hidden = false;
+          errA.textContent = r.error === 'negative' ? m.negativeResult : m.errors[r.error];
+        } else showAdd(fmt(r.value), formatNumber(r.value, lang));
+      }
+
+      // --- Saat farkı
+      const start = $<HTMLInputElement>('tc-start').value, end = $<HTMLInputElement>('tc-end').value;
+      const ce = $('tc-clock-err');
+      if (!start || !end) { showClock('–', '–'); ce.hidden = false; ce.textContent = m.clockEmpty; return; }
+      const d = clockDifference(start, end);
+      if (!d.ok) { showClock('–', '–'); ce.hidden = false; ce.textContent = m.errors[d.error]; return; }
+      ce.hidden = true; ce.textContent = '';
+      showClock(fmt(d.value), formatNumber(d.value, lang));
+    });
+  }
+</script>

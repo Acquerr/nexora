@@ -1,0 +1,91 @@
+---
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tc = useToolTexts(lang);
+const t = tc.screenPpi;
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-white px-3 text-lg';
+const err = 'mt-1 text-sm font-semibold text-[#b00020]';
+const msgs = { errors: tc.common.errors, pxInteger: t.pxInteger, inch: t.inch };
+const rows = [['ppi', t.rowPpi], ['pitch', t.rowPitch], ['mp', t.rowMegapixels], ['w', t.rowWidth], ['h', t.rowHeight]] as const;
+---
+<div data-tool="screenPpi" data-lang={lang} data-messages={JSON.stringify(msgs)} class="grid gap-6">
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div>
+      <label for="pp-w" class="block text-sm font-semibold">{t.widthLabel}</label>
+      <input id="pp-w" type="text" inputmode="numeric" autocomplete="off" value="1920" aria-describedby="pp-w-err" class={field} />
+      <p id="pp-w-err" role="alert" hidden class={err}></p>
+    </div>
+    <div>
+      <label for="pp-h" class="block text-sm font-semibold">{t.heightLabel}</label>
+      <input id="pp-h" type="text" inputmode="numeric" autocomplete="off" value="1080" aria-describedby="pp-h-err" class={field} />
+      <p id="pp-h-err" role="alert" hidden class={err}></p>
+    </div>
+    <div>
+      <label for="pp-d" class="block text-sm font-semibold">{t.diagonalLabel}</label>
+      <input id="pp-d" type="text" inputmode="decimal" autocomplete="off" value="24" aria-describedby="pp-d-err" class={field} />
+      <p id="pp-d-err" role="alert" hidden class={err}></p>
+    </div>
+  </div>
+  <p class="-mt-3 text-sm text-muted">{tc.common.decimalHint}</p>
+  <div class="overflow-x-auto" aria-live="polite">
+    <table class="w-full table-fixed border-collapse text-left">
+      <caption class="pb-2 text-left text-sm font-semibold">{t.tableCaption}</caption>
+      <thead><tr class="border-b-2 border-ink"><th scope="col" class="w-1/2 py-2 pr-2">{t.colItem}</th><th scope="col" class="py-2 text-right">{t.colValue}</th></tr></thead>
+      <tbody>
+        {rows.map(([k, label]) => (
+          <tr class="border-b border-rule">
+            <th scope="row" class="py-2 pr-2 align-top font-normal">{label}</th>
+            <td class="break-words py-2 text-right align-top font-mono text-sm tabular-nums sm:text-base" data-pp={k}>–</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  import { screenPpi } from '../../lib/calc/screenPpi';
+  import { formatNumber } from '../../lib/formatNumber';
+  import { bindInputs, readNumber, setFieldError, type ErrorMessages } from '../../tools/ui';
+
+  const root = document.querySelector<HTMLElement>('[data-tool="screenPpi"]');
+  if (root) {
+    const lang = root.dataset.lang === 'en' ? 'en' : 'tr';
+    const { errors, pxInteger, inch } = JSON.parse(root.dataset.messages ?? '{}') as { errors: ErrorMessages; pxInteger: string; inch: string };
+    const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
+    const w = $<HTMLInputElement>('pp-w'), h = $<HTMLInputElement>('pp-h'), d = $<HTMLInputElement>('pp-d');
+    const wErr = $('pp-w-err'), hErr = $('pp-h-err'), dErr = $('pp-d-err');
+    const keys = ['ppi', 'pitch', 'mp', 'w', 'h'];
+    const cell = (k: string) => root.querySelector(`[data-pp="${k}"]`)!;
+    const clear = () => keys.forEach((k) => (cell(k).textContent = '–'));
+
+    const px = (input: HTMLInputElement, errEl: HTMLElement): number | null => {
+      const p = readNumber(input);
+      if (!p.ok) { setFieldError(input, errEl, p.reason === 'empty' ? errors.empty : pxInteger); return null; }
+      if (!Number.isInteger(p.value) || p.value <= 0) { setFieldError(input, errEl, pxInteger); return null; }
+      setFieldError(input, errEl, null);
+      return p.value;
+    };
+
+    bindInputs(root, () => {
+      const wv = px(w, wErr), hv = px(h, hErr);
+      const dp = readNumber(d);
+      let dv: number | null = null;
+      if (!dp.ok) setFieldError(d, dErr, errors[dp.reason]);
+      else if (dp.value < 0) setFieldError(d, dErr, errors.negative);
+      else if (dp.value === 0) setFieldError(d, dErr, errors.zero);
+      else { setFieldError(d, dErr, null); dv = dp.value; }
+      if (wv === null || hv === null || dv === null) { clear(); return; }
+
+      const r = screenPpi({ widthPx: wv, heightPx: hv, diagonalInch: dv });
+      if (!r.ok) { clear(); setFieldError(d, dErr, errors[r.error]); return; }
+      const v = r.value;
+      cell('ppi').textContent = formatNumber(v.ppi, lang, 5);
+      cell('pitch').textContent = formatNumber(v.pixelPitchMm, lang, 4);
+      cell('mp').textContent = formatNumber(v.megapixels, lang, 4);
+      cell('w').textContent = `${formatNumber(v.widthInch, lang, 4)} ${inch} (${formatNumber(v.widthCm, lang, 4)} cm)`;
+      cell('h').textContent = `${formatNumber(v.heightInch, lang, 4)} ${inch} (${formatNumber(v.heightCm, lang, 4)} cm)`;
+    });
+  }
+</script>

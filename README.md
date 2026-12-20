@@ -41,3 +41,4 @@ Gizli anahtarlar kaynak koda ve depoya yazılmaz; Cloudflare "Variables and Secr
 - `docs/ARCHITECTURE.md` – mimari kararlar ve yeni dil/sayfa ekleme
 - `docs/DESIGN-SYSTEM.md` – renkler, yazı tipi, bileşenler
 - `docs/TOOLS.md` – araç altyapısı ve yeni araç ekleme
+- `docs/CONTENT.md` – içerik üst verisi ve doğrulama kuralları

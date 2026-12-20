@@ -1,7 +1,7 @@
 name: Faz 2 ac
 on:
   push:
-    branches: [faz-2]
+    branches: [faz-2-1]
 permissions:
   contents: write
 jobs:

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ToolCard from '../../../components/ToolCard.astro';
+import { GUIDES, GUIDE_LIST_SEGMENT, GUIDE_UI, guideHref, guideListAlt } from '../../../content/guides';
+const lang = 'en';
+const ui = GUIDE_UI[lang];
+---
+<BaseLayout lang={lang} title={ui.listTitle} description={ui.listDescription} path={GUIDE_LIST_SEGMENT[lang]} alt={guideListAlt()}>
+  <div class="page-wrap pt-12">
+    <h1 class="max-w-4xl font-extrabold leading-[1.05] tracking-tight text-balance" style="font-size: clamp(2rem, 5vw, 3.5rem)">{ui.listH1}</h1>
+    <p class="prose-measure mt-4 text-lg text-muted">{ui.listLead}</p>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+      {GUIDES.map((g) => <ToolCard href={guideHref(lang, g)} name={g[lang].title} summary={g[lang].lead} cta={ui.read} />)}
+    </div>
+  </div>
+</BaseLayout>

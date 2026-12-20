@@ -1,6 +1,7 @@
 ---
 import { otherLang, localePath, pathFor, useTranslations, type AltPaths, type Lang } from '../i18n/utils';
 import { listHref } from '../tools/registry';
+import { GUIDE_UI, guideListHref } from '../content/guides';
 interface Props { lang: Lang; path?: string; alt?: AltPaths }
 const { lang, path = '', alt } = Astro.props;
 const t = useTranslations(lang);
@@ -13,6 +14,7 @@ const other = otherLang(lang);
     </a>
     <nav aria-label={t.nav.mainNav} class="flex items-center gap-5 text-sm font-medium">
       <a class="hover:underline" href={listHref(lang)}>{t.nav.tools}</a>
+      <a class="hover:underline" href={guideListHref(lang)}>{GUIDE_UI[lang].nav}</a>
       <a class="hidden hover:underline sm:inline" href={`${localePath(lang)}#about`}>{t.nav.about}</a>
       <a class="hidden hover:underline sm:inline" href={`${localePath(lang)}#principles`}>{t.nav.principles}</a>
       <a

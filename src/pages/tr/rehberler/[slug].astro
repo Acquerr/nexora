@@ -1,0 +1,10 @@
+---
+import GuideLayout from '../../../components/GuideLayout.astro';
+import { GUIDES } from '../../../content/guides';
+
+export function getStaticPaths() {
+  return GUIDES.map((guide) => ({ params: { slug: guide.tr.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+---
+<GuideLayout lang="tr" guide={guide} />

@@ -1,9 +1,12 @@
 ---
 import { localePath, useTranslations, type Lang } from '../i18n/utils';
 import { listHref } from '../tools/registry';
+import ToolCard from './ToolCard.astro';
+import { GUIDES, GUIDE_UI, guideHref, guideListHref } from '../content/guides';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const ui = GUIDE_UI[lang];
 ---
 <section class="graph-paper border-b-2 border-ink">
   <div class="page-wrap pb-0 pt-16 sm:pt-24">
@@ -15,6 +18,16 @@ const t = useTranslations(lang);
       <a class="btn btn-line" href={`${localePath(lang)}#about`}>{t.nav.about}</a>
     </div>
     <div class="ruler mt-14" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="guides" class="page-wrap pt-20" aria-labelledby="guides-h">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <h2 id="guides-h" class="text-title font-bold leading-tight tracking-tight">{ui.homeTitle}</h2>
+    <a class="text-sm font-semibold underline underline-offset-4" href={guideListHref(lang)}>{ui.nav} →</a>
+  </div>
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    {GUIDES.map((g) => <ToolCard href={guideHref(lang, g)} name={g[lang].title} summary={g[lang].lead} cta={ui.read} />)}
   </div>
 </section>
 

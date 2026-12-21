@@ -6,6 +6,7 @@
 | Veri birimi dönüştürücü | `/tr/araclar/veri-birimi-donusturucu/` | `/en/tools/data-unit-converter/` |
 | İndirme süresi hesaplayıcı | `/tr/araclar/indirme-suresi-hesaplayici/` | `/en/tools/download-time-calculator/` |
 | Elektrik maliyeti hesaplayıcı | `/tr/araclar/elektrik-maliyeti-hesaplayici/` | `/en/tools/electricity-cost-calculator/` |
+| Pil ve powerbank süresi hesaplayıcı | `/tr/araclar/pil-powerbank-suresi-hesaplayici/` | `/en/tools/battery-runtime-calculator/` |
 | Hız hesaplayıcı | `/tr/araclar/hiz-hesaplayici/` | `/en/tools/speed-calculator/` |
 | Depolama kapasitesi hesaplayıcı | `/tr/araclar/depolama-kapasitesi-hesaplayici/` | `/en/tools/storage-capacity-calculator/` |
 | Ekran PPI hesaplayıcı | `/tr/araclar/ekran-ppi-hesaplayici/` | `/en/tools/screen-ppi-calculator/` |

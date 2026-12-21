@@ -1,6 +1,6 @@
 import { localePath, type AltPaths, type Lang } from '../i18n/utils';
 
-export type ToolId = 'dataUnits' | 'downloadTime' | 'electricityCost' | 'speedCalc' | 'storageCapacity' | 'screenPpi' | 'ohmsLaw' | 'timeCalc';
+export type ToolId = 'dataUnits' | 'downloadTime' | 'electricityCost' | 'batteryRuntime' | 'speedCalc' | 'storageCapacity' | 'screenPpi' | 'ohmsLaw' | 'timeCalc';
 
 export interface ToolMeta {
   id: ToolId;
@@ -15,6 +15,7 @@ export const TOOLS: readonly ToolMeta[] = [
   { id: 'dataUnits', slug: { tr: 'veri-birimi-donusturucu', en: 'data-unit-converter' } },
   { id: 'downloadTime', slug: { tr: 'indirme-suresi-hesaplayici', en: 'download-time-calculator' } },
   { id: 'electricityCost', slug: { tr: 'elektrik-maliyeti-hesaplayici', en: 'electricity-cost-calculator' } },
+  { id: 'batteryRuntime', slug: { tr: 'pil-powerbank-suresi-hesaplayici', en: 'battery-runtime-calculator' } },
   { id: 'speedCalc', slug: { tr: 'hiz-hesaplayici', en: 'speed-calculator' } },
   { id: 'storageCapacity', slug: { tr: 'depolama-kapasitesi-hesaplayici', en: 'storage-capacity-calculator' } },
   { id: 'screenPpi', slug: { tr: 'ekran-ppi-hesaplayici', en: 'screen-ppi-calculator' } },

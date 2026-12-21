@@ -153,6 +153,48 @@ export const toolsTr = {
     ],
   },
 
+  batteryRuntime: {
+    name: 'Pil ve powerbank süresi hesaplayıcı',
+    cardSummary: 'Pil kapasitesinden (mAh, Ah, Wh) ve cihazın gücünden kuramsal çalışma süresini hesaplayın.',
+    metaTitle: 'Pil ve powerbank süresi hesaplayıcı: mAh, Wh ve watt ile çalışma süresi – Nexora',
+    metaDescription: 'Pil ya da powerbank kapasitesini (mAh, Ah veya Wh), gerilimi ve cihazın gücünü girin; kuramsal çalışma süresini ve Wh karşılığını görün. Formül ve kaynaklar sayfada.',
+    h1: 'Pil ve powerbank süresi hesaplayıcı',
+    lead: 'Kapasiteyi, nominal gerilimi ve cihazın çektiği gücü girerek pilin kuramsal olarak ne kadar dayanacağını bulun. Gerçek süre, kayıplar yüzünden kısa olabilir; verimlilik alanı bunu yaklaşık hesaba katmanıza yardım eder.',
+    capacityLabel: 'Pil kapasitesi',
+    capacityUnitLabel: 'Kapasite birimi',
+    voltageLabel: 'Nominal gerilim (V)',
+    voltageHelp: 'mAh ve Ah, tek başına enerji değildir; Wh’ye çevirmek için gerilim gerekir. Pilin ya da powerbank’in etiketindeki değeri girin. Birim Wh ise bu alan kullanılmaz.',
+    loadLabel: 'Cihazın gücü (W)',
+    efficiencyLabel: 'Verimlilik (%)',
+    efficiencyHelp: '100, pilin enerjisinin tamamının cihaza ulaştığı kuramsal durumdur. Dönüştürme kayıpları varsa daha küçük bir değer girin.',
+    efficiencyRange: '1 ile 100 arasında bir değer girin.',
+    resultLabel: 'Kuramsal çalışma süresi',
+    energyLabel: 'Kapasitenin enerji karşılığı',
+    usableLabel: 'Kullanılabilir enerji',
+    hoursLabel: 'Toplam saat',
+    duration: { d: 'gün', h: 'sa', m: 'dk', s: 'sn', lessThanSecond: '1 saniyeden kısa' },
+    formulaLines: [
+      'enerji (Wh) = kapasite (Ah) × gerilim (V); mAh için ÷ 1000',
+      'süre (saat) = enerji (Wh) × verimlilik ÷ 100 ÷ güç (W)',
+      'kapasite Wh olarak verilmişse gerilim gerekmez',
+    ],
+    formulaNote: 'Güç, gerilim ve akımın çarpımıdır (P = V × I); enerji ise gücün süreyle çarpımıdır. Cihazın çektiği güç kullanım sırasında değişiyorsa ortalama değeri girmek daha gerçekçi sonuç verir.',
+    exampleLines: [
+      '20000 mAh × 3,7 V ÷ 1000 = {wh} Wh',
+      '10 W’lık cihazla, %100 verimlilikte: {t1}',
+      'Aynı cihazla %80 verimlilikte: {t2}',
+    ],
+    sources: [
+      { label: 'OpenStax – Fizik, 19.4 Elektrik gücü', url: 'https://openstax.org/books/physics/pages/19-4-electric-power', note: 'Güç = gerilim × akım (P = IV); güç watt (J/sn) ile ölçülür. Sayfadaki pil örneğinde mA·h değeri ve akımdan çalışma süresi bulunur.' },
+      { label: 'IEEE Technology Navigator – kWh', url: 'https://technav.ieee.org/topic/kwh/', note: 'Enerji birimi, gücün süreyle çarpımıdır (kilovat saat). Wh bunun binde biridir.' },
+    ],
+    faq: [
+      { q: 'mAh ile Wh arasındaki fark nedir?', a: 'mAh (miliamper saat) pilin verebileceği elektrik yükünü gösterir, enerji değildir. Enerjiyi bulmak için gerilimle çarpmak gerekir: Wh = mAh × V ÷ 1000. Bu yüzden farklı gerilimli iki pilin mAh değerleri doğrudan karşılaştırılamaz.' },
+      { q: 'Gerçek süre neden hesaptan kısa çıkar?', a: 'Hesap, pilin enerjisinin tamamının cihaza ulaştığı kuramsal durumu varsayar. Gerilim dönüştürme gibi kayıplar süreyi kısaltabilir. Bunu verimlilik alanıyla yaklaşık olarak hesaba katabilirsiniz.' },
+      { q: 'Cihazımın gücünü nereden bulurum?', a: 'Cihazın ya da adaptörünün etiketinde watt cinsinden güç, ya da volt ve amper değerleri yazar. Volt ile amperi çarparak watt bulunur. Kullanım sırasında güç değişiyorsa ortalama bir değer girin.' },
+    ],
+  },
+
   speedCalc: {
     name: 'Hız hesaplayıcı',
     cardSummary: 'Aktarılan veri ve süreden ortalama hızı hesaplayın; Mbps, MB/sn gibi hız birimlerini çevirin.',

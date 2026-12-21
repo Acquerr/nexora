@@ -135,9 +135,11 @@ describe('kWh rehberi', () => {
     expect(text(g, 'en')).toContain('182.5 kWh');
     expect(text(g, 'en')).toContain('= 60 currency units');
   });
-  it('IEEE örneği: 2 kW × 3 saat = 6 kWh', () => {
-    const r = electricityCost({ powerW: 2000, hoursPerDay: 3, pricePerKwh: 1 });
-    expect(r.ok && r.value.kwhPerDay).toBe(6);
+  it('1,5 kW × 2 saat = 3 kWh', () => {
+    const r = electricityCost({ powerW: 1500, hoursPerDay: 2, pricePerKwh: 1 });
+    expect(r.ok && r.value.kwhPerDay).toBe(3);
+    expect(text(g, 'tr')).toContain('1,5 kW');
+    expect(text(g, 'en')).toContain('1.5 kW');
   });
 });
 

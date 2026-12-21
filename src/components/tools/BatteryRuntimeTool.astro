@@ -1,0 +1,108 @@
+---
+import { CAPACITY_UNITS } from '../../lib/calc/batteryRuntime';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tc = useToolTexts(lang);
+const t = tc.batteryRuntime;
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-surface px-3 text-lg';
+const msgs = { errors: tc.common.errors, efficiencyRange: t.efficiencyRange, duration: t.duration };
+---
+<div data-tool="batteryRuntime" data-lang={lang} data-messages={JSON.stringify(msgs)} class="grid gap-6">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="br-cap" class="block text-sm font-semibold">{t.capacityLabel}</label>
+      <input id="br-cap" type="text" inputmode="decimal" autocomplete="off" value="20000" aria-describedby="br-cap-err" class={field} />
+      <p id="br-cap-err" role="alert" hidden class="mt-1 text-sm font-semibold text-danger"></p>
+    </div>
+    <div>
+      <label for="br-unit" class="block text-sm font-semibold">{t.capacityUnitLabel}</label>
+      <select id="br-unit" class={field}>
+        {CAPACITY_UNITS.map((u) => <option value={u} selected={u === 'mAh'}>{u}</option>)}
+      </select>
+    </div>
+    <div class="sm:col-span-2" id="br-voltage-group">
+      <label for="br-volt" class="block text-sm font-semibold">{t.voltageLabel}</label>
+      <input id="br-volt" type="text" inputmode="decimal" autocomplete="off" value="3.7" aria-describedby="br-volt-help br-volt-err" class={field} />
+      <p id="br-volt-help" class="mt-1 text-sm text-muted">{tc.common.decimalHint} {t.voltageHelp}</p>
+      <p id="br-volt-err" role="alert" hidden class="mt-1 text-sm font-semibold text-danger"></p>
+    </div>
+    <div>
+      <label for="br-load" class="block text-sm font-semibold">{t.loadLabel}</label>
+      <input id="br-load" type="text" inputmode="decimal" autocomplete="off" value="10" aria-describedby="br-load-err" class={field} />
+      <p id="br-load-err" role="alert" hidden class="mt-1 text-sm font-semibold text-danger"></p>
+    </div>
+    <div>
+      <label for="br-eff" class="block text-sm font-semibold">{t.efficiencyLabel}</label>
+      <input id="br-eff" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="br-eff-help br-eff-err" class={field} />
+      <p id="br-eff-err" role="alert" hidden class="mt-1 text-sm font-semibold text-danger"></p>
+    </div>
+    <p id="br-eff-help" class="-mt-2 text-sm text-muted sm:col-span-2">{t.efficiencyHelp}</p>
+  </div>
+
+  <div class="border-t-2 border-ink pt-5" aria-live="polite">
+    <p class="text-sm font-semibold">{t.resultLabel}</p>
+    <p id="br-result" class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">–</p>
+    <dl class="mt-3 grid gap-1 text-sm text-muted">
+      <div class="flex flex-wrap gap-x-2"><dt>{t.hoursLabel}:</dt><dd id="br-hours" class="font-mono tabular-nums">–</dd></div>
+      <div class="flex flex-wrap gap-x-2"><dt>{t.energyLabel}:</dt><dd id="br-energy" class="font-mono tabular-nums">–</dd></div>
+      <div class="flex flex-wrap gap-x-2"><dt>{t.usableLabel}:</dt><dd id="br-usable" class="font-mono tabular-nums">–</dd></div>
+    </dl>
+  </div>
+</div>
+
+<script>
+  import { batteryRuntime, type CapacityUnit } from '../../lib/calc/batteryRuntime';
+  import { formatDuration, type DurationLabels } from '../../lib/formatDuration';
+  import { formatNumber } from '../../lib/formatNumber';
+  import { bindInputs, readNumber, setFieldError, type ErrorMessages } from '../../tools/ui';
+
+  const root = document.querySelector<HTMLElement>('[data-tool="batteryRuntime"]');
+  if (root) {
+    const lang = root.dataset.lang === 'en' ? 'en' : 'tr';
+    const msgs = JSON.parse(root.dataset.messages ?? '{}') as { errors: ErrorMessages; efficiencyRange: string; duration: DurationLabels };
+    const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
+    const cap = $<HTMLInputElement>('br-cap'), volt = $<HTMLInputElement>('br-volt'), load = $<HTMLInputElement>('br-load'), eff = $<HTMLInputElement>('br-eff');
+    const unit = $<HTMLSelectElement>('br-unit');
+    const capErr = $('br-cap-err'), voltErr = $('br-volt-err'), loadErr = $('br-load-err'), effErr = $('br-eff-err');
+    const voltGroup = $('br-voltage-group');
+    const out = $('br-result'), outHours = $('br-hours'), outEnergy = $('br-energy'), outUsable = $('br-usable');
+
+    const clear = () => { for (const el of [out, outHours, outEnergy, outUsable]) el.textContent = '–'; };
+
+    /** Sayı alanını doğrular; geçerliyse değeri, değilse null döndürür. */
+    const check = (input: HTMLInputElement, errEl: HTMLElement, opts: { allowZero: boolean }) => {
+      const p = readNumber(input);
+      if (!p.ok) { setFieldError(input, errEl, msgs.errors[p.reason]); return null; }
+      if (p.value < 0) { setFieldError(input, errEl, msgs.errors.negative); return null; }
+      if (!opts.allowZero && p.value === 0) { setFieldError(input, errEl, msgs.errors.zero); return null; }
+      setFieldError(input, errEl, null);
+      return p.value;
+    };
+
+    bindInputs(root, () => {
+      const u = unit.value as CapacityUnit;
+      const needsVoltage = u !== 'Wh';
+      voltGroup.hidden = !needsVoltage;
+
+      const c = check(cap, capErr, { allowZero: true });
+      const v = needsVoltage ? check(volt, voltErr, { allowZero: false }) : (setFieldError(volt, voltErr, null), undefined);
+      const l = check(load, loadErr, { allowZero: false });
+
+      const ef = readNumber(eff);
+      let effValue: number | null = null;
+      if (!ef.ok) setFieldError(eff, effErr, msgs.errors[ef.reason]);
+      else if (ef.value <= 0 || ef.value > 100) setFieldError(eff, effErr, msgs.efficiencyRange);
+      else { setFieldError(eff, effErr, null); effValue = ef.value; }
+
+      if (c === null || v === null || l === null || effValue === null) { clear(); return; }
+
+      const r = batteryRuntime({ capacity: c, unit: u, voltage: v, loadW: l, efficiencyPercent: effValue });
+      if (!r.ok) { clear(); setFieldError(cap, capErr, msgs.errors[r.error]); return; }
+      out.textContent = formatDuration(r.value.hours * 3600, msgs.duration, (n) => formatNumber(n, lang));
+      outHours.textContent = formatNumber(r.value.hours, lang);
+      outEnergy.textContent = `${formatNumber(r.value.energyWh, lang)} Wh`;
+      outUsable.textContent = `${formatNumber(r.value.usableWh, lang)} Wh`;
+    });
+  }
+</script>

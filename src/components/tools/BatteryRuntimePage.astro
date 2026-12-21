@@ -1,0 +1,23 @@
+---
+import ToolLayout from '../ToolLayout.astro';
+import BatteryRuntimeTool from './BatteryRuntimeTool.astro';
+import { batteryRuntime } from '../../lib/calc/batteryRuntime';
+import { formatDuration } from '../../lib/formatDuration';
+import { formatNumber } from '../../lib/formatNumber';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useToolTexts(lang).batteryRuntime;
+const run = (eff: number) => batteryRuntime({ capacity: 20000, unit: 'mAh', voltage: 3.7, loadW: 10, efficiencyPercent: eff });
+const dur = (eff: number) => {
+  const r = run(eff);
+  return r.ok ? formatDuration(r.value.hours * 3600, t.duration, (n) => formatNumber(n, lang)) : '–';
+};
+const base = run(100);
+const fill: Record<string, string> = { wh: base.ok ? formatNumber(base.value.energyWh, lang) : '–', t1: dur(100), t2: dur(80) };
+const exampleLines = t.exampleLines.map((l) => l.replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''));
+---
+<ToolLayout lang={lang} id="batteryRuntime" name={t.name} metaTitle={t.metaTitle} metaDescription={t.metaDescription} h1={t.h1} lead={t.lead}
+  formula={{ lines: t.formulaLines, note: t.formulaNote }} example={{ lines: exampleLines }} sources={t.sources} faq={t.faq}>
+  <BatteryRuntimeTool lang={lang} />
+</ToolLayout>

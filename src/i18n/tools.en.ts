@@ -158,6 +158,48 @@ export const toolsEn: ToolsDict = {
     ],
   },
 
+  batteryRuntime: {
+    name: 'Battery and power bank runtime calculator',
+    cardSummary: 'Work out the theoretical runtime from a battery’s capacity (mAh, Ah, Wh) and a device’s power.',
+    metaTitle: 'Battery and power bank runtime calculator: mAh, Wh and watts – Nexora',
+    metaDescription: 'Enter a battery or power bank capacity (mAh, Ah or Wh), the voltage and a device’s power to see the theoretical runtime and the Wh equivalent. Formula and sources on the page.',
+    h1: 'Battery and power bank runtime calculator',
+    lead: 'Enter the capacity, the nominal voltage and the power a device draws to see how long the battery should last in theory. Real runtimes can be shorter because of losses; the efficiency field lets you allow for that roughly.',
+    capacityLabel: 'Battery capacity',
+    capacityUnitLabel: 'Capacity unit',
+    voltageLabel: 'Nominal voltage (V)',
+    voltageHelp: 'mAh and Ah are not energy by themselves; converting to Wh needs the voltage. Enter the value printed on the battery or power bank. This field is not used when the unit is Wh.',
+    loadLabel: 'Device power (W)',
+    efficiencyLabel: 'Efficiency (%)',
+    efficiencyHelp: '100 is the theoretical case where all of the battery’s energy reaches the device. If there are conversion losses, enter a smaller value.',
+    efficiencyRange: 'Enter a value between 1 and 100.',
+    resultLabel: 'Theoretical runtime',
+    energyLabel: 'Energy equivalent of the capacity',
+    usableLabel: 'Usable energy',
+    hoursLabel: 'Total hours',
+    duration: { d: 'd', h: 'h', m: 'min', s: 's', lessThanSecond: 'Under 1 second' },
+    formulaLines: [
+      'energy (Wh) = capacity (Ah) × voltage (V); divide by 1000 for mAh',
+      'runtime (hours) = energy (Wh) × efficiency ÷ 100 ÷ power (W)',
+      'if the capacity is given in Wh, no voltage is needed',
+    ],
+    formulaNote: 'Power is voltage times current (P = V × I), and energy is power times time. If the device’s power varies during use, entering the average gives a more realistic result.',
+    exampleLines: [
+      '20000 mAh × 3.7 V ÷ 1000 = {wh} Wh',
+      'With a 10 W device at 100% efficiency: {t1}',
+      'Same device at 80% efficiency: {t2}',
+    ],
+    sources: [
+      { label: 'OpenStax – Physics, 19.4 Electric power', url: 'https://openstax.org/books/physics/pages/19-4-electric-power', note: 'Power = voltage × current (P = IV); power is measured in watts (J/s). The battery example on the page finds a runtime from an mA·h rating and a current.' },
+      { label: 'IEEE Technology Navigator – kWh', url: 'https://technav.ieee.org/topic/kwh/', note: 'The energy unit is power multiplied by time (kilowatt hour). A Wh is one thousandth of that.' },
+    ],
+    faq: [
+      { q: 'What is the difference between mAh and Wh?', a: 'mAh (milliamp hours) shows the electric charge a battery can deliver; it is not energy. To get energy you multiply by the voltage: Wh = mAh × V ÷ 1000. That is why the mAh ratings of two batteries with different voltages cannot be compared directly.' },
+      { q: 'Why is the real runtime shorter than the calculation?', a: 'The calculation assumes the theoretical case where all of the battery’s energy reaches the device. Losses such as voltage conversion can shorten the runtime. You can approximate that with the efficiency field.' },
+      { q: 'Where do I find my device’s power?', a: 'The label on the device or its adapter lists the power in watts, or the volts and amps. Multiply volts by amps to get watts. If the power varies during use, enter an average.' },
+    ],
+  },
+
   speedCalc: {
     name: 'Speed calculator',
     cardSummary: 'Work out the average speed from the data transferred and the time taken; convert speed units such as Mbps and MB/s.',

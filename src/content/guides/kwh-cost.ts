@@ -2,10 +2,10 @@ import type { Guide } from '../guides';
 
 const sources = {
   tr: [
-    { label: 'IEEE Technology Navigator – kWh', url: 'https://technav.ieee.org/topic/kwh/', note: 'kWh, bir saat boyunca sürdürülen bir kilovatlık gücün enerjisidir; konut faturaları kWh ile gösterilir; 2 kW’lık ısıtıcı 3 saatte 6 kWh harcar.' },
+    { label: 'IEEE Technology Navigator – kWh', url: 'https://technav.ieee.org/topic/kwh/', note: 'kWh, bir saat boyunca sürdürülen bir kilovatlık gücün enerjisine eşit bir enerji birimidir; konut faturaları kWh ile gösterilir.' },
   ],
   en: [
-    { label: 'IEEE Technology Navigator – kWh', url: 'https://technav.ieee.org/topic/kwh/', note: 'A kWh is the energy of one kilowatt sustained for one hour; residential bills are expressed in kWh; a 2 kW heater running three hours uses 6 kWh.' },
+    { label: 'IEEE Technology Navigator – kWh', url: 'https://technav.ieee.org/topic/kwh/', note: 'A kWh is a unit of energy equal to one kilowatt sustained for one hour; residential bills are expressed in kWh.' },
   ],
 } as const;
 
@@ -27,7 +27,7 @@ export const kwhGuide: Guide = {
         h: 'kWh nedir?',
         p: [
           'IEEE’nin tanımıyla kWh, bir saat boyunca sürdürülen bir kilovatlık gücün enerjisine eşit bir enerji birimidir. Konut faturaları kWh cinsinden ifade edilir.',
-          'IEEE’nin örneği: 2 kW’lık bir ısıtıcı üç saat çalışırsa 6 kWh harcar.',
+          'Örneğin 1,5 kW gücündeki bir cihaz iki saat çalışırsa 3 kWh enerji harcar.',
         ],
       },
       {
@@ -76,7 +76,7 @@ export const kwhGuide: Guide = {
         h: 'What is a kWh?',
         p: [
           'IEEE defines a kWh as a unit of energy equal to one kilowatt of power sustained for one hour. Residential bills are expressed in kWh.',
-          'IEEE’s example: a 2 kW space heater running for three hours uses 6 kWh.',
+          'For example, a 1.5 kW appliance that runs for two hours uses 3 kWh.',
         ],
       },
       {

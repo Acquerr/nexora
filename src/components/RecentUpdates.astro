@@ -1,0 +1,26 @@
+---
+import { recentUpdates, formatUpdateDate } from '../content/updates';
+import { SEARCH_UI } from '../search/config';
+import type { Lang } from '../i18n/utils';
+interface Props { lang: Lang; limit?: number }
+const { lang, limit = 6 } = Astro.props;
+const ui = SEARCH_UI[lang];
+const items = recentUpdates(lang, limit);
+---
+{items.length > 0 && (
+  <section id="recent" class="page-wrap pt-20" aria-labelledby="recent-h">
+    <h2 id="recent-h" class="text-title font-bold leading-tight tracking-tight">{ui.recentTitle}</h2>
+    <ul class="mt-6 border-t-2 border-ink">
+      {items.map((it) => (
+        <li class="border-b border-rule py-4">
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-muted">
+            <time datetime={it.date}>{formatUpdateDate(it.date, lang)}</time>
+            <span class="border border-ink px-1.5 text-xs font-semibold uppercase tracking-wide text-ink">{it.kind === 'tool' ? ui.recentNewTool : ui.recentGuide}</span>
+          </div>
+          <a class="mt-1 block text-lg font-bold underline-offset-4 hover:underline" href={it.href}>{it.title}</a>
+          <p class="prose-measure mt-1 text-muted">{it.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

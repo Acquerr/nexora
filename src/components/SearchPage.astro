@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchBox from './SearchBox.astro';
+import { SEARCH_SEGMENT, SEARCH_UI, searchAlt } from '../search/config';
+import { buildSearchIndex } from '../search';
+import { listHref } from '../tools/registry';
+import { guideListHref } from '../content/guides';
+import type { Lang } from '../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ui = SEARCH_UI[lang];
+const index = buildSearchIndex(lang);
+const json = JSON.stringify(index).replace(/</g, '\\u003c');
+const labels = JSON.stringify({ hint: ui.hint, none: ui.none, count: ui.count, types: ui.types });
+const groups = (['tool', 'guide', 'page'] as const).map((t) => ({ t, items: index.filter((e) => e.type === t) }));
+---
+<BaseLayout lang={lang} title={ui.metaTitle} description={ui.metaDescription} path={SEARCH_SEGMENT[lang]} alt={searchAlt()} noindex>
+  <div class="page-wrap pt-12" data-search data-lang={lang} data-labels={labels}>
+    <h1 class="max-w-4xl font-extrabold leading-[1.05] tracking-tight text-balance" style="font-size: clamp(2rem, 5vw, 3.5rem)">{ui.h1}</h1>
+    <p class="prose-measure mt-4 text-lg text-muted">{ui.lead}</p>
+    <div class="mt-8"><SearchBox lang={lang} id="page-search" /></div>
+
+    <p id="search-status" class="mt-6 text-sm font-semibold" role="status" aria-live="polite"></p>
+    <ul id="search-results" class="mt-2 border-t-2 border-ink" hidden></ul>
+
+    <div id="search-browse" class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-line" href={listHref(lang)}>{ui.browseTools}</a>
+      <a class="btn btn-line" href={guideListHref(lang)}>{ui.browseGuides}</a>
+    </div>
+
+    <noscript>
+      <p class="mt-8 border-l-4 border-gauge bg-surface p-3 text-sm font-medium">{ui.noscript}</p>
+      {groups.map((g) => (
+        <ul class="mt-4 space-y-2">
+          {g.items.map((e) => <li><a class="font-semibold underline underline-offset-4" href={e.url}>{e.title}</a> <span class="text-sm text-muted">({ui.types[g.t]})</span></li>)}
+        </ul>
+      ))}
+    </noscript>
+    <script id="search-data" type="application/json" set:html={json} />
+  </div>
+</BaseLayout>
+
+<script>
+  import { searchEntries, type SearchEntry, type EntryType } from '../lib/search';
+
+  const root = document.querySelector<HTMLElement>('[data-search]');
+  const dataEl = document.getElementById('search-data');
+  if (root && dataEl) {
+    const lang = root.dataset.lang === 'en' ? 'en' : 'tr';
+    const labels = JSON.parse(root.dataset.labels ?? '{}') as { hint: string; none: string; count: string; types: Record<EntryType, string> };
+    const entries = JSON.parse(dataEl.textContent ?? '[]') as SearchEntry[];
+    const input = root.querySelector<HTMLInputElement>('#page-search')!;
+    const form = root.querySelector<HTMLFormElement>('form')!;
+    const status = root.querySelector<HTMLElement>('#search-status')!;
+    const list = root.querySelector<HTMLUListElement>('#search-results')!;
+
+    const render = (query: string) => {
+      const q = query.trim();
+      list.replaceChildren();
+      if (!q) { list.hidden = true; status.textContent = labels.hint; return; }
+      const results = searchEntries(entries, q, lang);
+      list.hidden = results.length === 0;
+      status.textContent = results.length ? labels.count.replace('{n}', String(results.length)) : labels.none;
+      for (const { entry } of results) {
+        const li = document.createElement('li');
+        li.className = 'border-b border-rule py-4';
+        const badge = document.createElement('span');
+        badge.className = 'border border-ink px-1.5 text-xs font-semibold uppercase tracking-wide';
+        badge.textContent = labels.types[entry.type];
+        const a = document.createElement('a');
+        a.className = 'mt-1 block text-lg font-bold underline-offset-4 hover:underline';
+        a.href = entry.url;
+        a.textContent = entry.title;
+        const p = document.createElement('p');
+        p.className = 'prose-measure mt-1 text-muted';
+        p.textContent = entry.description;
+        li.append(badge, a, p);
+        list.append(li);
+      }
+    };
+
+    // Adres çubuğunu günceller (paylaşılabilir ?q=); hiçbir depolama kullanılmaz.
+    const syncUrl = (q: string) => {
+      const url = new URL(location.href);
+      if (q.trim()) url.searchParams.set('q', q.trim()); else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    };
+
+    const initial = new URLSearchParams(location.search).get('q') ?? '';
+    input.value = initial;
+    render(initial);
+    input.addEventListener('input', () => { render(input.value); syncUrl(input.value); });
+    form.addEventListener('submit', (e) => { e.preventDefault(); render(input.value); syncUrl(input.value); });
+  }
+</script>

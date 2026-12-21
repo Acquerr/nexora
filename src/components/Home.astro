@@ -2,6 +2,9 @@
 import { localePath, useTranslations, type Lang } from '../i18n/utils';
 import { listHref } from '../tools/registry';
 import ToolCard from './ToolCard.astro';
+import SearchBox from './SearchBox.astro';
+import RecentUpdates from './RecentUpdates.astro';
+import { SEARCH_UI } from '../search/config';
 import { GUIDES, GUIDE_UI, guideHref, guideListHref } from '../content/guides';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -20,6 +23,12 @@ const ui = GUIDE_UI[lang];
     <div class="ruler mt-14" aria-hidden="true"></div>
   </div>
 </section>
+
+<section class="page-wrap pt-12" aria-label={SEARCH_UI[lang].homeLabel}>
+  <SearchBox lang={lang} id="home-search" />
+</section>
+
+<RecentUpdates lang={lang} />
 
 <section id="guides" class="page-wrap pt-20" aria-labelledby="guides-h">
   <div class="flex flex-wrap items-end justify-between gap-4">

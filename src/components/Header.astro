@@ -2,6 +2,7 @@
 import { otherLang, localePath, pathFor, useTranslations, type AltPaths, type Lang } from '../i18n/utils';
 import { listHref } from '../tools/registry';
 import { GUIDE_UI, guideListHref } from '../content/guides';
+import { SEARCH_UI, searchHref } from '../search/config';
 interface Props { lang: Lang; path?: string; alt?: AltPaths }
 const { lang, path = '', alt } = Astro.props;
 const t = useTranslations(lang);
@@ -12,9 +13,13 @@ const other = otherLang(lang);
     <a href={localePath(lang)} class="text-xl font-extrabold tracking-tight" aria-label={`Nexora – ${t.nav.home}`}>
       Nexora<span class="text-gauge">.</span>
     </a>
-    <nav aria-label={t.nav.mainNav} class="flex items-center gap-5 text-sm font-medium">
+    <nav aria-label={t.nav.mainNav} class="flex items-center gap-3 text-sm font-medium sm:gap-5">
       <a class="hover:underline" href={listHref(lang)}>{t.nav.tools}</a>
       <a class="hover:underline" href={guideListHref(lang)}>{GUIDE_UI[lang].nav}</a>
+      <a class="hidden items-center gap-1.5 hover:underline sm:inline-flex" href={searchHref(lang)}>
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4 4" stroke-linecap="round" /></svg>
+        {SEARCH_UI[lang].nav}
+      </a>
       <a class="hidden hover:underline sm:inline" href={`${localePath(lang)}#about`}>{t.nav.about}</a>
       <a class="hidden hover:underline sm:inline" href={`${localePath(lang)}#principles`}>{t.nav.principles}</a>
       <a

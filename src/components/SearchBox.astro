@@ -1,0 +1,15 @@
+---
+import { SEARCH_UI, searchHref } from '../search/config';
+import type { Lang } from '../i18n/utils';
+interface Props { lang: Lang; id?: string; value?: string }
+const { lang, id = 'site-search', value = '' } = Astro.props;
+const ui = SEARCH_UI[lang];
+---
+<form role="search" method="get" action={searchHref(lang)} class="flex max-w-xl gap-2" data-search-form>
+  <div class="grow">
+    <label for={id} class="sr-only">{ui.label}</label>
+    <input id={id} name="q" type="search" value={value} placeholder={ui.placeholder} autocomplete="off" enterkeyhint="search"
+      class="block min-h-12 w-full border-2 border-ink bg-surface px-3 text-lg" />
+  </div>
+  <button type="submit" class="btn btn-solid">{ui.button}</button>
+</form>

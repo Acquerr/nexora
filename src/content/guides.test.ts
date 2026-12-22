@@ -5,6 +5,7 @@ import { TOOLS } from '../tools/registry';
 import { advertisedCapacity } from '../lib/calc/storageCapacity';
 import { convertSpeed } from '../lib/calc/internetSpeed';
 import { downloadSeconds } from '../lib/calc/downloadTime';
+import { batteryRuntime } from '../lib/calc/batteryRuntime';
 import { screenPpi } from '../lib/calc/screenPpi';
 import { electricityCost } from '../lib/calc/electricityCost';
 import { solvePower } from '../lib/calc/power';
@@ -171,5 +172,32 @@ describe('Ohm yasası rehberi', () => {
 describe('araç–rehber bağlantısı', () => {
   it('her rehberin aracından rehbere ulaşılır', () => {
     for (const g of GUIDES) expect(guidesForTool(g.tr.tool).some((x) => x.id === g.id)).toBe(true);
+  });
+});
+
+describe('mAh–Wh rehberi', () => {
+  const g = byId('mah-vs-wh');
+  it('10000 mAh: 3,7 V = 37 Wh, 7,4 V = 74 Wh', () => {
+    const a = batteryRuntime({ capacity: 10000, unit: 'mAh', voltage: 3.7, loadW: 10 });
+    const b = batteryRuntime({ capacity: 10000, unit: 'mAh', voltage: 7.4, loadW: 10 });
+    expect(a.ok && a.value.energyWh).toBe(37);
+    expect(b.ok && b.value.energyWh).toBe(74);
+    expect(text(g, 'tr')).toContain('= 37 Wh');
+    expect(text(g, 'en')).toContain('= 74 Wh');
+  });
+  it('37 Wh, 10 W: 3,7 saat = 3 sa 42 dk', () => {
+    const r = batteryRuntime({ capacity: 37, unit: 'Wh', loadW: 10 });
+    expect(r.ok && r.value.hours).toBeCloseTo(3.7, 10);
+    expect(Math.round(3.7 * 60)).toBe(222);
+    expect(text(g, 'tr')).toContain('3 saat 42 dakika');
+    expect(text(g, 'en')).toContain('3 hours 42 minutes');
+  });
+  it('%80 verimlilik: 2,96 saat = 2 sa 57 dk 36 sn', () => {
+    const r = batteryRuntime({ capacity: 37, unit: 'Wh', loadW: 10, efficiencyPercent: 80 });
+    expect(r.ok && r.value.hours).toBeCloseTo(2.96, 10);
+    expect(Math.round(2.96 * 3600)).toBe(10656);
+    expect(10656).toBe(2 * 3600 + 57 * 60 + 36);
+    expect(text(g, 'tr')).toContain('2,96 saat (2 saat 57 dakika 36 saniye)');
+    expect(text(g, 'en')).toContain('2.96 hours (2 hours 57 minutes 36 seconds)');
   });
 });

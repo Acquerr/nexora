@@ -32,7 +32,10 @@ describe('recentUpdates', () => {
     });
     it(`${lang}: limit uygulanır`, () => expect(recentUpdates(lang, 3).length).toBe(3));
   }
-  it('en yeni araç (pil, 21 Aralık) en üstte', () => expect(recentUpdates('tr', 1)[0].href).toContain('pil-powerbank'));
+  it('en üstteki öğe tüm kaynaklardaki en yeni tarihli olandır', () => {
+    const newest = [...Object.values(TOOL_ADDED), ...GUIDES.map((g) => g.tr.updated)].sort().at(-1);
+    expect(recentUpdates('tr', 1)[0].date).toBe(newest);
+  });
 });
 
 describe('formatUpdateDate', () => {

@@ -1,0 +1,32 @@
+name: Lighthouse
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Önizleme sunucusu ve denetim aynı adımda çalışır; adım bitince sunucu kapanır.
+      - name: Lighthouse
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4321 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4321/tr/ > /dev/null && break; sleep 1; done
+          npx --yes @lhci/cli@0.14.0 autorun --config=lighthouserc.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-raporlari
+          path: .lighthouseci

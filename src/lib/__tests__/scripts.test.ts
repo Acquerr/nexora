@@ -62,3 +62,16 @@ describe('check-links', () => {
     expect((await checkUrl('https://yok.invalid/', fakeFetch({ 'https://yok.invalid/': new Error('boom') }))).verdict).toBe('broken');
   });
 });
+
+describe('check-seo: reklam kapalıyken reklam kodu', () => {
+  const ad = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1"></script>';
+  it('reklam kapalıyken reklam kodu yakalanır', () => expect(auditPage(page().replace('</head>', `${ad}</head>`)).issues.join()).toContain('reklam'));
+  it('reklam açıkken sorun sayılmaz', () => expect(auditPage(page().replace('</head>', `${ad}</head>`), LIMITS, true).issues).toEqual([]));
+  it('temiz sayfada reklam sorunu yok', () => expect(auditPage(page()).issues.join()).not.toContain('reklam'));
+  it('noindex sayfada da reklam kodu yakalanır', () => {
+    const r = auditPage(page({ noindex: true }).replace('</head>', `${ad}</head>`));
+    expect(r.skipped).toBe(false);
+    expect(r.issues.join()).toContain('reklam');
+  });
+  it('noindex temiz sayfa atlanır', () => expect(auditPage(page({ noindex: true })).skipped).toBe(true));
+});

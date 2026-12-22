@@ -6,6 +6,7 @@ import Faq from './Faq.astro';
 import { localePath, useToolTexts, useTranslations, type Lang } from '../i18n/utils';
 import { listHref, toolAlt, toolHref, toolPath, type ToolId } from '../tools/registry';
 import { GUIDE_UI, guideHref, guidesForTool } from '../content/guides';
+import AdSlot from './AdSlot.astro';
 
 interface Props {
   lang: Lang;
@@ -87,6 +88,8 @@ const jsonLd = [
         {example.lines.map((l) => <li>{l}</li>)}
       </ul>
     </section>
+
+    <AdSlot lang={lang} />
 
     {relatedGuides.length > 0 && (
       <section class="mt-14" aria-labelledby="guides-h">

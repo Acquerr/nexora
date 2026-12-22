@@ -17,9 +17,11 @@ const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/
 const pick = (html, re) => { const m = re.exec(html); return m ? decode(m[1]).trim() : ''; };
 
 /** Tek bir sayfanın HTML'ini denetler; sorun listesi döndürür. */
-export function auditPage(html, limits = LIMITS) {
-  if (/<meta name="robots" content="noindex"/.test(html)) return { skipped: true, issues: [] };
-  const issues = [];
+export function auditPage(html, limits = LIMITS, adsAllowed = false) {
+  // Reklam kapalıyken sayfada reklam kodu bulunmamalıdır (onay alınmadan yayına çıkmayı önler).
+  const adIssues = !adsAllowed && /adsbygoogle|googlesyndication/.test(html) ? ['reklam kodu var ama reklam kapalı (PUBLIC_ADS_ENABLED)'] : [];
+  if (/<meta name="robots" content="noindex"/.test(html)) return { skipped: adIssues.length === 0, issues: adIssues };
+  const issues = [...adIssues];
   const title = pick(html, /<title>(.*?)<\/title>/s);
   const desc = pick(html, /<meta name="description" content="(.*?)"/s);
   const len = (s) => [...s].length;
@@ -33,17 +35,18 @@ export function auditPage(html, limits = LIMITS) {
   return { skipped: false, title, desc, issues };
 }
 
-export function auditSite(distDir) {
+export function auditSite(distDir, adsAllowed = process.env.PUBLIC_ADS_ENABLED === 'true') {
   const problems = [];
   const titles = new Map();
   const descs = new Map();
   let checked = 0;
   for (const file of walk(distDir)) {
-    const r = auditPage(readFileSync(file, 'utf8'));
+    const r = auditPage(readFileSync(file, 'utf8'), LIMITS, adsAllowed);
     if (r.skipped) continue;
     checked++;
     const page = file.replace(distDir, '').replace(/index\.html$/, '');
     for (const i of r.issues) problems.push(`${page}  ${i}`);
+    if (!r.title) continue; // dizine kapalı sayfa: yalnızca reklam denetimi uygulanır
     if (titles.has(r.title)) problems.push(`${page}  yinelenen başlık (${titles.get(r.title)} ile aynı)`);
     if (descs.has(r.desc)) problems.push(`${page}  yinelenen açıklama (${descs.get(r.desc)} ile aynı)`);
     titles.set(r.title, page);

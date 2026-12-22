@@ -49,7 +49,7 @@ export const TOOL_KEYWORDS: Partial<Record<ToolId, Record<Lang, string>>> = {
   },
 };
 
-const LEGAL_IDS: readonly LegalId[] = ['privacy', 'cookies'];
+const LEGAL_IDS: readonly LegalId[] = ['privacy', 'cookies', 'about'];
 
 /** Bir dilin arama dizini: tüm araçlar, rehberler ve politika sayfaları. Kayıtlardan otomatik üretilir. */
 export function buildSearchIndex(lang: Lang): SearchEntry[] {
@@ -71,7 +71,7 @@ export function buildSearchIndex(lang: Lang): SearchEntry[] {
   }
   const legal = lang === 'tr' ? legalTr : legalEn;
   for (const id of LEGAL_IDS) {
-    const page = legal[id === 'privacy' ? 'privacy' : 'cookies'];
+    const page = legal[id];
     entries.push({ type: 'page', title: page.h1, description: page.metaDescription, url: legalHref(lang, id) });
   }
   return entries;

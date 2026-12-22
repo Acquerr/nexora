@@ -22,7 +22,7 @@ Cloudflare Workers "static assets" ile yayımlanır (`wrangler.jsonc`).
 3. Metinleri `tr.ts` ve `en.ts` içine ekleyin.
 
 ## Yasal sayfalar (Faz 4)
-`/tr/gizlilik/`, `/tr/cerez-politikasi/`, `/en/privacy/`, `/en/cookie-policy/`. Metinler `src/i18n/legal.tr.ts` ve `legal.en.ts`, adresler `legal.paths.ts`, ortak bileşen `LegalPage.astro`. Metinler sitenin gerçek durumunu anlatır: çerez, yerel depolama, analiz ve reklam yoktur; hesaplayıcı girdileri tarayıcıda kalır. **Bu doğru olmaktan çıkarsa (reklam, analiz, depolama eklenirse) sayfalar aynı değişiklikte güncellenmelidir.** İletişim bilgisi henüz yayımlanmadı.
+`/tr/gizlilik/`, `/tr/cerez-politikasi/`, `/tr/hakkinda/`, `/en/privacy/`, `/en/cookie-policy/`, `/en/about/` (hakkında ve yayın ilkeleri). Metinler `src/i18n/legal.tr.ts` ve `legal.en.ts`, adresler `legal.paths.ts`, ortak bileşen `LegalPage.astro`. Metinler sitenin gerçek durumunu anlatır: çerez, yerel depolama, analiz ve reklam yoktur; hesaplayıcı girdileri tarayıcıda kalır. **Bu doğru olmaktan çıkarsa (reklam, analiz, depolama eklenirse) sayfalar aynı değişiklikte güncellenmelidir.** İletişim bilgisi henüz yayımlanmadı.
 
 ## Bilinçli olarak yapılmayanlar
 Reklam/AdSense, analiz, çerez onayı altyapısı, kullanıcının seçebileceği tema düğmesi (tercih saklamak gizlilik sayfalarını etkiler).

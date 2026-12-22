@@ -10,6 +10,7 @@ export interface LegalDict {
   updated: string;
   privacy: LegalPageText;
   cookies: LegalPageText;
+  about: LegalPageText;
 }
 
 export const legalTr: LegalDict = {
@@ -55,6 +56,52 @@ export const legalTr: LegalDict = {
       {
         h: 'İletişim',
         p: ['İletişim bilgisi, yayımlandığında bu sayfada yer alacaktır.'],
+      },
+    ],
+  },
+  about: {
+    metaTitle: 'Hakkında ve yayın ilkeleri – Nexora',
+    metaDescription: 'Nexora’nın neyi amaçladığı, hesaplayıcıların ve rehberlerin nasıl hazırlandığı, kaynakların nasıl gösterildiği ve hataların nasıl düzeltildiği.',
+    h1: 'Hakkında ve yayın ilkeleri',
+    lead: 'Nexora, günlük teknik sorular için hesaplayıcılar ve kaynaklı rehberler sunar. Bu sayfa, içeriği nasıl hazırladığımızı ve neye söz verdiğimizi anlatır.',
+    sections: [
+      {
+        h: 'Nexora nedir?',
+        p: [
+          'Birim çevirme, indirme süresi, elektrik maliyeti, ekran yoğunluğu gibi konularda sonucu hemen gösteren hesaplayıcılar ve bunların arkasındaki mantığı anlatan rehberler yayımlıyoruz. Site Türkçe ve İngilizce yayımlanır; her dilin metni ayrı yazılır, doğrudan çeviri varsayılmaz.',
+        ],
+      },
+      {
+        h: 'Hesaplayıcılar nasıl çalışır?',
+        p: [
+          'Her hesaplayıcı sayfasında kullanılan formül, çözümlü bir örnek ve kaynaklar yer alır. Hesap tarayıcınızda yapılır; girdiğiniz değerler gönderilmez.',
+          'Sonuçlar girdiğiniz değerlerden hesaplanan kuramsal değerlerdir. Örneğin hız hesaplayıcı bağlantınızı ölçmez, indirme süresi hesaplayıcı en iyi durumu gösterir ve gerçek değerler farklı olabilir. Her aracın sınırlarını sayfasında belirtiriz.',
+        ],
+      },
+      {
+        h: 'Rehberler ve kaynaklar',
+        p: [
+          'Her rehber en az bir kaynak listeler; kaynak adresleri güvenli (https) bağlantılardır. Rehberlerde yayın ve güncelleme tarihi gösterilir.',
+          'Rehberlerdeki sayısal örnekler, hesaplayıcıların kendi kodundan otomatik testle karşılaştırılır. Doğrulayamadığımız bir bilgiyi yazmayız ve kaynaklardan metin kopyalamayız; kaynakları dayanak olarak gösteririz.',
+        ],
+      },
+      {
+        h: 'Düzeltmeler',
+        p: [
+          'Bir hata fark ederseniz düzeltmek isteriz. İletişim bilgisi yayımlandığında bu sayfada yer alacaktır. İçerik düzeltildiğinde rehberin güncelleme tarihi de değişir.',
+        ],
+      },
+      {
+        h: 'Reklam ve bağımsızlık',
+        p: [
+          'Şu an sitede reklam yoktur. İleride reklam eklenirse sonuçlar ve içerik reklama göre değiştirilmez; reklamlar hesaplayıcı denetimlerinden ayrı yerleştirilir ve reklam olarak belirtilir.',
+        ],
+      },
+      {
+        h: 'Önemli not',
+        p: [
+          'Nexora’daki araçlar ve rehberler genel bilgi amaçlıdır; profesyonel tavsiye yerine geçmez. Elektrik tesisatı ya da pil güvenliği gibi konularda yetkili bir uzmana danışın.',
+        ],
       },
     ],
   },

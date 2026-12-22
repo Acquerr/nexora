@@ -17,6 +17,7 @@ const year = new Date().getFullYear();
     <nav aria-label={t.footer.legal}>
       <p class="text-sm font-semibold">{t.footer.legal}</p>
       <ul class="mt-2 grid gap-2 text-sm">
+        <li><a class="underline underline-offset-4 hover:text-[#8fa6ff]" href={legalHref(lang, 'about')}>{t.footer.about}</a></li>
         <li><a class="underline underline-offset-4 hover:text-[#8fa6ff]" href={legalHref(lang, 'privacy')}>{t.footer.privacy}</a></li>
         <li><a class="underline underline-offset-4 hover:text-[#8fa6ff]" href={legalHref(lang, 'cookies')}>{t.footer.cookies}</a></li>
       </ul>

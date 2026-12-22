@@ -46,6 +46,52 @@ export const legalEn: LegalDict = {
       },
     ],
   },
+  about: {
+    metaTitle: 'About and editorial principles – Nexora',
+    metaDescription: 'What Nexora is for, how its calculators and guides are prepared, how sources are shown and how mistakes are corrected.',
+    h1: 'About and editorial principles',
+    lead: 'Nexora offers calculators and sourced guides for everyday technical questions. This page explains how we prepare content and what we commit to.',
+    sections: [
+      {
+        h: 'What is Nexora?',
+        p: [
+          'We publish calculators that show a result right away, for things like unit conversion, download time, electricity cost and screen density, along with guides that explain the logic behind them. The site is published in Turkish and English; each language is written separately, and a direct translation is not assumed to be enough.',
+        ],
+      },
+      {
+        h: 'How the calculators work',
+        p: [
+          'Every calculator page shows the formula used, a worked example and its sources. The calculation runs in your browser; the values you enter are not sent anywhere.',
+          'Results are theoretical values calculated from what you enter. For example, the speed calculator does not measure your connection, the download-time calculator shows the best case, and real values can differ. We state each tool’s limits on its page.',
+        ],
+      },
+      {
+        h: 'Guides and sources',
+        p: [
+          'Every guide lists at least one source, and source addresses are secure (https) links. Guides show their publication and update dates.',
+          'The numeric examples in guides are checked by automated tests against the calculators’ own code. We do not publish information we could not verify, and we do not copy text from sources; we cite them as the basis.',
+        ],
+      },
+      {
+        h: 'Corrections',
+        p: [
+          'If you spot a mistake, we want to fix it. Contact details will appear on this page once they are published. When content is corrected, the guide’s update date changes too.',
+        ],
+      },
+      {
+        h: 'Advertising and independence',
+        p: [
+          'The site currently has no advertising. If ads are added later, results and content will not be changed to suit advertisers; ads will be placed apart from calculator controls and marked as ads.',
+        ],
+      },
+      {
+        h: 'Important note',
+        p: [
+          'The tools and guides on Nexora are for general information and do not replace professional advice. For matters such as electrical installations or battery safety, consult a qualified professional.',
+        ],
+      },
+    ],
+  },
   cookies: {
     metaTitle: 'Cookie policy – Nexora',
     metaDescription: 'Nexora does not currently use cookies. How cookies and similar technologies will be handled if that changes.',

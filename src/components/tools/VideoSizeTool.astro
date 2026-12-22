@@ -1,0 +1,167 @@
+---
+import { DATA_UNITS } from '../../lib/calc/dataUnits';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tc = useToolTexts(lang);
+const t = tc.videoSize;
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-surface px-3 text-lg';
+const err = 'mt-1 text-sm font-semibold text-danger';
+const msgs = { errors: tc.common.errors };
+const byteUnits = DATA_UNITS.filter((u) => u.family !== 'bit');
+const groups = [
+  { key: 'decimal', title: t.groupDecimal },
+  { key: 'binary', title: t.groupBinary },
+] as const;
+---
+<div data-tool="videoSize" data-lang={lang} data-messages={JSON.stringify(msgs)} class="grid gap-10">
+  <section aria-labelledby="vs-common-h" class="grid gap-4">
+    <h2 id="vs-common-h" class="text-xl font-bold tracking-tight">{t.commonTitle}</h2>
+    <fieldset class="grid gap-4 sm:grid-cols-3">
+      <legend class="mb-1 text-sm font-semibold">{t.durationLegend}</legend>
+      <div>
+        <label for="vs-h" class="block text-sm font-semibold">{t.hoursLabel}</label>
+        <input id="vs-h" type="text" inputmode="decimal" autocomplete="off" value="1" aria-describedby="vs-h-err" class={field} />
+        <p id="vs-h-err" role="alert" hidden class={err}></p>
+      </div>
+      <div>
+        <label for="vs-m" class="block text-sm font-semibold">{t.minutesLabel}</label>
+        <input id="vs-m" type="text" inputmode="decimal" autocomplete="off" value="30" aria-describedby="vs-m-err" class={field} />
+        <p id="vs-m-err" role="alert" hidden class={err}></p>
+      </div>
+      <div>
+        <label for="vs-s" class="block text-sm font-semibold">{t.secondsLabel}</label>
+        <input id="vs-s" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="vs-s-err" class={field} />
+        <p id="vs-s-err" role="alert" hidden class={err}></p>
+      </div>
+    </fieldset>
+    <div class="sm:max-w-xs">
+      <label for="vs-audio" class="block text-sm font-semibold">{t.audioLabel}</label>
+      <input id="vs-audio" type="text" inputmode="decimal" autocomplete="off" value="192" aria-describedby="vs-audio-help vs-audio-err" class={field} />
+      <p id="vs-audio-help" class="mt-1 text-sm text-muted">{tc.common.decimalHint} {t.audioHelp}</p>
+      <p id="vs-audio-err" role="alert" hidden class={err}></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="vs-size-h" class="grid gap-4">
+    <h2 id="vs-size-h" class="text-xl font-bold tracking-tight">{t.sizeTitle}</h2>
+    <div class="grid gap-4 sm:grid-cols-[2fr_1fr]">
+      <div>
+        <label for="vs-video" class="block text-sm font-semibold">{t.videoLabel}</label>
+        <input id="vs-video" type="text" inputmode="decimal" autocomplete="off" value="8" aria-describedby="vs-video-err" class={field} />
+        <p id="vs-video-err" role="alert" hidden class={err}></p>
+      </div>
+      <div>
+        <label for="vs-video-unit" class="block text-sm font-semibold">{t.videoUnitLabel}</label>
+        <select id="vs-video-unit" class={field}>
+          <option value="1e3">kbps</option>
+          <option value="1e6" selected>Mbps</option>
+        </select>
+      </div>
+    </div>
+    <div class="border-t-2 border-ink pt-5" aria-live="polite">
+      <p class="text-sm font-semibold">{t.sizeResultLabel}</p>
+      <p id="vs-size-main" class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">–</p>
+      <dl class="mt-3 grid gap-1 text-sm text-muted">
+        <div class="flex flex-wrap gap-x-2"><dt>{t.bytesLabel}:</dt><dd id="vs-bytes" class="font-mono tabular-nums">–</dd></div>
+        <div class="flex flex-wrap gap-x-2"><dt>{t.binaryLabel}:</dt><dd id="vs-gib" class="font-mono tabular-nums">–</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="vs-target-h" class="grid gap-4">
+    <h2 id="vs-target-h" class="text-xl font-bold tracking-tight">{t.targetTitle}</h2>
+    <div class="grid gap-4 sm:grid-cols-[2fr_1fr]">
+      <div>
+        <label for="vs-target" class="block text-sm font-semibold">{t.targetLabel}</label>
+        <input id="vs-target" type="text" inputmode="decimal" autocomplete="off" value="4" aria-describedby="vs-target-err" class={field} />
+        <p id="vs-target-err" role="alert" hidden class={err}></p>
+      </div>
+      <div>
+        <label for="vs-target-unit" class="block text-sm font-semibold">{t.targetUnitLabel}</label>
+        <select id="vs-target-unit" class={field}>
+          {groups.map((g) => (
+            <optgroup label={g.title}>
+              {byteUnits.filter((u) => u.family === g.key).map((u) => <option value={u.id} selected={u.id === 'GB'}>{u.id}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </div>
+    </div>
+    <div class="border-t-2 border-ink pt-5" aria-live="polite">
+      <p class="text-sm font-semibold">{t.videoBitrateLabel}</p>
+      <p id="vs-target-video" class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">–</p>
+      <dl class="mt-3 grid gap-1 text-sm text-muted">
+        <div class="flex flex-wrap gap-x-2"><dt>{t.totalBitrateLabel}:</dt><dd id="vs-target-total" class="font-mono tabular-nums">–</dd></div>
+      </dl>
+    </div>
+  </section>
+</div>
+
+<script>
+  import type { DataUnitId } from '../../lib/calc/dataUnits';
+  import { mediaFileBytes, targetBitrate } from '../../lib/calc/videoSize';
+  import { formatInteger, formatNumber } from '../../lib/formatNumber';
+  import { bindInputs, readNumber, setFieldError, type ErrorMessages } from '../../tools/ui';
+
+  const root = document.querySelector<HTMLElement>('[data-tool="videoSize"]');
+  if (root) {
+    const lang = root.dataset.lang === 'en' ? 'en' : 'tr';
+    const msgs = JSON.parse(root.dataset.messages ?? '{}') as { errors: ErrorMessages };
+    const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
+    const h = $<HTMLInputElement>('vs-h'), m = $<HTMLInputElement>('vs-m'), s = $<HTMLInputElement>('vs-s');
+    const audio = $<HTMLInputElement>('vs-audio'), video = $<HTMLInputElement>('vs-video'), target = $<HTMLInputElement>('vs-target');
+    const videoUnit = $<HTMLSelectElement>('vs-video-unit'), targetUnit = $<HTMLSelectElement>('vs-target-unit');
+    const errs = {
+      h: $('vs-h-err'), m: $('vs-m-err'), s: $('vs-s-err'), audio: $('vs-audio-err'), video: $('vs-video-err'), target: $('vs-target-err'),
+    };
+    const outs = {
+      main: $('vs-size-main'), bytes: $('vs-bytes'), gib: $('vs-gib'), tvideo: $('vs-target-video'), ttotal: $('vs-target-total'),
+    };
+    const dash = (...els: HTMLElement[]) => { for (const el of els) el.textContent = '–'; };
+    const mbps = (bps: number) => `${formatNumber(bps / 1e6, lang)} Mbps (${formatNumber(bps / 1e3, lang)} kbps)`;
+
+    /** Alanı doğrular; geçerliyse sayıyı, değilse null döndürür. */
+    const check = (input: HTMLInputElement, errEl: HTMLElement, allowZero: boolean) => {
+      const p = readNumber(input);
+      if (!p.ok) { setFieldError(input, errEl, msgs.errors[p.reason]); return null; }
+      if (p.value < 0) { setFieldError(input, errEl, msgs.errors.negative); return null; }
+      if (!allowZero && p.value === 0) { setFieldError(input, errEl, msgs.errors.zero); return null; }
+      setFieldError(input, errEl, null);
+      return p.value;
+    };
+
+    bindInputs(root, () => {
+      const hv = check(h, errs.h, true), mv = check(m, errs.m, true), sv = check(s, errs.s, true);
+      const audioKbps = check(audio, errs.audio, true);
+      const videoVal = check(video, errs.video, true);
+      const targetVal = check(target, errs.target, false);
+
+      let seconds: number | null = null;
+      if (hv !== null && mv !== null && sv !== null) {
+        seconds = hv * 3600 + mv * 60 + sv;
+        if (seconds === 0) { setFieldError(h, errs.h, msgs.errors.zero); seconds = null; }
+      }
+      const audioBps = audioKbps === null ? null : audioKbps * 1e3;
+
+      dash(outs.main, outs.bytes, outs.gib, outs.tvideo, outs.ttotal);
+      if (seconds === null || audioBps === null) return;
+
+      if (videoVal !== null) {
+        const r = mediaFileBytes({ videoBps: videoVal * Number(videoUnit.value), audioBps, seconds });
+        if (r.ok) {
+          outs.main.textContent = `${formatNumber(r.value / 1e9, lang)} GB`;
+          outs.bytes.textContent = `${formatInteger(Math.round(r.value), lang)} ${lang === 'tr' ? 'bayt' : 'bytes'}`;
+          outs.gib.textContent = `${formatNumber(r.value / 1024 ** 3, lang)} GiB · ${formatNumber(r.value / 1024 ** 2, lang)} MiB`;
+        } else setFieldError(video, errs.video, msgs.errors[r.error]);
+      }
+      if (targetVal !== null) {
+        const r = targetBitrate({ size: targetVal, sizeUnit: targetUnit.value as DataUnitId, seconds, audioBps });
+        if (r.ok) {
+          outs.tvideo.textContent = mbps(r.value.videoBps);
+          outs.ttotal.textContent = mbps(r.value.totalBps);
+        } else setFieldError(target, errs.target, msgs.errors[r.error]);
+      }
+    });
+  }
+</script>

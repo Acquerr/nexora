@@ -8,6 +8,7 @@ import ScreenPpiPage from '../../../components/tools/ScreenPpiPage.astro';
 import OhmsLawPage from '../../../components/tools/OhmsLawPage.astro';
 import TimeCalcPage from '../../../components/tools/TimeCalcPage.astro';
 import BatteryRuntimePage from '../../../components/tools/BatteryRuntimePage.astro';
+import VideoSizePage from '../../../components/tools/VideoSizePage.astro';
 import { TOOLS } from '../../../tools/registry';
 
 export function getStaticPaths() {
@@ -25,3 +26,4 @@ const lang = 'tr';
 {id === 'ohmsLaw' && <OhmsLawPage lang={lang} />}
 {id === 'timeCalc' && <TimeCalcPage lang={lang} />}
 {id === 'batteryRuntime' && <BatteryRuntimePage lang={lang} />}
+{id === 'videoSize' && <VideoSizePage lang={lang} />}

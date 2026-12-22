@@ -1,0 +1,24 @@
+---
+import ToolLayout from '../ToolLayout.astro';
+import VideoSizeTool from './VideoSizeTool.astro';
+import { mediaFileBytes, targetBitrate } from '../../lib/calc/videoSize';
+import { formatInteger, formatNumber } from '../../lib/formatNumber';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useToolTexts(lang).videoSize;
+const a = mediaFileBytes({ videoBps: 8e6, audioBps: 192e3, seconds: 5400 });
+const b = targetBitrate({ size: 4, sizeUnit: 'GB', seconds: 5400, audioBps: 192e3 });
+const fill: Record<string, string> = {
+  bytes: a.ok ? formatInteger(Math.round(a.value), lang) : '–',
+  gb: a.ok ? formatNumber(a.value / 1e9, lang) : '–',
+  gib: a.ok ? formatNumber(a.value / 1024 ** 3, lang) : '–',
+  total: b.ok ? formatNumber(b.value.totalBps / 1e6, lang) : '–',
+  video: b.ok ? formatNumber(b.value.videoBps / 1e6, lang) : '–',
+};
+const exampleLines = t.exampleLines.map((l) => l.replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''));
+---
+<ToolLayout lang={lang} id="videoSize" name={t.name} metaTitle={t.metaTitle} metaDescription={t.metaDescription} h1={t.h1} lead={t.lead}
+  formula={{ lines: t.formulaLines, note: t.formulaNote }} example={{ lines: exampleLines }} sources={t.sources} faq={t.faq}>
+  <VideoSizeTool lang={lang} />
+</ToolLayout>

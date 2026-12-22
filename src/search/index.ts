@@ -27,6 +27,10 @@ export const TOOL_KEYWORDS: Partial<Record<ToolId, Record<Lang, string>>> = {
     tr: 'pil batarya powerbank mah wh ah şarj çalışma süresi',
     en: 'battery power bank powerbank mah wh ah runtime',
   },
+  videoSize: {
+    tr: 'video film dosya boyutu bitrate bit hızı mbps kbps süre gb kaç gb tutar sıkıştırma',
+    en: 'video movie file size bitrate mbps kbps duration gb how big compression encode',
+  },
   speedCalc: {
     tr: 'hız internet mbps mb/sn aktarım çevir',
     en: 'speed internet mbps mb/s transfer convert',

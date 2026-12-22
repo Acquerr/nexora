@@ -2,7 +2,7 @@ export const tr = {
   lang: 'tr',
   siteName: 'Nexora',
   meta: {
-    homeTitle: 'Nexora – Günlük hayat için kaynaklı hesaplayıcılar ve rehberler',
+    homeTitle: 'Nexora – Kaynaklı hesaplayıcılar ve rehberler',
     homeDescription:
       'Elektrik maliyeti, indirme süresi, depolama ve daha fazlası için formülü açık, kaynağı belirtilen hesaplayıcılar ve sade rehberler.',
     notFoundTitle: 'Sayfa bulunamadı – Nexora',

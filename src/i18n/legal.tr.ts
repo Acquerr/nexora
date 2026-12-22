@@ -17,7 +17,7 @@ export const legalTr: LegalDict = {
   updated: '20 Aralık 2026',
   privacy: {
     metaTitle: 'Gizlilik politikası – Nexora',
-    metaDescription: 'Nexora hangi verileri işler, hangilerini işlemez? Hesaplayıcılara girdiğiniz değerler, çerezler, barındırma ve ileride eklenebilecek reklam ve analiz araçları hakkında.',
+    metaDescription: 'Nexora hangi verileri işler, hangilerini işlemez? Hesaplayıcı girdileri, çerezler, barındırma ve ileride eklenebilecek reklam ve analiz araçları.',
     h1: 'Gizlilik politikası',
     lead: 'Nexora şu an sizden kişisel veri istemez, hesap açtırmaz ve ziyaretinizi izlemez. Bu sayfa bunun ne anlama geldiğini ve ne zaman değişebileceğini anlatır.',
     sections: [

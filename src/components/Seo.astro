@@ -16,6 +16,9 @@ const site = Astro.site!;
 const canonical = new URL(localePath(lang, pathFor(lang, path, alt)), site).href;
 const alternates = languages.map((l) => ({ l, href: new URL(localePath(l, pathFor(l, path, alt)), site).href }));
 const ogLocale = lang === 'tr' ? 'tr_TR' : 'en_US';
+// Varsayılan paylaşım görseli (1200×630), dile göre: public/og-tr.png ve public/og-en.png
+const ogImage = new URL(`/og-${lang}.png`, site).href;
+const ogImageAlt = lang === 'tr' ? 'Nexora: Ölç, hesapla, kendin doğrula.' : 'Nexora: Measure it, work it out, check it yourself.';
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
@@ -29,4 +32,9 @@ const ogLocale = lang === 'tr' ? 'tr_TR' : 'en_US';
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:locale" content={ogLocale} />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={ogImage} />

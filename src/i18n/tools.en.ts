@@ -77,7 +77,7 @@ export const toolsEn: ToolsDict = {
   downloadTime: {
     name: 'Download time calculator',
     cardSummary: 'Work out the theoretical download time from a file size and a connection speed.',
-    metaTitle: 'Download time calculator: time from file size and speed – Nexora',
+    metaTitle: 'Download time calculator: size and speed – Nexora',
     metaDescription: 'Enter a file size and an internet speed (Mbps, MB/s) to see the download time in days, hours, minutes and seconds. Formula and sources on the page.',
     h1: 'Download time calculator',
     lead: 'Enter a file size and a connection speed to see the best-case download time. Real downloads are usually slower; the efficiency field lets you account for that.',
@@ -122,7 +122,7 @@ export const toolsEn: ToolsDict = {
   electricityCost: {
     name: 'Electricity cost calculator',
     cardSummary: 'Work out a device’s kWh use and cost from its power and daily hours of use.',
-    metaTitle: 'Electricity cost calculator: cost from watts, hours and price per kWh – Nexora',
+    metaTitle: 'Electricity cost calculator: watts, hours, kWh – Nexora',
     metaDescription: 'Enter a device’s power (W), daily hours of use and the price per kWh to see daily, monthly and yearly energy use and cost.',
     h1: 'Electricity cost calculator',
     lead: 'Enter the device’s power, its daily hours of use and the price per kWh from your own bill. Because you enter the price, the result follows your own tariff.',
@@ -161,8 +161,8 @@ export const toolsEn: ToolsDict = {
   batteryRuntime: {
     name: 'Battery and power bank runtime calculator',
     cardSummary: 'Work out the theoretical runtime from a battery’s capacity (mAh, Ah, Wh) and a device’s power.',
-    metaTitle: 'Battery and power bank runtime calculator: mAh, Wh and watts – Nexora',
-    metaDescription: 'Enter a battery or power bank capacity (mAh, Ah or Wh), the voltage and a device’s power to see the theoretical runtime and the Wh equivalent. Formula and sources on the page.',
+    metaTitle: 'Battery and power bank runtime calculator – Nexora',
+    metaDescription: 'Enter a battery or power bank capacity (mAh, Ah or Wh), the voltage and a device’s power to see the theoretical runtime. Formula and sources on the page.',
     h1: 'Battery and power bank runtime calculator',
     lead: 'Enter the capacity, the nominal voltage and the power a device draws to see how long the battery should last in theory. Real runtimes can be shorter because of losses; the efficiency field lets you allow for that roughly.',
     capacityLabel: 'Battery capacity',
@@ -203,7 +203,7 @@ export const toolsEn: ToolsDict = {
   speedCalc: {
     name: 'Speed calculator',
     cardSummary: 'Work out the average speed from the data transferred and the time taken; convert speed units such as Mbps and MB/s.',
-    metaTitle: 'Speed calculator: speed from size and time, Mbps and MB/s conversion – Nexora',
+    metaTitle: 'Speed calculator: speed from size and time – Nexora',
     metaDescription: 'Work out speed in Mbps and MB/s from a transferred data size and the time taken, and convert between speed units. Formula and sources on the page.',
     h1: 'Speed calculator',
     lead: 'Enter how long a transfer took to find the average speed, or convert a speed into other units such as Mbps and MB/s. This tool does not measure speed; you enter the values.',
@@ -250,7 +250,7 @@ export const toolsEn: ToolsDict = {
   storageCapacity: {
     name: 'Storage capacity calculator',
     cardSummary: 'Find the GiB and TiB equivalent of a drive’s labelled capacity, and how many files will fit.',
-    metaTitle: 'Storage capacity calculator: GB, GiB and number of files that fit – Nexora',
+    metaTitle: 'Storage capacity calculator: GB, GiB, files – Nexora',
     metaDescription: 'Find the GiB and TiB equivalent of a drive or memory card’s labelled capacity and how many files of a given size will fit. Formula and sources on the page.',
     h1: 'Storage capacity calculator',
     lead: 'Why does the capacity on the label (GB, TB) differ from what some operating systems show? Enter the capacity to see its binary equivalent and how many files of a given size fit.',
@@ -300,7 +300,7 @@ export const toolsEn: ToolsDict = {
   screenPpi: {
     name: 'Screen PPI calculator',
     cardSummary: 'Work out pixel density (ppi) and the physical size of a screen from its resolution and diagonal.',
-    metaTitle: 'Screen PPI calculator: pixel density from resolution and inches – Nexora',
+    metaTitle: 'Screen PPI calculator: pixel density and size – Nexora',
     metaDescription: 'Work out ppi, pixel pitch and a screen’s width and height from its resolution and diagonal length. Formula and sources on the page.',
     h1: 'Screen PPI calculator',
     lead: 'Enter a screen’s resolution and diagonal length (inches) to see its pixel density, pixel pitch and physical dimensions.',
@@ -343,7 +343,7 @@ export const toolsEn: ToolsDict = {
   ohmsLaw: {
     name: 'Ohm’s law and power calculator',
     cardSummary: 'Enter any two of voltage, current, resistance and power; the other two are calculated.',
-    metaTitle: 'Ohm’s law and power calculator: voltage, current, resistance, power – Nexora',
+    metaTitle: 'Ohm’s law and power calculator: V, I, R, P – Nexora',
     metaDescription: 'Enter any two of voltage (V), current (A), resistance (Ω) and power (W) to find the other two with Ohm’s law and the power formulas.',
     h1: 'Ohm’s law and power calculator',
     lead: 'Enter any two of the four quantities and the other two are calculated. For direct-current and resistive circuits.',
@@ -381,7 +381,7 @@ export const toolsEn: ToolsDict = {
   timeCalc: {
     name: 'Time calculator',
     cardSummary: 'Add or subtract durations and find the time between two clock times.',
-    metaTitle: 'Time calculator: add and subtract durations, time between two times – Nexora',
+    metaTitle: 'Time calculator: add, subtract, clock difference – Nexora',
     metaDescription: 'Add or subtract durations in days, hours, minutes and seconds, and work out the time between two clock times, including shifts that pass midnight.',
     h1: 'Time calculator',
     lead: 'Add or subtract two durations entered in days, hours, minutes and seconds. You can also find how much time passes between two clock times, including shifts that pass midnight.',

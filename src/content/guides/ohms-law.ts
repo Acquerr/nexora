@@ -12,7 +12,7 @@ const sources = {
 export const ohmsGuide: Guide = {
   id: 'ohms-law',
   tr: {
-    title: 'Ohm yasası ve güç formülleri: V, I, R ve P arasındaki bağıntı',
+    title: 'Ohm yasası ve güç formülleri: V, I, R, P',
     description: 'V = I·R ve P = V·I. İkisinden P = V²/R ile P = I²R çıkar. İkisini bilince diğerlerini bulma ve sayısal örnekler, kaynağıyla.',
     slug: 'ohm-yasasi-ve-guc-formulleri',
     lang: 'tr',
@@ -60,7 +60,7 @@ export const ohmsGuide: Guide = {
     ],
   },
   en: {
-    title: 'Ohm’s law and the power formulas: how V, I, R and P relate',
+    title: 'Ohm’s law and the power formulas: V, I, R, P',
     description: 'V = I·R and P = V·I. From these come P = V²/R and P = I²R. Finding the other two from any pair, with worked examples and a source.',
     slug: 'ohms-law-and-power-formulas',
     lang: 'en',

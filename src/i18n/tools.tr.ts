@@ -27,7 +27,7 @@ export const toolsTr = {
   dataUnits: {
     name: 'Veri birimi dönüştürücü',
     cardSummary: 'Bit, bayt, GB ile GiB gibi onluk ve ikili birimler arasında çevirin.',
-    metaTitle: 'Veri birimi dönüştürücü: GB, GiB, MB, MiB, bit, bayt – Nexora',
+    metaTitle: 'Veri birimi dönüştürücü: GB, GiB, MB, bit, bayt – Nexora',
     metaDescription: 'GB, MB, TB gibi onluk birimleri ve GiB, MiB, TiB gibi ikili birimleri birbirine çevirin. Formül ve kaynaklar sayfada.',
     h1: 'Veri birimi dönüştürücü',
     lead: 'Bit, bayt, onluk (KB, MB, GB) ve ikili (KiB, MiB, GiB) birimler arasında dönüştürme yapın. 1 GB ile 1 GiB’in neden aynı olmadığını aşağıda bulabilirsiniz.',
@@ -72,7 +72,7 @@ export const toolsTr = {
   downloadTime: {
     name: 'İndirme süresi hesaplayıcı',
     cardSummary: 'Dosya boyutu ve bağlantı hızından kuramsal indirme süresini hesaplayın.',
-    metaTitle: 'İndirme süresi hesaplayıcı: dosya boyutu ve hızdan süre – Nexora',
+    metaTitle: 'İndirme süresi hesaplayıcı: boyut ve hızdan süre – Nexora',
     metaDescription: 'Dosya boyutunu ve internet hızını (Mbps, MB/sn) girin; indirme süresini gün, saat, dakika ve saniye olarak görün. Formül ve kaynaklar sayfada.',
     h1: 'İndirme süresi hesaplayıcı',
     lead: 'Dosya boyutunu ve bağlantı hızını girin, kuramsal en iyi durumdaki indirme süresini görün. Gerçek süre genellikle daha uzundur; verimlilik alanıyla bunu hesaba katabilirsiniz.',
@@ -117,7 +117,7 @@ export const toolsTr = {
   electricityCost: {
     name: 'Elektrik maliyeti hesaplayıcı',
     cardSummary: 'Bir cihazın gücü ve kullanım süresinden kWh tüketimini ve maliyetini hesaplayın.',
-    metaTitle: 'Elektrik maliyeti hesaplayıcı: watt, saat ve kWh fiyatından maliyet – Nexora',
+    metaTitle: 'Elektrik maliyeti hesaplayıcı: watt, saat, kWh – Nexora',
     metaDescription: 'Cihazın gücünü (W), günlük kullanım süresini ve kWh birim fiyatını girin; günlük, aylık ve yıllık enerji tüketimi ile maliyeti görün.',
     h1: 'Elektrik maliyeti hesaplayıcı',
     lead: 'Cihazın gücünü, günlük kullanım süresini ve kendi faturanızdaki kWh birim fiyatını girin. Fiyatı siz girdiğiniz için hesap kendi tarifenize uyar.',
@@ -156,8 +156,8 @@ export const toolsTr = {
   batteryRuntime: {
     name: 'Pil ve powerbank süresi hesaplayıcı',
     cardSummary: 'Pil kapasitesinden (mAh, Ah, Wh) ve cihazın gücünden kuramsal çalışma süresini hesaplayın.',
-    metaTitle: 'Pil ve powerbank süresi hesaplayıcı: mAh, Wh ve watt ile çalışma süresi – Nexora',
-    metaDescription: 'Pil ya da powerbank kapasitesini (mAh, Ah veya Wh), gerilimi ve cihazın gücünü girin; kuramsal çalışma süresini ve Wh karşılığını görün. Formül ve kaynaklar sayfada.',
+    metaTitle: 'Pil ve powerbank süresi hesaplayıcı: mAh ve Wh – Nexora',
+    metaDescription: 'Pil veya powerbank kapasitesini (mAh, Ah, Wh), gerilimi ve cihazın gücünü girin; kuramsal çalışma süresini görün. Formül ve kaynaklar sayfada.',
     h1: 'Pil ve powerbank süresi hesaplayıcı',
     lead: 'Kapasiteyi, nominal gerilimi ve cihazın çektiği gücü girerek pilin kuramsal olarak ne kadar dayanacağını bulun. Gerçek süre, kayıplar yüzünden kısa olabilir; verimlilik alanı bunu yaklaşık hesaba katmanıza yardım eder.',
     capacityLabel: 'Pil kapasitesi',
@@ -198,7 +198,7 @@ export const toolsTr = {
   speedCalc: {
     name: 'Hız hesaplayıcı',
     cardSummary: 'Aktarılan veri ve süreden ortalama hızı hesaplayın; Mbps, MB/sn gibi hız birimlerini çevirin.',
-    metaTitle: 'Hız hesaplayıcı: boyut ve süreden hız, Mbps ve MB/sn çevirme – Nexora',
+    metaTitle: 'Hız hesaplayıcı: boyut ve süreden hız, Mbps – Nexora',
     metaDescription: 'Aktarılan veri boyutu ve süreden Mbps ve MB/sn cinsinden hızı hesaplayın; hız birimlerini birbirine çevirin. Formül ve kaynaklar sayfada.',
     h1: 'Hız hesaplayıcı',
     lead: 'Bir dosyanın ne kadar sürede aktarıldığını girerek ortalama hızı bulun ya da bir hızı Mbps, MB/sn gibi başka birimlere çevirin. Bu araç hız ölçmez; değerleri siz girersiniz.',
@@ -245,7 +245,7 @@ export const toolsTr = {
   storageCapacity: {
     name: 'Depolama kapasitesi hesaplayıcı',
     cardSummary: 'Disk veya hafıza kartının etiket kapasitesinin GiB ve TiB karşılığını, ayrıca kaç dosya sığacağını hesaplayın.',
-    metaTitle: 'Depolama kapasitesi hesaplayıcı: GB, GiB ve sığan dosya sayısı – Nexora',
+    metaTitle: 'Depolama kapasitesi hesaplayıcı: GB, GiB, dosya – Nexora',
     metaDescription: 'Disk veya hafıza kartının etiket kapasitesinin GiB ve TiB karşılığını ve belirli boyutta kaç dosya sığacağını hesaplayın. Formül ve kaynaklar sayfada.',
     h1: 'Depolama kapasitesi hesaplayıcı',
     lead: 'Etiketteki kapasite (GB, TB) ile bazı işletim sistemlerinin gösterdiği değer neden farklıdır? Kapasiteyi girin, ikili karşılığını ve belirli boyutta kaç dosya sığdığını görün.',
@@ -295,7 +295,7 @@ export const toolsTr = {
   screenPpi: {
     name: 'Ekran PPI hesaplayıcı',
     cardSummary: 'Çözünürlük ve ekran köşegeninden piksel yoğunluğunu (ppi) ve ekranın fiziksel boyutunu hesaplayın.',
-    metaTitle: 'Ekran PPI hesaplayıcı: çözünürlük ve inçten piksel yoğunluğu – Nexora',
+    metaTitle: 'Ekran PPI hesaplayıcı: piksel yoğunluğu ve boyut – Nexora',
     metaDescription: 'Ekran çözünürlüğü ve köşegen uzunluğundan ppi, piksel aralığı ve ekranın en ile boyunu hesaplayın. Formül ve kaynaklar sayfada.',
     h1: 'Ekran PPI hesaplayıcı',
     lead: 'Ekranın çözünürlüğünü ve köşegen uzunluğunu (inç) girin; piksel yoğunluğunu, piksel aralığını ve ekranın fiziksel ölçülerini görün.',
@@ -338,7 +338,7 @@ export const toolsTr = {
   ohmsLaw: {
     name: 'Ohm yasası ve güç hesaplayıcı',
     cardSummary: 'Gerilim, akım, direnç ve güçten ikisini girin; diğer ikisini hesaplayın.',
-    metaTitle: 'Ohm yasası ve güç hesaplayıcı: gerilim, akım, direnç, güç – Nexora',
+    metaTitle: 'Ohm yasası ve güç hesaplayıcı: V, I, R, P – Nexora',
     metaDescription: 'Gerilim (V), akım (A), direnç (Ω) ve güçten (W) herhangi ikisini girin; diğer ikisini Ohm yasası ve güç formülleriyle bulun.',
     h1: 'Ohm yasası ve güç hesaplayıcı',
     lead: 'Dört büyüklükten herhangi ikisini girin, kalan ikisi hesaplansın. Doğru akım ve dirençsel devreler içindir.',
@@ -376,7 +376,7 @@ export const toolsTr = {
   timeCalc: {
     name: 'Süre hesaplayıcı',
     cardSummary: 'Süreleri toplayın veya çıkarın; iki saat arasındaki farkı bulun.',
-    metaTitle: 'Süre hesaplayıcı: süre toplama, çıkarma ve saat farkı – Nexora',
+    metaTitle: 'Süre hesaplayıcı: toplama, çıkarma, saat farkı – Nexora',
     metaDescription: 'Gün, saat, dakika ve saniye cinsinden süreleri toplayın veya çıkarın; iki saat arasında geçen süreyi gece yarısını geçen vardiyalar dahil hesaplayın.',
     h1: 'Süre hesaplayıcı',
     lead: 'Gün, saat, dakika ve saniye olarak girilen iki süreyi toplayın ya da çıkarın. Ayrıca iki saat arasında ne kadar süre geçtiğini, gece yarısını geçen vardiyalar dahil, bulun.',

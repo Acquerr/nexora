@@ -12,7 +12,7 @@ const sources = {
 export const kwhGuide: Guide = {
   id: 'kwh-cost',
   tr: {
-    title: 'kWh nedir, bir cihazın elektrik maliyeti nasıl hesaplanır?',
+    title: 'kWh nedir ve elektrik maliyeti nasıl hesaplanır?',
     description: 'kWh = watt × saat ÷ 1000; maliyet = kWh × birim fiyat. Formül ve adım adım örnek, kaynağıyla.',
     slug: 'kwh-nedir-elektrik-maliyeti-hesabi',
     lang: 'tr',
@@ -61,7 +61,7 @@ export const kwhGuide: Guide = {
     ],
   },
   en: {
-    title: 'What is a kWh, and how to work out what a device costs to run',
+    title: 'What is a kWh? Working out a device’s running cost',
     description: 'kWh = watts × hours ÷ 1000; cost = kWh × unit price. The formula and a step-by-step example, with a source.',
     slug: 'what-is-a-kwh-electricity-cost',
     lang: 'en',

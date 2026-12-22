@@ -28,4 +28,4 @@ Testleri: `src/content/model.test.ts` (`npm test`).
 4. `npm run check`, `npm test`, `npm run build`.
 
 ## Henüz yapılmadı
-"Son güncellenenler" bölümü, site içi arama.
+İletişim sayfası (e-posta adresi bekleniyor), reklam ve çerez onayı (açık onay gerekir). Kalite denetimleri için `docs/QUALITY.md`.

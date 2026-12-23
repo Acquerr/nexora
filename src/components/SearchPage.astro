@@ -79,16 +79,21 @@ const groups = (['tool', 'guide', 'page'] as const).map((t) => ({ t, items: inde
       }
     };
 
-    // Adres çubuğunu günceller (paylaşılabilir ?q=); hiçbir depolama kullanılmaz.
+    // Sorgu bağlantının `#` kısmına yazılır (#q=...): tarayıcı bu kısmı sunucuya göndermez.
+    // Eski `?q=` bağlantıları yine okunur. Hiçbir depolama kullanılmaz.
     const syncUrl = (q: string) => {
-      const url = new URL(location.href);
-      if (q.trim()) url.searchParams.set('q', q.trim()); else url.searchParams.delete('q');
-      history.replaceState(null, '', url);
+      const t = q.trim().slice(0, 100);
+      history.replaceState(null, '', location.pathname + (t ? `#q=${encodeURIComponent(t)}` : ''));
     };
 
-    const initial = new URLSearchParams(location.search).get('q') ?? '';
+    const initial = (new URLSearchParams(location.hash.replace(/^#/, '')).get('q') ?? new URLSearchParams(location.search).get('q') ?? '').slice(0, 100);
     input.value = initial;
     render(initial);
+    // Sayfa açıkken yalnızca `#` değişirse (ör. paylaşılan bağlantıya tıklama) sorgu yeniden okunur.
+    window.addEventListener('hashchange', () => {
+      const q = (new URLSearchParams(location.hash.replace(/^#/, '')).get('q') ?? '').slice(0, 100);
+      if (q !== input.value.trim()) { input.value = q; render(q); }
+    });
     input.addEventListener('input', () => { render(input.value); syncUrl(input.value); });
     form.addEventListener('submit', (e) => { e.preventDefault(); render(input.value); syncUrl(input.value); });
   }

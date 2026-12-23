@@ -13,3 +13,17 @@ const ui = SEARCH_UI[lang];
   </div>
   <button type="submit" class="btn btn-solid">{ui.button}</button>
 </form>
+
+<script>
+  // JavaScript açıkken sorgu `?q=` yerine `#q=` ile gider; böylece sunucuya iletilmez.
+  // Arama sayfasının kendi betiği varsa (data-search) o işi yapar.
+  if (!document.querySelector('[data-search]')) {
+    for (const form of document.querySelectorAll<HTMLFormElement>('[data-search-form]')) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = form.querySelector<HTMLInputElement>('input[name="q"]')?.value.trim().slice(0, 100) ?? '';
+        location.href = form.getAttribute('action') + (q ? `#q=${encodeURIComponent(q)}` : '');
+      });
+    }
+  }
+</script>

@@ -1,7 +1,7 @@
 # Site içi arama ve son güncellenenler
 
 ## Arama
-- **Nerede çalışır:** tamamen tarayıcıda. Sunucu, API, çerez ve `localStorage` yok; yazılanlar hiçbir yere gönderilmez ve saklanmaz (gizlilik politikasıyla uyumlu). Arama kutusu yalnızca adres çubuğundaki `?q=` değerini günceller (paylaşılabilir bağlantı).
+- **Nerede çalışır:** tamamen tarayıcıda. Sunucu, API, çerez ve `localStorage` yok; yazılanlar hiçbir yere gönderilmez ve saklanmaz (gizlilik politikasıyla uyumlu). Sorgu bağlantının `#q=...` kısmına yazılır (paylaşılabilir bağlantı); tarayıcı `#` sonrasını sunucuya göndermez. Eski `?q=` bağlantıları yine okunur. JavaScript kapalıyken ana sayfadaki form `?q=` ile gider (arama sayfası yine de çalışmaz, yalnızca içerik listesi görünür).
 - **Sayfalar:** `/tr/ara/` ve `/en/search/`. İkisi de `noindex` ve sitemap dışındadır.
 - **Dizin:** derleme sırasında `src/search/index.ts` ile üretilir ve sayfaya gömülür. Kaynaklar: `TOOLS` kaydı, `GUIDES`, politika sayfaları. Yeni araç veya rehber eklendiğinde dizine **otomatik** girer; ek işlem gerekmez.
 - **Eş anlamlılar:** `TOOL_KEYWORDS` (src/search/index.ts) yalnızca aramayı kolaylaştırır, sayfada gösterilmez. Olmayan araç da başlığı ve özetiyle bulunur.

@@ -1,0 +1,75 @@
+---
+import { SHARE_UI } from '../tools/shareUi';
+import type { Lang } from '../i18n/utils';
+interface Props { lang: Lang; name: string }
+const { lang, name } = Astro.props;
+const ui = SHARE_UI[lang];
+const btn = 'btn btn-line min-h-11 px-3 py-1 text-sm';
+---
+<div data-share-bar data-title={name} data-labels={JSON.stringify({ copied: ui.copied, failed: ui.failed, resetDone: ui.resetDone })} hidden class="mt-6 border-t border-rule pt-4">
+  <div role="group" aria-label={ui.groupLabel} class="flex flex-wrap gap-2">
+    <button type="button" class={btn} data-share="link">{ui.copyLink}</button>
+    <button type="button" class={btn} data-share="result">{ui.copyResult}</button>
+    <button type="button" class={btn} data-share="native" hidden>{ui.share}</button>
+    <button type="button" class={btn} data-share="reset">{ui.reset}</button>
+  </div>
+  <p data-share-status role="status" aria-live="polite" class="mt-2 min-h-5 text-sm font-semibold"></p>
+  <p class="mt-1 text-xs text-muted">{ui.hint}</p>
+</div>
+
+<script>
+  import { buildResultText } from '../tools/shareState';
+
+  const bar = document.querySelector<HTMLElement>('[data-share-bar]');
+  const tool = bar?.closest('section')?.querySelector<HTMLElement>('[data-tool]');
+  if (bar && tool) {
+    bar.hidden = false;
+    const labels = JSON.parse(bar.dataset.labels ?? '{}') as { copied: string; failed: string; resetDone: string };
+    const status = bar.querySelector<HTMLElement>('[data-share-status]')!;
+    const say = (msg: string) => { status.textContent = msg; };
+
+    const copy = async (text: string): Promise<boolean> => {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.append(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch { ok = false; }
+        ta.remove();
+        return ok;
+      }
+    };
+
+    // Bağlantıdaki `#` içeriğinin güncel girdileri yansıttığından emin ol.
+    const currentUrl = () => { tool.dispatchEvent(new CustomEvent('nexora:write')); return location.href; };
+    const resultText = () => {
+      const blocks = [...tool.querySelectorAll<HTMLElement>('[aria-live]')].map((el) => el.innerText);
+      return buildResultText({ title: bar.dataset.title ?? document.title, url: currentUrl(), blocks });
+    };
+
+    if (typeof navigator.share === 'function') {
+      const nativeBtn = bar.querySelector<HTMLButtonElement>('[data-share="native"]')!;
+      nativeBtn.hidden = false;
+    }
+
+    bar.addEventListener('click', async (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-share]');
+      if (!btn) return;
+      const kind = btn.dataset.share;
+      if (kind === 'link') say((await copy(currentUrl())) ? labels.copied : labels.failed);
+      else if (kind === 'result') say((await copy(resultText())) ? labels.copied : labels.failed);
+      else if (kind === 'reset') { tool.dispatchEvent(new CustomEvent('nexora:reset')); say(labels.resetDone); }
+      else if (kind === 'native') {
+        try { await navigator.share({ title: bar.dataset.title, text: resultText(), url: currentUrl() }); say(''); }
+        catch { /* kullanıcı paylaşımı kapattı */ }
+      }
+    });
+  }
+</script>

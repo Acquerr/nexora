@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import FormulaBox from './FormulaBox.astro';
 import Sources from './Sources.astro';
 import Faq from './Faq.astro';
+import ShareBar from './ShareBar.astro';
 import { localePath, useToolTexts, useTranslations, type Lang } from '../i18n/utils';
 import { listHref, toolAlt, toolHref, toolPath, type ToolId } from '../tools/registry';
 import { GUIDE_UI, guideHref, guidesForTool } from '../content/guides';
@@ -78,6 +79,7 @@ const jsonLd = [
     <section class="mt-10 border-2 border-ink bg-surface p-4 sm:p-8" aria-label={name}>
       <noscript><p class="border-l-4 border-gauge bg-paper p-3 text-sm font-medium">{tt.noscript}</p></noscript>
       <slot />
+      <ShareBar lang={lang} name={name} />
     </section>
 
     <FormulaBox title={tt.formulaTitle} lines={formula.lines} note={formula.note} />

@@ -19,6 +19,9 @@ export const TOOL_ADDED: Partial<Record<ToolId, string>> = {
   timeCalc: '2026-12-20',
   batteryRuntime: '2026-12-21',
   videoSize: '2026-12-22',
+  percent: '2026-12-25',
+  unitConvert: '2026-12-25',
+  fuelEconomy: '2026-12-25',
 };
 
 export interface UpdateItem {

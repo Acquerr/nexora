@@ -8,6 +8,8 @@ import { ppiGuide } from './guides/screen-ppi';
 import { kwhGuide } from './guides/kwh-cost';
 import { ohmsGuide } from './guides/ohms-law';
 import { mahGuide } from './guides/mah-vs-wh';
+import { percentGuide } from './guides/percent-vs-points';
+import { fuelGuide } from './guides/mpg-vs-l100';
 
 export interface GuideSection { h: string; p: readonly string[]; list?: readonly string[] }
 
@@ -59,7 +61,7 @@ export const GUIDE_UI = {
   },
 } as const;
 
-export const GUIDES: readonly Guide[] = [storageGuide, speedGuide, ppiGuide, kwhGuide, ohmsGuide, mahGuide];
+export const GUIDES: readonly Guide[] = [storageGuide, speedGuide, ppiGuide, kwhGuide, ohmsGuide, mahGuide, percentGuide, fuelGuide];
 
 // Derleme sırasında hatalı içeriği yayımlamayı engeller.
 for (const g of GUIDES) {

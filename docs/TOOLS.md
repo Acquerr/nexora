@@ -13,6 +13,9 @@
 | Ekran PPI hesaplayıcı | `/tr/araclar/ekran-ppi-hesaplayici/` | `/en/tools/screen-ppi-calculator/` |
 | Ohm yasası ve güç hesaplayıcı | `/tr/araclar/ohm-yasasi-guc-hesaplayici/` | `/en/tools/ohms-law-power-calculator/` |
 | Süre hesaplayıcı | `/tr/araclar/sure-hesaplayici/` | `/en/tools/time-calculator/` |
+| Yüzde hesaplayıcı | `/tr/araclar/yuzde-hesaplayici/` | `/en/tools/percentage-calculator/` |
+| Birim çevirici (uzunluk, kütle, sıcaklık) | `/tr/araclar/birim-cevirici/` | `/en/tools/unit-converter/` |
+| Yakıt tüketimi çevirici | `/tr/araclar/yakit-tuketimi-cevirici/` | `/en/tools/fuel-economy-converter/` |
 
 ## Katmanlar
 1. **Hesaplama** – `src/lib/calc/*.ts`: saf fonksiyonlar, arayüzden bağımsız. Hata durumunda `{ ok: false, error }` döner (`invalid`, `negative`, `zero`, `range`). Testleri `src/lib/calc/__tests__/`.
@@ -42,3 +45,7 @@
 - Depolama aracı yalnızca birim farkını gösterir; dosya sistemi payını hesaba katmaz.
 - IEC 80000-13:2008 standardı yeni bir sürümle değiştirilmiştir; kaynak listesinde bu belirtilir. Ön ek tanımları için NIST sayfaları esas alınır.
 - Sayı girişinde tek bir ayırıcı her zaman ondalık sayılır ("1.500" → 1,5). Binlik ayırıcı için birden fazla ayırıcı kullanılır ("1.500.000").
+- Yüzde hesaplayıcı negatif değer kabul etmez; yüzde değişimde eski değer ve "yüzde kaçı"da bütün sıfır olamaz. Yüzde çıkarmada yüzde en çok 100 olabilir.
+- Birim çeviricide uzunluk ve kütle negatif olamaz; sıcaklık mutlak sıfırın (0 K) altına inemez. Çarpanlar tam tanımlardır (NIST); `oz` kütle ounce'ıdır (avoirdupois), sıvı ounce değildir.
+- Yakıt çeviricide ABD galonu (3,785411784 L) ile İngiliz galonu (4,54609 L) ayrı mpg birimleridir; tüketim sıfır olamaz.
+- Yeni araç bileşenlerinde renk için tema anahtarlarını kullanın (`bg-surface`, `text-danger`, `data-[source=true]:bg-highlight`); sabit renk koyu temada erişilebilirlik hatası verir (axe bunu yakalar).

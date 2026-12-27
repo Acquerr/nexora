@@ -27,6 +27,18 @@ export const TOOL_KEYWORDS: Partial<Record<ToolId, Record<Lang, string>>> = {
     tr: 'pil batarya powerbank mah wh ah şarj çalışma süresi',
     en: 'battery power bank powerbank mah wh ah runtime',
   },
+  percent: {
+    tr: 'yüzde indirim kdv zam artış azalış oran yüzde kaçı yüzde değişim',
+    en: 'percent percentage discount vat tax increase decrease ratio percent change',
+  },
+  unitConvert: {
+    tr: 'uzunluk kütle ağırlık sıcaklık metre inç fit mil kilogram pound ons celsius fahrenheit kelvin çevirici dönüştürücü',
+    en: 'length mass weight temperature meter inch foot mile kilogram pound ounce celsius fahrenheit kelvin converter',
+  },
+  fuelEconomy: {
+    tr: 'yakıt tüketim mpg litre 100 km galon benzin dizel',
+    en: 'fuel consumption economy mpg liters per 100 km gallon petrol diesel',
+  },
   videoSize: {
     tr: 'video film dosya boyutu bitrate bit hızı mbps kbps süre gb kaç gb tutar sıkıştırma',
     en: 'video movie file size bitrate mbps kbps duration gb how big compression encode',

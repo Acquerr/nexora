@@ -1,0 +1,96 @@
+---
+import { LENGTH_UNITS, MASS_UNITS, TEMPERATURE_UNITS, type Category } from '../../lib/calc/unitConvert';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tc = useToolTexts(lang);
+const t = tc.unitConvert;
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-surface px-3 text-lg';
+const cats: { id: Category; units: readonly { id: string }[]; def: string }[] = [
+  { id: 'length', units: LENGTH_UNITS, def: 'm' },
+  { id: 'mass', units: MASS_UNITS, def: 'kg' },
+  { id: 'temperature', units: TEMPERATURE_UNITS, def: 'C' },
+];
+const sym = (id: string) => (t.symbols as Record<string, string>)[id] ?? id;
+const name = (id: string) => (t.unitNames as Record<string, string>)[id];
+const msgs = { errors: tc.common.errors, absoluteZero: t.absoluteZero };
+---
+<div data-tool="unitConvert" data-lang={lang} data-messages={JSON.stringify(msgs)} class="grid gap-6">
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div>
+      <label for="uc-cat" class="block text-sm font-semibold">{t.categoryLabel}</label>
+      <select id="uc-cat" class={field}>
+        {cats.map((c) => <option value={c.id} selected={c.id === 'length'}>{t.categories[c.id]}</option>)}
+      </select>
+    </div>
+    <div>
+      <label for="uc-value" class="block text-sm font-semibold">{t.valueLabel}</label>
+      <input id="uc-value" type="text" inputmode="decimal" autocomplete="off" value="1" aria-describedby="uc-err" class={field} />
+      <p id="uc-err" role="alert" hidden class="mt-1 text-sm font-semibold text-danger"></p>
+    </div>
+    {cats.map((c) => (
+      <div data-unit-wrap={c.id} hidden={c.id !== 'length'}>
+        <label for={`uc-unit-${c.id}`} class="block text-sm font-semibold">{t.unitLabel}</label>
+        <select id={`uc-unit-${c.id}`} class={field}>
+          {c.units.map((u) => <option value={u.id} selected={u.id === c.def}>{sym(u.id)} – {name(u.id)}</option>)}
+        </select>
+      </div>
+    ))}
+  </div>
+  <p class="-mt-3 text-sm text-muted">{tc.common.decimalHint}</p>
+
+  <div class="overflow-x-auto" aria-live="polite">
+    <table class="w-full table-fixed border-collapse text-left">
+      <caption class="pb-2 text-left text-sm font-semibold">{t.tableCaption}</caption>
+      <thead><tr class="border-b-2 border-ink"><th scope="col" class="w-1/2 py-2 pr-2">{t.colUnit}</th><th scope="col" class="py-2 text-right">{t.colValue}</th></tr></thead>
+      <tbody>
+        {cats.flatMap((c) => c.units.map((u) => (
+          <tr class="border-b border-rule data-[source=true]:bg-highlight" data-row-cat={c.id} data-row={u.id} hidden={c.id !== 'length'}>
+            <th scope="row" class="py-2 pr-2 align-top font-normal"><span class="font-bold">{sym(u.id)}</span><span class="block text-xs text-muted">{name(u.id)}</span></th>
+            <td class="break-all py-2 text-right align-top font-mono text-sm tabular-nums sm:text-base" data-cell={u.id}>–</td>
+          </tr>
+        )))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  import { convertToAll, unitsOf, type Category } from '../../lib/calc/unitConvert';
+  import { formatNumber } from '../../lib/formatNumber';
+  import { bindInputs, readNumber, setFieldError, type ErrorMessages } from '../../tools/ui';
+
+  const root = document.querySelector<HTMLElement>('[data-tool="unitConvert"]');
+  if (root) {
+    const lang = root.dataset.lang === 'en' ? 'en' : 'tr';
+    const m = JSON.parse(root.dataset.messages ?? '{}') as { errors: ErrorMessages; absoluteZero: string };
+    const catSel = root.querySelector<HTMLSelectElement>('#uc-cat')!;
+    const input = root.querySelector<HTMLInputElement>('#uc-value')!;
+    const errEl = root.querySelector<HTMLElement>('#uc-err')!;
+    const cats: Category[] = ['length', 'mass', 'temperature'];
+
+    bindInputs(root, () => {
+      const cat = (cats.includes(catSel.value as Category) ? catSel.value : 'length') as Category;
+      // Yalnızca seçili kategorinin birim listesi ve satırları görünür.
+      for (const c of cats) {
+        root.querySelector<HTMLElement>(`[data-unit-wrap="${c}"]`)!.hidden = c !== cat;
+        root.querySelectorAll<HTMLElement>(`[data-row-cat="${c}"]`).forEach((r) => (r.hidden = c !== cat));
+      }
+      const unit = root.querySelector<HTMLSelectElement>(`#uc-unit-${cat}`)!.value;
+      const clear = () => unitsOf(cat).forEach((u) => { root.querySelector(`[data-cell="${u.id}"]`)!.textContent = '–'; root.querySelector<HTMLElement>(`[data-row="${u.id}"]`)!.dataset.source = 'false'; });
+
+      const p = readNumber(input);
+      if (!p.ok) { setFieldError(input, errEl, m.errors[p.reason]); clear(); return; }
+      const r = convertToAll(cat, p.value, unit);
+      if (!r.ok) {
+        const msg = r.error === 'range' && cat === 'temperature' ? m.absoluteZero : m.errors[r.error];
+        setFieldError(input, errEl, msg); clear(); return;
+      }
+      setFieldError(input, errEl, null);
+      for (const u of unitsOf(cat)) {
+        root.querySelector(`[data-cell="${u.id}"]`)!.textContent = formatNumber(r.value[u.id], lang);
+        root.querySelector<HTMLElement>(`[data-row="${u.id}"]`)!.dataset.source = String(u.id === unit);
+      }
+    });
+  }
+</script>

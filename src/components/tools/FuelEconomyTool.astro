@@ -1,0 +1,69 @@
+---
+import { FUEL_UNITS } from '../../lib/calc/fuelEconomy';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tc = useToolTexts(lang);
+const t = tc.fuelEconomy;
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-surface px-3 text-lg';
+const msgs = { errors: tc.common.errors };
+---
+<div data-tool="fuelEconomy" data-lang={lang} data-messages={JSON.stringify(msgs)} class="grid gap-6">
+  <div class="grid gap-4 sm:grid-cols-[2fr_1fr]">
+    <div>
+      <label for="fe-value" class="block text-sm font-semibold">{t.valueLabel}</label>
+      <input id="fe-value" type="text" inputmode="decimal" autocomplete="off" value="30" aria-describedby="fe-err" class={field} />
+      <p id="fe-err" role="alert" hidden class="mt-1 text-sm font-semibold text-danger"></p>
+    </div>
+    <div>
+      <label for="fe-unit" class="block text-sm font-semibold">{t.unitLabel}</label>
+      <select id="fe-unit" class={field}>
+        {FUEL_UNITS.map((u) => <option value={u} selected={u === 'mpgUS'}>{t.unitNames[u]}</option>)}
+      </select>
+    </div>
+  </div>
+  <p class="-mt-3 text-sm text-muted">{tc.common.decimalHint}</p>
+
+  <div class="overflow-x-auto" aria-live="polite">
+    <table class="w-full table-fixed border-collapse text-left">
+      <caption class="pb-2 text-left text-sm font-semibold">{t.tableCaption}</caption>
+      <thead><tr class="border-b-2 border-ink"><th scope="col" class="w-1/2 py-2 pr-2">{t.colUnit}</th><th scope="col" class="py-2 text-right">{t.colValue}</th></tr></thead>
+      <tbody>
+        {FUEL_UNITS.map((u) => (
+          <tr class="border-b border-rule data-[source=true]:bg-highlight" data-row={u}>
+            <th scope="row" class="py-2 pr-2 align-top font-normal"><span class="font-bold">{t.unitNames[u]}</span><span class="block text-xs text-muted">{t.unitHints[u]}</span></th>
+            <td class="break-all py-2 text-right align-top font-mono text-sm tabular-nums sm:text-base" data-cell={u}>–</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  import { convertFuelToAll, FUEL_UNITS, type FuelUnit } from '../../lib/calc/fuelEconomy';
+  import { formatNumber } from '../../lib/formatNumber';
+  import { bindInputs, readNumber, setFieldError, type ErrorMessages } from '../../tools/ui';
+
+  const root = document.querySelector<HTMLElement>('[data-tool="fuelEconomy"]');
+  if (root) {
+    const lang = root.dataset.lang === 'en' ? 'en' : 'tr';
+    const { errors } = JSON.parse(root.dataset.messages ?? '{}') as { errors: ErrorMessages };
+    const input = root.querySelector<HTMLInputElement>('#fe-value')!;
+    const sel = root.querySelector<HTMLSelectElement>('#fe-unit')!;
+    const errEl = root.querySelector<HTMLElement>('#fe-err')!;
+    const clear = () => FUEL_UNITS.forEach((u) => { root.querySelector(`[data-cell="${u}"]`)!.textContent = '–'; root.querySelector<HTMLElement>(`[data-row="${u}"]`)!.dataset.source = 'false'; });
+
+    bindInputs(root, () => {
+      const p = readNumber(input);
+      if (!p.ok) { setFieldError(input, errEl, errors[p.reason]); clear(); return; }
+      const r = convertFuelToAll(p.value, sel.value as FuelUnit);
+      if (!r.ok) { setFieldError(input, errEl, errors[r.error]); clear(); return; }
+      setFieldError(input, errEl, null);
+      for (const u of FUEL_UNITS) {
+        root.querySelector(`[data-cell="${u}"]`)!.textContent = formatNumber(r.value[u], lang);
+        root.querySelector<HTMLElement>(`[data-row="${u}"]`)!.dataset.source = String(u === sel.value);
+      }
+    });
+  }
+</script>

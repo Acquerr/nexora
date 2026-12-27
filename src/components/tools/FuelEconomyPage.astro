@@ -1,0 +1,26 @@
+---
+import ToolLayout from '../ToolLayout.astro';
+import FuelEconomyTool from './FuelEconomyTool.astro';
+import { convertFuel } from '../../lib/calc/fuelEconomy';
+import { formatNumber } from '../../lib/formatNumber';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useToolTexts(lang).fuelEconomy;
+const f = (v: number, a: Parameters<typeof convertFuel>[1], b: Parameters<typeof convertFuel>[2]) => {
+  const r = convertFuel(v, a, b);
+  return r.ok ? formatNumber(r.value, lang, 5) : '–';
+};
+const fill: Record<string, string> = {
+  a: f(30, 'mpgUS', 'L100'),
+  b: f(30, 'mpgUK', 'L100'),
+  c: f(8, 'L100', 'mpgUS'),
+  d: f(8, 'L100', 'mpgUK'),
+  e: f(10, 'kmL', 'L100'),
+};
+const exampleLines = t.exampleLines.map((l) => l.replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''));
+---
+<ToolLayout lang={lang} id="fuelEconomy" name={t.name} metaTitle={t.metaTitle} metaDescription={t.metaDescription} h1={t.h1} lead={t.lead}
+  formula={{ lines: t.formulaLines, note: t.formulaNote }} example={{ lines: exampleLines }} sources={t.sources} faq={t.faq}>
+  <FuelEconomyTool lang={lang} />
+</ToolLayout>

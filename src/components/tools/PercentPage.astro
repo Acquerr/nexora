@@ -1,0 +1,28 @@
+---
+import ToolLayout from '../ToolLayout.astro';
+import PercentTool from './PercentTool.astro';
+import { adjustByPercent, percentChange, percentOf, whatPercent } from '../../lib/calc/percent';
+import { formatNumber } from '../../lib/formatNumber';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useToolTexts(lang).percent;
+const f = (r: { ok: boolean; value?: number }, sig = 7) => (r.ok && r.value !== undefined ? formatNumber(r.value, lang, sig) : '–');
+const a = percentOf(20, 80);
+const b = whatPercent(70, 190);
+const c = percentChange(26, 36);
+const up = adjustByPercent(200, 15, 'increase');
+const down = adjustByPercent(200, 15, 'decrease');
+const fill: Record<string, string> = {
+  a: f(a),
+  b: f(b, 4),
+  c: c.ok ? formatNumber(c.value.percent, lang, 4) : '–',
+  d: up.ok ? formatNumber(up.value.result, lang) : '–',
+  e: down.ok ? formatNumber(down.value.result, lang) : '–',
+};
+const exampleLines = t.exampleLines.map((l) => l.replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''));
+---
+<ToolLayout lang={lang} id="percent" name={t.name} metaTitle={t.metaTitle} metaDescription={t.metaDescription} h1={t.h1} lead={t.lead}
+  formula={{ lines: t.formulaLines, note: t.formulaNote }} example={{ lines: exampleLines }} sources={t.sources} faq={t.faq}>
+  <PercentTool lang={lang} />
+</ToolLayout>

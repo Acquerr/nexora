@@ -1,0 +1,149 @@
+---
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tc = useToolTexts(lang);
+const t = tc.percent;
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-surface px-3 text-lg';
+const err = 'mt-1 text-sm font-semibold text-danger';
+const msgs = {
+  errors: tc.common.errors, zeroWhole: t.zeroWhole, zeroFrom: t.zeroFrom, maxDiscount: t.maxDiscount, dir: t.changeDir,
+};
+const num = (id: string, label: string, value: string) => ({ id, label, value });
+const sections = {
+  a: [num('pc-a-percent', t.ofPercent, '20'), num('pc-a-base', t.ofBase, '80')],
+  b: [num('pc-b-part', t.whatPart, '70'), num('pc-b-whole', t.whatWhole, '190')],
+  c: [num('pc-c-from', t.changeFrom, '26'), num('pc-c-to', t.changeTo, '36')],
+  d: [num('pc-d-value', t.adjustValue, '200'), num('pc-d-percent', t.adjustPercent, '15')],
+};
+const out = 'mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl';
+---
+<div data-tool="percent" data-lang={lang} data-messages={JSON.stringify(msgs)} class="grid gap-10">
+  <section aria-labelledby="pc-a-h" class="grid gap-4">
+    <h2 id="pc-a-h" class="text-xl font-bold tracking-tight">{t.ofTitle}</h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {sections.a.map((f) => (
+        <div>
+          <label for={f.id} class="block text-sm font-semibold">{f.label}</label>
+          <input id={f.id} type="text" inputmode="decimal" autocomplete="off" value={f.value} aria-describedby={`${f.id}-err`} class={field} />
+          <p id={`${f.id}-err`} role="alert" hidden class={err}></p>
+        </div>
+      ))}
+    </div>
+    <div aria-live="polite"><p class="text-sm font-semibold">{t.ofResult}</p><p id="pc-a-result" class={out}>–</p></div>
+  </section>
+
+  <section aria-labelledby="pc-b-h" class="grid gap-4 border-t-2 border-ink pt-8">
+    <h2 id="pc-b-h" class="text-xl font-bold tracking-tight">{t.whatTitle}</h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {sections.b.map((f) => (
+        <div>
+          <label for={f.id} class="block text-sm font-semibold">{f.label}</label>
+          <input id={f.id} type="text" inputmode="decimal" autocomplete="off" value={f.value} aria-describedby={`${f.id}-err`} class={field} />
+          <p id={`${f.id}-err`} role="alert" hidden class={err}></p>
+        </div>
+      ))}
+    </div>
+    <div aria-live="polite"><p class="text-sm font-semibold">{t.whatResult}</p><p id="pc-b-result" class={out}>–</p></div>
+  </section>
+
+  <section aria-labelledby="pc-c-h" class="grid gap-4 border-t-2 border-ink pt-8">
+    <h2 id="pc-c-h" class="text-xl font-bold tracking-tight">{t.changeTitle}</h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {sections.c.map((f) => (
+        <div>
+          <label for={f.id} class="block text-sm font-semibold">{f.label}</label>
+          <input id={f.id} type="text" inputmode="decimal" autocomplete="off" value={f.value} aria-describedby={`${f.id}-err`} class={field} />
+          <p id={`${f.id}-err`} role="alert" hidden class={err}></p>
+        </div>
+      ))}
+    </div>
+    <div aria-live="polite" class="grid gap-3 sm:grid-cols-3">
+      <div><p class="text-sm font-semibold">{t.changePercent}</p><p id="pc-c-percent" class={out}>–</p></div>
+      <div><p class="text-sm font-semibold">{t.changeAmount}</p><p id="pc-c-amount" class={out}>–</p></div>
+      <div><p class="text-sm font-semibold">{t.changeDirLabel}</p><p id="pc-c-dir" class="mt-1 text-lg font-bold">–</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="pc-d-h" class="grid gap-4 border-t-2 border-ink pt-8">
+    <h2 id="pc-d-h" class="text-xl font-bold tracking-tight">{t.adjustTitle}</h2>
+    <div class="grid gap-4 sm:grid-cols-3">
+      {sections.d.map((f) => (
+        <div>
+          <label for={f.id} class="block text-sm font-semibold">{f.label}</label>
+          <input id={f.id} type="text" inputmode="decimal" autocomplete="off" value={f.value} aria-describedby={`${f.id}-err`} class={field} />
+          <p id={`${f.id}-err`} role="alert" hidden class={err}></p>
+        </div>
+      ))}
+      <div>
+        <label for="pc-d-op" class="block text-sm font-semibold">{t.adjustOp}</label>
+        <select id="pc-d-op" class={field}>
+          <option value="increase" selected>{t.adjustOps.increase}</option>
+          <option value="decrease">{t.adjustOps.decrease}</option>
+        </select>
+      </div>
+    </div>
+    <p class="text-sm text-muted">{tc.common.decimalHint}</p>
+    <div aria-live="polite" class="grid gap-3 sm:grid-cols-2">
+      <div><p class="text-sm font-semibold">{t.adjustAmount}</p><p id="pc-d-amount" class={out}>–</p></div>
+      <div><p class="text-sm font-semibold">{t.adjustResult}</p><p id="pc-d-result" class={out}>–</p></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { adjustByPercent, percentChange, percentOf, whatPercent } from '../../lib/calc/percent';
+  import { formatNumber } from '../../lib/formatNumber';
+  import { bindInputs, readNumber, setFieldError, type ErrorMessages } from '../../tools/ui';
+
+  const root = document.querySelector<HTMLElement>('[data-tool="percent"]');
+  if (root) {
+    const lang = root.dataset.lang === 'en' ? 'en' : 'tr';
+    const m = JSON.parse(root.dataset.messages ?? '{}') as { errors: ErrorMessages; zeroWhole: string; zeroFrom: string; maxDiscount: string; dir: { increase: string; decrease: string; none: string } };
+    const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
+    const n = (v: number, sig = 7) => formatNumber(v, lang, sig);
+    const pct = (v: number) => (lang === 'tr' ? `%${n(v, 6)}` : `${n(v, 6)}%`);
+
+    /** Alanı okur; geçersizse hatayı yazar ve null döner. Negatif sayı reddedilir. */
+    const read = (id: string, specific?: (v: number) => string | null): number | null => {
+      const input = $<HTMLInputElement>(id), errEl = $(`${id}-err`);
+      const p = readNumber(input);
+      if (!p.ok) { setFieldError(input, errEl, m.errors[p.reason]); return null; }
+      if (p.value < 0) { setFieldError(input, errEl, m.errors.negative); return null; }
+      const sm = specific?.(p.value) ?? null;
+      if (sm) { setFieldError(input, errEl, sm); return null; }
+      setFieldError(input, errEl, null);
+      return p.value;
+    };
+    const set = (id: string, text: string) => { $(id).textContent = text; };
+
+    bindInputs(root, () => {
+      // 1) Bir sayının yüzdesi
+      const a1 = read('pc-a-percent'), a2 = read('pc-a-base');
+      const ra = a1 !== null && a2 !== null ? percentOf(a1, a2) : null;
+      set('pc-a-result', ra && ra.ok ? n(ra.value) : '–');
+
+      // 2) Yüzde kaçı
+      const b1 = read('pc-b-part'), b2 = read('pc-b-whole', (v) => (v === 0 ? m.zeroWhole : null));
+      const rb = b1 !== null && b2 !== null ? whatPercent(b1, b2) : null;
+      set('pc-b-result', rb && rb.ok ? pct(rb.value) : '–');
+
+      // 3) Yüzde değişim
+      const c1 = read('pc-c-from', (v) => (v === 0 ? m.zeroFrom : null)), c2 = read('pc-c-to');
+      const rc = c1 !== null && c2 !== null ? percentChange(c1, c2) : null;
+      if (rc && rc.ok) {
+        const { change, percent } = rc.value;
+        set('pc-c-percent', pct(percent));
+        set('pc-c-amount', n(change));
+        set('pc-c-dir', change > 0 ? m.dir.increase : change < 0 ? m.dir.decrease : m.dir.none);
+      } else { set('pc-c-percent', '–'); set('pc-c-amount', '–'); set('pc-c-dir', '–'); }
+
+      // 4) Yüzde ekle / çıkar
+      const op = $<HTMLSelectElement>('pc-d-op').value === 'decrease' ? 'decrease' : 'increase';
+      const d1 = read('pc-d-value'), d2 = read('pc-d-percent', (v) => (op === 'decrease' && v > 100 ? m.maxDiscount : null));
+      const rd = d1 !== null && d2 !== null ? adjustByPercent(d1, d2, op) : null;
+      set('pc-d-amount', rd && rd.ok ? n(rd.value.amount) : '–');
+      set('pc-d-result', rd && rd.ok ? n(rd.value.result) : '–');
+    });
+  }
+</script>

@@ -14,7 +14,8 @@
 | Ohm yasası ve güç hesaplayıcı | `/tr/araclar/ohm-yasasi-guc-hesaplayici/` | `/en/tools/ohms-law-power-calculator/` |
 | Süre hesaplayıcı | `/tr/araclar/sure-hesaplayici/` | `/en/tools/time-calculator/` |
 | Yüzde hesaplayıcı | `/tr/araclar/yuzde-hesaplayici/` | `/en/tools/percentage-calculator/` |
-| Birim çevirici (uzunluk, kütle, sıcaklık) | `/tr/araclar/birim-cevirici/` | `/en/tools/unit-converter/` |
+| Birim çevirici (uzunluk, kütle, sıcaklık, alan, hacim, hız) | `/tr/araclar/birim-cevirici/` | `/en/tools/unit-converter/` |
+| Tarih hesaplayıcı (iki tarih arası, ekle/çıkar, yaş) | `/tr/araclar/tarih-hesaplayici/` | `/en/tools/date-calculator/` |
 | Yakıt tüketimi çevirici | `/tr/araclar/yakit-tuketimi-cevirici/` | `/en/tools/fuel-economy-converter/` |
 
 ## Katmanlar
@@ -49,3 +50,6 @@
 - Birim çeviricide uzunluk ve kütle negatif olamaz; sıcaklık mutlak sıfırın (0 K) altına inemez. Çarpanlar tam tanımlardır (NIST); `oz` kütle ounce'ıdır (avoirdupois), sıvı ounce değildir.
 - Yakıt çeviricide ABD galonu (3,785411784 L) ile İngiliz galonu (4,54609 L) ayrı mpg birimleridir; tüketim sıfır olamaz.
 - Yeni araç bileşenlerinde renk için tema anahtarlarını kullanın (`bg-surface`, `text-danger`, `data-[source=true]:bg-highlight`); sabit renk koyu temada erişilebilirlik hatası verir (axe bunu yakalar).
+- Birim çeviricide alan, hacim ve hız da negatif olamaz. Acre uluslararası acre'dir (ABD "survey" acre'ı farklıdır); knot = 1852/3600 m/sn. Hesaplanan kategori eklenirken `unitConvert.ts` ve metinlerdeki `unitNames`/`symbols` birlikte güncellenir.
+- Tarih hesaplayıcı yalnızca takvim günlerini sayar (saat dilimi ve yaz saati yok), Gregoryen takvimi 1–9999 yılları arasında geriye ve ileriye uygular. Ay sonu kuralı: gün hedef ayda yoksa ayın son gününe iner; 29 Şubat doğumlular için artık olmayan yılda doğum günü 28 Şubat sayılır. "Bugünü kullan" düğmesi tarayıcının yerel tarihini kullanır; varsayılan tarihler sabittir (sonuçlar tekrarlanabilir ve paylaşılabilir).
+- Tarih alanları (`type="date"`) paylaşım bağlantısında `YYYY-AA-GG` olarak taşınır; `shareState.ts` bu biçimi doğrular.

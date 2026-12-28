@@ -46,6 +46,13 @@ describe('buildSearchIndex', () => {
     expect(searchEntries(buildSearchIndex('tr'), 'gizlilik', 'tr')[0].entry.type).toBe('page');
     expect(searchEntries(buildSearchIndex('en'), 'privacy', 'en')[0].entry.type).toBe('page');
   });
+  it('gerçek dizinde: "yaş" tarih hesaplayıcıyı Ohm yasasından önce getirir (tam sözcük önceliği)', () => {
+    const r = searchEntries(buildSearchIndex('tr'), 'yaş', 'tr');
+    const dateIdx = r.findIndex((x) => x.entry.url.includes('tarih-hesaplayici'));
+    const ohmIdx = r.findIndex((x) => x.entry.url.includes('ohm-yasasi'));
+    expect(dateIdx).toBeGreaterThanOrEqual(0);
+    expect(ohmIdx === -1 || dateIdx < ohmIdx).toBe(true);
+  });
   it('gerçek dizinde: her araç kendi adıyla bulunabilir', () => {
     for (const lang of ['tr', 'en'] as const) {
       const idx = buildSearchIndex(lang);

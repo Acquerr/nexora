@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { convertToAll, convertUnit, unitsOf } from '../unitConvert';
+import { convertToAll, convertUnit, unitsOf, type Category } from '../unitConvert';
 
-const c = (cat: 'length' | 'mass' | 'temperature', val: number, from: string, to: string) => {
+const c = (cat: Category, val: number, from: string, to: string) => {
   const r = convertUnit(cat, val, from, to);
   return r.ok ? r.value : NaN;
 };
@@ -80,4 +80,63 @@ describe('genel', () => {
     expect(r.ok && r.value.cm).toBeCloseTo(100, 10);
   });
   it('convertToAll hata iletir', () => expect(convertToAll('mass', -5, 'kg')).toEqual({ ok: false, error: 'negative' }));
+});
+
+describe('alan (tam tanımlar)', () => {
+  it('1 ha = 10 000 m²', () => expect(c('area', 1, 'ha', 'm2')).toBeCloseTo(10000, 8));
+  it('1 km² = 100 ha', () => expect(c('area', 1, 'km2', 'ha')).toBeCloseTo(100, 8));
+  it('1 ft² = 0,09290304 m²', () => expect(c('area', 1, 'ft2', 'm2')).toBeCloseTo(0.09290304, 12));
+  it('1 acre = 4046,8564224 m²', () => expect(c('area', 1, 'acre', 'm2')).toBeCloseTo(4046.8564224, 7));
+  it('1 acre = 43 560 ft²', () => expect(c('area', 1, 'acre', 'ft2')).toBeCloseTo(43560, 6));
+  it('1 acre ≈ 0,4047 ha', () => expect(c('area', 1, 'acre', 'ha')).toBeCloseTo(0.40468564224, 10));
+  it('1 m² = 10 000 cm²', () => expect(c('area', 1, 'm2', 'cm2')).toBeCloseTo(10000, 8));
+  it('negatif reddedilir', () => expect(convertUnit('area', -1, 'm2', 'ha')).toEqual({ ok: false, error: 'negative' }));
+});
+
+describe('hacim (tam tanımlar)', () => {
+  it('1 m³ = 1000 L = 10⁶ mL', () => {
+    expect(c('volume', 1, 'm3', 'L')).toBeCloseTo(1000, 8);
+    expect(c('volume', 1, 'm3', 'mL')).toBeCloseTo(1e6, 4);
+  });
+  it('1 ABD galonu = 3,785411784 L', () => expect(c('volume', 1, 'galUS', 'L')).toBeCloseTo(3.785411784, 9));
+  it('1 İngiliz galonu = 4,54609 L', () => expect(c('volume', 1, 'galUK', 'L')).toBeCloseTo(4.54609, 9));
+  it('1 İngiliz galonu ≈ 1,20095 ABD galonu', () => expect(c('volume', 1, 'galUK', 'galUS')).toBeCloseTo(1.200949926, 8));
+  it('1 L = 1000 mL', () => expect(c('volume', 1, 'L', 'mL')).toBeCloseTo(1000, 9));
+  it('negatif reddedilir', () => expect(convertUnit('volume', -1, 'L', 'mL')).toEqual({ ok: false, error: 'negative' }));
+});
+
+describe('hız (tam tanımlar)', () => {
+  it('36 km/sa = 10 m/sn', () => expect(c('speed', 36, 'kmh', 'ms')).toBeCloseTo(10, 10));
+  it('1 mph = 0,44704 m/sn = 1,609344 km/sa', () => {
+    expect(c('speed', 1, 'mph', 'ms')).toBeCloseTo(0.44704, 12);
+    expect(c('speed', 1, 'mph', 'kmh')).toBeCloseTo(1.609344, 9);
+  });
+  it('1 knot = 1,852 km/sa = 1852/3600 m/sn', () => {
+    expect(c('speed', 1, 'kn', 'kmh')).toBeCloseTo(1.852, 9);
+    expect(c('speed', 1, 'kn', 'ms')).toBeCloseTo(1852 / 3600, 12);
+  });
+  it('100 km/sa ≈ 62,1371 mph ≈ 53,9957 knot', () => {
+    expect(c('speed', 100, 'kmh', 'mph')).toBeCloseTo(62.137119, 5);
+    expect(c('speed', 100, 'kmh', 'kn')).toBeCloseTo(53.99568, 4);
+  });
+  it('negatif reddedilir', () => expect(convertUnit('speed', -1, 'kmh', 'mph')).toEqual({ ok: false, error: 'negative' }));
+});
+
+describe('geriye uyumluluk (eski kategoriler değişmedi)', () => {
+  it('1 in = 25,4 mm, 1 lb = 453,59237 g, 100 °C = 212 °F', () => {
+    expect(c('length', 1, 'in', 'mm')).toBeCloseTo(25.4, 10);
+    expect(c('mass', 1, 'lb', 'g')).toBeCloseTo(453.59237, 8);
+    expect(c('temperature', 100, 'C', 'F')).toBeCloseTo(212, 10);
+  });
+  it('kategori listesi sırası: önce eskiler', () => {
+    expect(unitsOf('length').map((u) => u.id)).toEqual(['mm', 'cm', 'm', 'km', 'in', 'ft', 'yd', 'mi']);
+    expect(unitsOf('mass').map((u) => u.id)).toEqual(['mg', 'g', 'kg', 't', 'oz', 'lb']);
+    expect(unitsOf('temperature').map((u) => u.id)).toEqual(['C', 'F', 'K']);
+  });
+  it('yeni kategoriler tüm birimlere çevirir', () => {
+    for (const cat of ['area', 'volume', 'speed'] as const) {
+      const r = convertToAll(cat, 1, unitsOf(cat)[0].id);
+      expect(r.ok && Object.keys(r.value)).toEqual(unitsOf(cat).map((u) => u.id));
+    }
+  });
 });

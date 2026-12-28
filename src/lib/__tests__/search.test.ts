@@ -52,6 +52,13 @@ describe('searchEntries', () => {
     expect(r.sort()).toEqual(['Depolama kapasitesi hesaplayıcı', 'Gizlilik politikası', 'Veri birimi dönüştürücü']);
     expect(r).not.toContain('Ekran PPI hesaplayıcı');
   });
+  it('tam sözcük eşleşmesi, yalnızca sözcük başı eşleşmesinden önce gelir', () => {
+    const entries: SearchEntry[] = [
+      { type: 'tool', title: 'Ohm yasası hesaplayıcı', description: 'Gerilim ve akım.', url: '/a/' },
+      { type: 'tool', title: 'Tarih hesaplayıcı', description: 'Gün farkı.', url: '/b/', keywords: 'yaş hesaplama' },
+    ];
+    expect(searchEntries(entries, 'yaş', 'tr').map((r) => r.entry.url)).toEqual(['/b/', '/a/']);
+  });
   it('limit uygulanır', () => expect(searchEntries(E, 'e', 'tr', 1).length).toBe(1));
   it('sayfa türü bulunur', () => expect(titles('gizlilik')).toEqual(['Gizlilik politikası']));
 });

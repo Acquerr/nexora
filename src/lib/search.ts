@@ -36,9 +36,13 @@ export function tokenize(query: string, lang: Lang): string[] {
 const TYPE_ORDER: Record<EntryType, number> = { tool: 0, guide: 1, page: 2 };
 
 const startsWord = (haystack: string, token: string): boolean => (' ' + haystack).includes(' ' + token);
+const isWord = (haystack: string, token: string): boolean => (' ' + haystack + ' ').includes(' ' + token + ' ');
 
 /** Bir sözcüğün bir kayıttaki en iyi puanı; hiçbir alanda yoksa 0. */
 function tokenScore(token: string, title: string, keywords: string, description: string): number {
+  // Tam sözcük eşleşmesi, sözcük başı eşleşmesinden üstündür (ör. "yaş" → "yas", "yasası"nı değil "yaş"ı bulmalı).
+  if (isWord(title, token)) return 14;
+  if (keywords && isWord(keywords, token)) return 11;
   if (startsWord(title, token)) return 10;
   if (keywords && startsWord(keywords, token)) return 7;
   if (token.length < 2) return 0; // tek harf yalnızca sözcük başında eşleşir

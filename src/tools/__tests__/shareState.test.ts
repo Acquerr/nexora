@@ -35,6 +35,12 @@ describe('isSafeValue', () => {
     expect(isSafeValue('time', '25')).toBe(false);
     expect(isSafeValue('time', '<b>')).toBe(false);
   });
+  it('tarih alanı', () => {
+    expect(isSafeValue('date', '2026-12-25')).toBe(true);
+    expect(isSafeValue('date', '')).toBe(false);
+    expect(isSafeValue('date', '25.12.2026')).toBe(false);
+    expect(isSafeValue('date', '2026-12-25<b>')).toBe(false);
+  });
   it('seçim alanı yalnızca var olan seçeneği kabul eder', () => {
     expect(isSafeValue('select', 'GB', ['MB', 'GB'])).toBe(true);
     expect(isSafeValue('select', 'EVIL', ['MB', 'GB'])).toBe(false);

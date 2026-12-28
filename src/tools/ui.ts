@@ -40,7 +40,7 @@ function bindState(root: HTMLElement) {
   const fields = [...root.querySelectorAll<Field>('input[id], select[id]')].filter((f) => !(f instanceof HTMLInputElement && f.type === 'hidden'));
   const defaults = new Map(fields.map((f) => [f.id, f instanceof HTMLSelectElement ? [...f.options].find((o) => o.defaultSelected)?.value ?? f.options[0]?.value ?? '' : f.defaultValue]));
 
-  const kindOf = (f: Field): FieldKind => (f instanceof HTMLSelectElement ? 'select' : f.type === 'time' ? 'time' : 'number');
+  const kindOf = (f: Field): FieldKind => (f instanceof HTMLSelectElement ? 'select' : f.type === 'time' ? 'time' : f.type === 'date' ? 'date' : 'number');
 
   const apply = () => {
     const state = decodeState(location.hash);

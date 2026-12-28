@@ -7,7 +7,7 @@ import { useToolTexts, type Lang } from '../../i18n/utils';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useToolTexts(lang).unitConvert;
-const f = (cat: 'length' | 'mass' | 'temperature', v: number, a: string, b: string) => {
+const f = (cat: 'length' | 'mass' | 'temperature' | 'area' | 'volume' | 'speed', v: number, a: string, b: string) => {
   const r = convertUnit(cat, v, a, b);
   return r.ok ? formatNumber(r.value, lang) : '–';
 };
@@ -17,6 +17,9 @@ const fill: Record<string, string> = {
   c: f('mass', 1, 'lb', 'g'),
   d: f('temperature', 100, 'C', 'F'),
   e: f('temperature', 100, 'C', 'K'),
+  f: f('area', 1, 'acre', 'm2'),
+  g: f('speed', 100, 'kmh', 'mph'),
+  h: f('speed', 100, 'kmh', 'kn'),
 };
 const exampleLines = t.exampleLines.map((l) => l.replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''));
 ---

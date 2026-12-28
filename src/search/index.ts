@@ -27,13 +27,17 @@ export const TOOL_KEYWORDS: Partial<Record<ToolId, Record<Lang, string>>> = {
     tr: 'pil batarya powerbank mah wh ah şarj çalışma süresi',
     en: 'battery power bank powerbank mah wh ah runtime',
   },
+  dateCalc: {
+    tr: 'tarih gün farkı kaç gün yaş hesaplama doğum günü artık yıl takvim hafta ay yıl ekle çıkar',
+    en: 'date days between age calculator birthday leap year calendar week month year add subtract',
+  },
   percent: {
     tr: 'yüzde indirim kdv zam artış azalış oran yüzde kaçı yüzde değişim',
     en: 'percent percentage discount vat tax increase decrease ratio percent change',
   },
   unitConvert: {
-    tr: 'uzunluk kütle ağırlık sıcaklık metre inç fit mil kilogram pound ons celsius fahrenheit kelvin çevirici dönüştürücü',
-    en: 'length mass weight temperature meter inch foot mile kilogram pound ounce celsius fahrenheit kelvin converter',
+    tr: 'uzunluk kütle ağırlık sıcaklık alan hacim hız metre inç fit mil kilogram pound ons celsius fahrenheit kelvin hektar dönüm acre litre galon km/sa mph knot deniz mili çevirici dönüştürücü',
+    en: 'length mass weight temperature area volume speed meter inch foot mile kilogram pound ounce celsius fahrenheit kelvin hectare acre liter gallon km/h mph knot nautical mile converter',
   },
   fuelEconomy: {
     tr: 'yakıt tüketim mpg litre 100 km galon benzin dizel',

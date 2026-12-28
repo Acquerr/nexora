@@ -1,0 +1,28 @@
+---
+import ToolLayout from '../ToolLayout.astro';
+import DateCalcTool from './DateCalcTool.astro';
+import { ageOn, dateDifference, parseIsoDate, shiftDate, type CivilDate } from '../../lib/calc/dateCalc';
+import { formatDateLong, formatYmd } from '../../lib/formatDate';
+import { formatInteger } from '../../lib/formatNumber';
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useToolTexts(lang).dateCalc;
+const D = (s: string): CivilDate => { const r = parseIsoDate(s); if (!r.ok) throw new Error(s); return r.value; };
+const labels = { y: t.units.y, m: t.units.m, d: t.units.d };
+const diff1 = dateDifference(D('2024-01-01'), D('2025-01-01'));
+const diff2 = dateDifference(D('1990-05-15'), D('2026-12-25'));
+const shifted = shiftDate(D('2024-01-31'), 1, 'month', 'add');
+const age = ageOn(D('1990-05-15'), D('2026-12-25'));
+const fill: Record<string, string> = {
+  a: diff1.ok ? formatInteger(diff1.value.totalDays, lang) : '–',
+  b: diff2.ok ? formatYmd(diff2.value, labels) : '–',
+  c: shifted.ok ? formatDateLong(shifted.value, lang) : '–',
+  d: age.ok ? formatYmd(age.value, labels) : '–',
+};
+const exampleLines = t.exampleLines.map((l) => l.replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? ''));
+---
+<ToolLayout lang={lang} id="dateCalc" name={t.name} metaTitle={t.metaTitle} metaDescription={t.metaDescription} h1={t.h1} lead={t.lead}
+  formula={{ lines: t.formulaLines, note: t.formulaNote }} example={{ lines: exampleLines }} sources={t.sources} faq={t.faq}>
+  <DateCalcTool lang={lang} />
+</ToolLayout>

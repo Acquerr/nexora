@@ -1,5 +1,5 @@
 ---
-import { LENGTH_UNITS, MASS_UNITS, TEMPERATURE_UNITS, type Category } from '../../lib/calc/unitConvert';
+import { AREA_UNITS, LENGTH_UNITS, MASS_UNITS, SPEED_UNITS, TEMPERATURE_UNITS, VOLUME_UNITS, type Category } from '../../lib/calc/unitConvert';
 import { useToolTexts, type Lang } from '../../i18n/utils';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -10,6 +10,9 @@ const cats: { id: Category; units: readonly { id: string }[]; def: string }[] = 
   { id: 'length', units: LENGTH_UNITS, def: 'm' },
   { id: 'mass', units: MASS_UNITS, def: 'kg' },
   { id: 'temperature', units: TEMPERATURE_UNITS, def: 'C' },
+  { id: 'area', units: AREA_UNITS, def: 'm2' },
+  { id: 'volume', units: VOLUME_UNITS, def: 'L' },
+  { id: 'speed', units: SPEED_UNITS, def: 'kmh' },
 ];
 const sym = (id: string) => (t.symbols as Record<string, string>)[id] ?? id;
 const name = (id: string) => (t.unitNames as Record<string, string>)[id];
@@ -67,7 +70,7 @@ const msgs = { errors: tc.common.errors, absoluteZero: t.absoluteZero };
     const catSel = root.querySelector<HTMLSelectElement>('#uc-cat')!;
     const input = root.querySelector<HTMLInputElement>('#uc-value')!;
     const errEl = root.querySelector<HTMLElement>('#uc-err')!;
-    const cats: Category[] = ['length', 'mass', 'temperature'];
+    const cats: Category[] = ['length', 'mass', 'temperature', 'area', 'volume', 'speed'];
 
     bindInputs(root, () => {
       const cat = (cats.includes(catSel.value as Category) ? catSel.value : 'length') as Category;

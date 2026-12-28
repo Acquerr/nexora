@@ -1,6 +1,6 @@
 import { localePath, type AltPaths, type Lang } from '../i18n/utils';
 
-export type ToolId = 'dataUnits' | 'downloadTime' | 'electricityCost' | 'batteryRuntime' | 'videoSize' | 'percent' | 'unitConvert' | 'fuelEconomy' | 'speedCalc' | 'storageCapacity' | 'screenPpi' | 'ohmsLaw' | 'timeCalc';
+export type ToolId = 'dataUnits' | 'downloadTime' | 'electricityCost' | 'batteryRuntime' | 'videoSize' | 'percent' | 'dateCalc' | 'unitConvert' | 'fuelEconomy' | 'speedCalc' | 'storageCapacity' | 'screenPpi' | 'ohmsLaw' | 'timeCalc';
 
 export interface ToolMeta {
   id: ToolId;
@@ -17,6 +17,7 @@ export const TOOLS: readonly ToolMeta[] = [
   { id: 'electricityCost', slug: { tr: 'elektrik-maliyeti-hesaplayici', en: 'electricity-cost-calculator' } },
   { id: 'batteryRuntime', slug: { tr: 'pil-powerbank-suresi-hesaplayici', en: 'battery-runtime-calculator' } },
   { id: 'videoSize', slug: { tr: 'video-dosya-boyutu-hesaplayici', en: 'video-file-size-calculator' } },
+  { id: 'dateCalc', slug: { tr: 'tarih-hesaplayici', en: 'date-calculator' } },
   { id: 'percent', slug: { tr: 'yuzde-hesaplayici', en: 'percentage-calculator' } },
   { id: 'unitConvert', slug: { tr: 'birim-cevirici', en: 'unit-converter' } },
   { id: 'fuelEconomy', slug: { tr: 'yakit-tuketimi-cevirici', en: 'fuel-economy-converter' } },

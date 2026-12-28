@@ -10,6 +10,7 @@ import TimeCalcPage from '../../../components/tools/TimeCalcPage.astro';
 import BatteryRuntimePage from '../../../components/tools/BatteryRuntimePage.astro';
 import VideoSizePage from '../../../components/tools/VideoSizePage.astro';
 import PercentPage from '../../../components/tools/PercentPage.astro';
+import DateCalcPage from '../../../components/tools/DateCalcPage.astro';
 import UnitConvertPage from '../../../components/tools/UnitConvertPage.astro';
 import FuelEconomyPage from '../../../components/tools/FuelEconomyPage.astro';
 import { TOOLS } from '../../../tools/registry';
@@ -31,5 +32,6 @@ const lang = 'en';
 {id === 'batteryRuntime' && <BatteryRuntimePage lang={lang} />}
 {id === 'videoSize' && <VideoSizePage lang={lang} />}
 {id === 'percent' && <PercentPage lang={lang} />}
+{id === 'dateCalc' && <DateCalcPage lang={lang} />}
 {id === 'unitConvert' && <UnitConvertPage lang={lang} />}
 {id === 'fuelEconomy' && <FuelEconomyPage lang={lang} />}

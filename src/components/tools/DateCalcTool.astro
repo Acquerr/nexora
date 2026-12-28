@@ -1,0 +1,172 @@
+---
+import { useToolTexts, type Lang } from '../../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tc = useToolTexts(lang);
+const t = tc.dateCalc;
+const field = 'mt-1 block min-h-12 w-full border-2 border-ink bg-surface px-3 text-lg';
+const err = 'mt-1 text-sm font-semibold text-danger';
+const out = 'mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl';
+const msgs = {
+  errors: tc.common.errors, dateRequired: t.dateRequired, amountError: t.shiftAmountError, range: t.shiftRange,
+  reversed: t.diffReversed, ageOrder: t.ageOrder, units: t.units,
+};
+const dateField = (id: string, label: string, value: string) => ({ id, label, value });
+---
+<div data-tool="dateCalc" data-lang={lang} data-messages={JSON.stringify(msgs)} class="grid gap-10">
+  <section aria-labelledby="dc-a-h" class="grid gap-4">
+    <h2 id="dc-a-h" class="text-xl font-bold tracking-tight">{t.diffTitle}</h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {[dateField('dc-a-from', t.diffFrom, '2024-01-01'), dateField('dc-a-to', t.diffTo, '2025-01-01')].map((f) => (
+        <div>
+          <label for={f.id} class="block text-sm font-semibold">{f.label}</label>
+          <input id={f.id} type="date" value={f.value} min="0001-01-01" max="9999-12-31" aria-describedby={`${f.id}-err`} class={field} />
+          <p id={`${f.id}-err`} role="alert" hidden class={err}></p>
+        </div>
+      ))}
+    </div>
+    <div aria-live="polite" class="grid gap-3 sm:grid-cols-3">
+      <div><p class="text-sm font-semibold">{t.diffTotalDays}</p><p id="dc-a-days" class={out}>–</p></div>
+      <div><p class="text-sm font-semibold">{t.diffWeeks}</p><p id="dc-a-weeks" class={out}>–</p></div>
+      <div><p class="text-sm font-semibold">{t.diffYmd}</p><p id="dc-a-ymd" class={out}>–</p></div>
+      <p id="dc-a-note" hidden class="text-sm text-muted sm:col-span-3"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="dc-b-h" class="grid gap-4 border-t-2 border-ink pt-8">
+    <h2 id="dc-b-h" class="text-xl font-bold tracking-tight">{t.shiftTitle}</h2>
+    <div class="grid gap-4 sm:grid-cols-4">
+      <div class="sm:col-span-2">
+        <label for="dc-b-date" class="block text-sm font-semibold">{t.shiftDate}</label>
+        <input id="dc-b-date" type="date" value="2024-01-31" min="0001-01-01" max="9999-12-31" aria-describedby="dc-b-date-err" class={field} />
+        <p id="dc-b-date-err" role="alert" hidden class={err}></p>
+      </div>
+      <div>
+        <label for="dc-b-op" class="block text-sm font-semibold">{t.shiftOp}</label>
+        <select id="dc-b-op" class={field}>
+          <option value="add" selected>{t.shiftOps.add}</option>
+          <option value="subtract">{t.shiftOps.subtract}</option>
+        </select>
+      </div>
+      <div>
+        <label for="dc-b-amount" class="block text-sm font-semibold">{t.shiftAmount}</label>
+        <input id="dc-b-amount" type="text" inputmode="numeric" autocomplete="off" value="1" aria-describedby="dc-b-amount-err" class={field} />
+        <p id="dc-b-amount-err" role="alert" hidden class={err}></p>
+      </div>
+      <div class="sm:col-span-2">
+        <label for="dc-b-unit" class="block text-sm font-semibold">{t.shiftUnit}</label>
+        <select id="dc-b-unit" class={field}>
+          <option value="day">{t.shiftUnits.day}</option>
+          <option value="week">{t.shiftUnits.week}</option>
+          <option value="month" selected>{t.shiftUnits.month}</option>
+          <option value="year">{t.shiftUnits.year}</option>
+        </select>
+      </div>
+    </div>
+    <div aria-live="polite"><p class="text-sm font-semibold">{t.shiftResult}</p><p id="dc-b-result" class={out}>–</p></div>
+  </section>
+
+  <section aria-labelledby="dc-c-h" class="grid gap-4 border-t-2 border-ink pt-8">
+    <h2 id="dc-c-h" class="text-xl font-bold tracking-tight">{t.ageTitle}</h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="dc-c-birth" class="block text-sm font-semibold">{t.ageBirth}</label>
+        <input id="dc-c-birth" type="date" value="1990-05-15" min="0001-01-01" max="9999-12-31" aria-describedby="dc-c-birth-err" class={field} />
+        <p id="dc-c-birth-err" role="alert" hidden class={err}></p>
+      </div>
+      <div>
+        <label for="dc-c-on" class="block text-sm font-semibold">{t.ageOn}</label>
+        <input id="dc-c-on" type="date" value="2026-12-25" min="0001-01-01" max="9999-12-31" aria-describedby="dc-c-on-err" class={field} />
+        <p id="dc-c-on-err" role="alert" hidden class={err}></p>
+        <button type="button" id="dc-c-today" class="btn btn-line mt-2 min-h-11 px-3 py-1 text-sm">{t.ageToday}</button>
+      </div>
+    </div>
+    <div aria-live="polite" class="grid gap-3 sm:grid-cols-2">
+      <div><p class="text-sm font-semibold">{t.ageResult}</p><p id="dc-c-age" class={out}>–</p></div>
+      <div><p class="text-sm font-semibold">{t.ageTotalDays}</p><p id="dc-c-total" class={out}>–</p></div>
+      <div><p class="text-sm font-semibold">{t.ageNext}</p><p id="dc-c-next" class="mt-1 text-lg font-bold">–</p></div>
+      <div><p class="text-sm font-semibold">{t.ageDaysLeft}</p><p id="dc-c-left" class={out}>–</p></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { ageOn, dateDifference, formatIsoDate, parseIsoDate, shiftDate, type ShiftUnit } from '../../lib/calc/dateCalc';
+  import { formatDateLong, formatYmd } from '../../lib/formatDate';
+  import { formatInteger } from '../../lib/formatNumber';
+  import { bindInputs, readNumber, setFieldError, type ErrorMessages } from '../../tools/ui';
+
+  const root = document.querySelector<HTMLElement>('[data-tool="dateCalc"]');
+  if (root) {
+    const lang = root.dataset.lang === 'en' ? 'en' : 'tr';
+    const m = JSON.parse(root.dataset.messages ?? '{}') as {
+      errors: ErrorMessages; dateRequired: string; amountError: string; range: string; reversed: string; ageOrder: string;
+      units: { y: string; m: string; d: string; w: string };
+    };
+    const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
+    const set = (id: string, text: string) => { $(id).textContent = text; };
+    const int = (n: number) => formatInteger(n, lang);
+    const ymd = (v: { years: number; months: number; days: number }) => formatYmd(v, { y: m.units.y, m: m.units.m, d: m.units.d });
+
+    /** Tarih alanını okur; boş veya geçersizse hata yazar ve null döner. */
+    const readDate = (id: string) => {
+      const input = $<HTMLInputElement>(id), errEl = $(`${id}-err`);
+      const p = parseIsoDate(input.value);
+      if (!p.ok) { setFieldError(input, errEl, m.dateRequired); return null; }
+      setFieldError(input, errEl, null);
+      return p.value;
+    };
+
+    $<HTMLButtonElement>('dc-c-today').addEventListener('click', () => {
+      const now = new Date();
+      const input = $<HTMLInputElement>('dc-c-on');
+      input.value = formatIsoDate({ y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() });
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+
+    bindInputs(root, () => {
+      // 1) İki tarih arası
+      const a = readDate('dc-a-from'), b = readDate('dc-a-to');
+      const note = $('dc-a-note');
+      const rd = a && b ? dateDifference(a, b) : null;
+      if (rd && rd.ok) {
+        const v = rd.value;
+        set('dc-a-days', int(v.totalDays));
+        set('dc-a-weeks', v.weeks ? `${int(v.weeks)} ${m.units.w} ${v.remainderDays} ${m.units.d}` : `${v.remainderDays} ${m.units.d}`);
+        set('dc-a-ymd', ymd(v));
+        note.hidden = !v.reversed; note.textContent = v.reversed ? m.reversed : '';
+      } else { set('dc-a-days', '–'); set('dc-a-weeks', '–'); set('dc-a-ymd', '–'); note.hidden = true; }
+
+      // 2) Tarihe ekle / çıkar
+      const base = readDate('dc-b-date');
+      const amountInput = $<HTMLInputElement>('dc-b-amount'), amountErr = $('dc-b-amount-err');
+      const ap = readNumber(amountInput);
+      let amount: number | null = null;
+      if (!ap.ok) setFieldError(amountInput, amountErr, m.errors[ap.reason]);
+      else if (ap.value < 0 || !Number.isInteger(ap.value)) setFieldError(amountInput, amountErr, m.amountError);
+      else { setFieldError(amountInput, amountErr, null); amount = ap.value; }
+      const unit = $<HTMLSelectElement>('dc-b-unit').value as ShiftUnit;
+      const op = $<HTMLSelectElement>('dc-b-op').value === 'subtract' ? 'subtract' : 'add';
+      if (base && amount !== null) {
+        const r = shiftDate(base, amount, unit, op);
+        if (r.ok) set('dc-b-result', formatDateLong(r.value, lang));
+        else { set('dc-b-result', '–'); setFieldError(amountInput, amountErr, r.error === 'range' ? m.range : m.amountError); }
+      } else set('dc-b-result', '–');
+
+      // 3) Yaş
+      const birth = readDate('dc-c-birth'), on = readDate('dc-c-on');
+      const onErr = $('dc-c-on-err'), onInput = $<HTMLInputElement>('dc-c-on');
+      const ra = birth && on ? ageOn(birth, on) : null;
+      if (ra && ra.ok) {
+        const v = ra.value;
+        set('dc-c-age', ymd(v));
+        set('dc-c-total', int(v.totalDays));
+        set('dc-c-next', formatDateLong(v.nextBirthday, lang));
+        set('dc-c-left', int(v.daysToNextBirthday));
+      } else {
+        for (const id of ['dc-c-age', 'dc-c-total', 'dc-c-next', 'dc-c-left']) set(id, '–');
+        if (ra && !ra.ok) setFieldError(onInput, onErr, ra.error === 'negative' ? m.ageOrder : m.dateRequired);
+      }
+    });
+  }
+</script>
